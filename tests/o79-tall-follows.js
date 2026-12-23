@@ -14,7 +14,7 @@ async (page, ctx, bn) => {
       h: Object.fromEntries(tiles.map(t => [t.dataset.g, Math.round(R(t).height / (O.S.s || 1))])), sub: document.querySelector('#bar .pile.tall .dksn')?.textContent ?? null,
       name: (() => { const d = document.querySelector('#bar .pile.tall .dkt'); return d ? {text: d.textContent, cut: d.scrollWidth > d.clientWidth + 1} : null; })(),
       todayEdge: getComputedStyle(document.querySelector('#bar .dk-today .dkc')).boxShadow,
-      overlap: tiles.some((a, i) => tiles.some((b, j) => j > i && R(a).left < R(b).right - .5 && R(b).left < R(a).right - .5)), inWin: tiles.every(t => R(t).left >= 0 && R(t).right <= innerWidth)}; });
+      overlap: tiles.some((a, i) => tiles.some((b, j) => j > i && R(a).left < R(b).right - .5 && R(b).left < R(a).right - .5 && R(a).top < R(b).bottom - .5 && R(b).top < R(a).bottom - .5)), inWin: tiles.every(t => R(t).left >= 0 && R(t).right <= innerWidth)}; });
   const out = {ok: {}, info: {}};
   await page.goto(NAV); await ev(() => localStorage.clear()); await page.reload(); await W(500);
 
@@ -50,9 +50,9 @@ async (page, ctx, bn) => {
   await page.emulateMedia({reducedMotion: 'reduce'}); const calm = await ev(() => { O.go('d2'); O.render(); return document.querySelector('#bar .pile.tall').getAnimations().length; }); await page.emulateMedia({reducedMotion: null});
   out.info.reduced = calm; out.ok.reducedMotion = calm === 0;
 
-  // 6 · sizes: nothing overlaps, nothing leaves the window, the tall name is whole, on every place at 1024 and 2560 wide
+  // 6 · sizes: nothing overlaps, nothing leaves the window, the tall name is whole, on every place at 900, 1024 and 2560 wide. In a small window, or with a wide font, the row becomes two rows
   const sz = [];
-  for(const [w, h] of [[1024, 768], [2560, 1440]]){ await page.setViewportSize({width: w, height: h}); await W(300);
+  for(const [w, h] of [[900, 768], [1024, 768], [2560, 1440]]){ await page.setViewportSize({width: w, height: h}); await W(300);
     for(const [k, g] of PL){ await sp(k); const b = await bar(); if(k === '/') { await P('Escape'); await W(200); } sz.push({w, g, tall: b.tall, overlap: b.overlap, inWin: b.inWin, name: b.name, ok: b.tall.join(',') === g && !b.overlap && b.inWin && b.name && !b.name.cut}); } }
   await page.setViewportSize({width: 1512, height: 982});
   out.info.sizes = sz.filter(x => !x.ok); out.ok.sizes = sz.every(x => x.ok);
