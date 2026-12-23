@@ -17,6 +17,8 @@ What you need to change the app. For using it, open the guidebook (`docs/guidebo
 - **The browser.** IndexedDB `desknotes` holds the cards, and small settings sit in `localStorage`. A save writes only the cards that changed. `?demo`, `?seed=…`, `?stress` and `?now=…` open sample notes and never touch the real ones.
 - **The notes folder** (`Space s`, `f`). `notes/<month>/<id>-<title>.md`, plus `ledger/` (what each copy holds), `removed.txt`, `calendar.ics`, `files/` and `inbox/`. It is read on focus and every 30 seconds, and written about 2 seconds after typing stops.
 - **Zips** use the same layout. `Space s`, `x` is a full backup, and `Space s`, `s` sends only what other copies lack.
+- **A backup** (`ownExportGo`) takes every note and every file kept here, linked or not. Its first entry, `backup.txt`, lists the rest with their sizes and says what was left out and why. The finished zip is read back (`zipCheck`) before it is offered. The desk is called backed up only when nothing was left out; otherwise the zip is named `-partial`, and the line at the top right says so until a whole one is made. A file the notes link that this copy never had is named, and does not make a backup partial.
+- **Bringing a zip in** compares it with its list (`zipGaps`) and names what is missing. A backup from before the list existed still comes in, and any linked file it lacks is named.
 
 A missing file never means a deletion. Notes are matched by a permanent id. When two copies change the same note, the newer text shows and the other is kept in the card's Versions.
 

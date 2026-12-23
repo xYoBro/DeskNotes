@@ -26,7 +26,7 @@ async (page, ctx, bn) => {
       hz: O.ownFiles('all').fs.filter(f => /\.history\.md$/.test(f.name)).length, hist: O.histParse(O.ownFiles('all').fs.find(f => f.name === cb.uid + '.history.md').text).length}; }, zip);
   out.info.i3 = i3; out.ok.mergeByIdAndTwoDevices = i3.r.updated === 1 && i3.r.both === 1 && i3.aNew && i3.aHist >= 1 && i3.bNew && i3.bHist && i3.n === demo.n + 1 && i3.hz >= 2 && i3.hist >= 1;
   // partial export
-  const px = await ev(() => { const b = O.ownExport('all'), since0 = O.ownPick('since').length; const c = O.S.cards[5]; c.notes += '\nlater'; c.changed = '2099-01-02 09:00'; return {all: !!b, since0, since1: O.ownPick('since').map(x => x.uid).includes(c.uid), today: O.ownPick('today').length, week: O.ownPick('week').length}; });
+  const px = await ev(async () => { const b = await O.ownExport('all'), since0 = O.ownPick('since').length; const c = O.S.cards[5]; c.notes += '\nlater'; c.changed = '2099-01-02 09:00'; return {all: !!b, since0, since1: O.ownPick('since').map(x => x.uid).includes(c.uid), today: O.ownPick('today').length, week: O.ownPick('week').length}; });
   out.info.px = px; out.ok.partialExport = px.all && px.since1 && px.since0 < demo.n;
   // t118u restore from the open card: Versions → pick → preview → Restore; current text becomes a version; u undoes
   const vr = await ev(() => { const c = O.S.cards.find(x => (x.hist || []).some(v => /edited here/.test(v.notes))); return c && c.id; });

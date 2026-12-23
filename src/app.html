@@ -5570,12 +5570,15 @@ function dropTime(id, t){ const into = blocks().find(b => !b.appt && t >= b.t &&
 /* help: drawn from KEYMAP, so the card and the keys cannot disagree */
 /* the .zip: store-only (no compression), written and read here, no library */
 const CRCT = (() => { const t = []; for(let n = 0; n < 256; n++){ let c = n; for(let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-const crc32 = u => { let x = -1; for(let i = 0; i < u.length; i++) x = CRCT[(x ^ u[i]) & 255] ^ (x >>> 8); return (x ^ -1) >>> 0; };
+const crcGo = (x, u) => { for(let i = 0; i < u.length; i++) x = CRCT[(x ^ u[i]) & 255] ^ (x >>> 8); return x; }, crc32 = u => (crcGo(-1, u) ^ -1) >>> 0;
+const PIECE = 1 << 23, pieces = async (b, fn) => { for(let o = 0; o < b.size; o += PIECE) if(await fn(new Uint8Array(await b.slice(o, o + PIECE).arrayBuffer()), o) === false) return false; return true; };   // a large file is read 8 MB at a time
+async function crcBlob(b){ let x = -1; await pieces(b, u => { x = crcGo(x, u); }); return (x ^ -1) >>> 0; }
+/* each file is {name, text}, or {name, data: bytes}, or {name, data: a Blob, crc}. zipMake leaves size and crc on it, which is what the check after a backup compares */
 function zipMake(files, n0 = new Date()){ const E = new TextEncoder(), parts = [], cen = [], dd = ((n0.getFullYear() - 1980) << 9) | ((n0.getMonth() + 1) << 5) | n0.getDate(), dt = (n0.getHours() << 11) | (n0.getMinutes() << 5); let off = 0;
-  for(const f of files){ const n = E.encode(f.name), d = f.data || E.encode(f.text), crc = crc32(d), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
-    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [10, dt, 2], [12, dd, 2], [14, crc, 4], [18, d.length, 4], [22, d.length, 4], [26, n.length, 2]].forEach(([o, v, w]) => w === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
-    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [12, dt, 2], [14, dd, 2], [16, crc, 4], [20, d.length, 4], [24, d.length, 4], [28, n.length, 2], [42, off, 4]].forEach(([o, v, w]) => w === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
-    parts.push(h, n, d); cen.push(c, n); off += 30 + n.length + d.length; }
+  for(const f of files){ const n = E.encode(f.name), d = f.data || E.encode(f.text), len = d instanceof Blob ? d.size : d.length, crc = d instanceof Blob ? f.crc : crc32(d); f.size = len; f.crc = crc; const h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [10, dt, 2], [12, dd, 2], [14, crc, 4], [18, len, 4], [22, len, 4], [26, n.length, 2]].forEach(([o, v, w]) => w === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [12, dt, 2], [14, dd, 2], [16, crc, 4], [20, len, 4], [24, len, 4], [28, n.length, 2], [42, off, 4]].forEach(([o, v, w]) => w === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    parts.push(h, n, d); cen.push(c, n); off += 30 + n.length + len; }
   const cs = cen.reduce((a, x) => a + x.byteLength, 0), N = files.length, big = N >= 0xFFFF, e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, big ? 0xFFFF : N, true); e.setUint16(10, big ? 0xFFFF : N, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
   if(!big) return new Blob([...parts, ...cen, e], {type: 'application/zip'});
   /* Dec 23: from 65,535 files (0xFFFF itself means "see zip64") (a backup or :sendall of a big desk) the count no longer fits the end record, so a zip64 end record says it (any unzip reads it), and the old record says "see zip64" */
@@ -5607,10 +5610,30 @@ function zipRead(buf){ const D = new TextDecoder(), out = []; out.skipped = [];
     if(z.crc != null && crc32(z.data) !== z.crc){ out.skipped.push(zipSkip(z, 'damaged')); continue; } out.push({name: zipBase(z.name), text: D.decode(z.data)}); }
   return out; }
 async function zipInflate(u){ const s = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()); }
-async function zipReadAll(buf){ const D = new TextDecoder(), out = []; out.skipped = [];
-  for(const z of zipEntries(buf)){ if(zipJunk(z.name)) continue; if(!z.data){ out.skipped.push(zipSkip(z, 'cut off')); continue; }
-    let d = z.data; if(z.m === 8){ if(z.us > 3e7){ out.skipped.push(zipSkip(z, 'too big')); continue; } try{ d = await zipInflate(d); }catch(_){ out.skipped.push(zipSkip(z, typeof DecompressionStream === 'function' ? 'damaged' : 'this browser cannot unzip it')); continue; } } else if(z.m !== 0){ out.skipped.push(zipSkip(z, 'unknown compression')); continue; }
-    if(z.crc != null && crc32(d) !== z.crc){ out.skipped.push(zipSkip(z, 'damaged')); continue; } out.push(/(^|\/)files\/[^/]+$/.test(z.name) ? {name: zipBase(z.name), data: d} : {name: zipBase(z.name), text: D.decode(d), ...(z.name.includes('/') ? {path: z.name} : {})}); }   // a kept file (files/…) stays bytes; a note keeps where it was in the zip, so two README.md in two folders are two notes
+/* Dec 23: a zip is read from the file a window at a time, so a backup with large files in it opens on any computer (it used to be read whole into memory, which stops at about 2 GB).
+   zipWin answers any stretch of it; zipHeads lists its entries, the same way zipEntries does for bytes already in memory */
+function zipWin(src){ const B = src instanceof Blob ? src : new Blob([src]), WIN = 1 << 24; let a = 0, w = new Uint8Array(0);
+  return {size: B.size, blob: (o, n) => B.slice(o, o + n), at: async (o, n) => { if(o < a || o + n > a + w.length){ a = o; w = new Uint8Array(await B.slice(o, o + Math.max(n, WIN)).arrayBuffer()); } return w.subarray(o - a, o - a + n); }}; }
+const u8v = u => new DataView(u.buffer, u.byteOffset, u.byteLength);
+async function zipHeads(Z){ const D = new TextDecoder(), out = [], n = Z.size, t0 = Math.max(0, n - 22 - 65535 - 76), T = u8v(await Z.at(t0, n - t0)); let e = -1;
+  for(let i = T.byteLength - 22; i >= 0; i--) if(T.getUint32(i, true) === 0x06054b50){ e = i; break; }
+  if(e >= 0){ let p = T.getUint32(e + 16, true);
+    if(e >= 20 && T.getUint32(e - 20, true) === 0x07064b50){ const z = T.getUint32(e - 8, true) * 4294967296 + T.getUint32(e - 12, true); if(z + 56 <= n){ const v = u8v(await Z.at(z, 56)); if(v.getUint32(0, true) === 0x06064b50) p = v.getUint32(52, true) * 4294967296 + v.getUint32(48, true); } }
+    while(p + 46 <= n){ const v = u8v(await Z.at(p, 46)); if(v.getUint32(0, true) !== 0x02014b50) break; const nl = v.getUint16(28, true), xl = v.getUint16(30, true), cl = v.getUint16(32, true);
+      out.push({name: D.decode(await Z.at(p + 46, Math.min(nl, n - p - 46))), m: v.getUint16(10, true), crc: v.getUint32(16, true), cs: v.getUint32(20, true), us: v.getUint32(24, true), off: v.getUint32(42, true)}); p += 46 + nl + xl + cl; }
+    for(const z of out){ if(z.off + 30 > n) continue; const v = u8v(await Z.at(z.off, 30)); if(v.getUint32(0, true) !== 0x04034b50) continue; const st = z.off + 30 + v.getUint16(26, true) + v.getUint16(28, true); if(st + z.cs <= n) z.st = st; } }
+  else { let p = 0;   // no directory: a cut-off file. Walk the local headers
+    while(p + 30 <= n){ const v = u8v(await Z.at(p, 30)); if(v.getUint32(0, true) !== 0x04034b50) break; const nl = v.getUint16(26, true), cs = v.getUint32(18, true), st = p + 30 + nl + v.getUint16(28, true), z = {name: D.decode(await Z.at(p + 30, Math.min(nl, n - p - 30))), m: v.getUint16(8, true), cs, us: v.getUint32(22, true), crc: null}; out.push(z);
+      if((v.getUint16(6, true) & 8) || st + cs > n) break; z.st = st; p = st + cs; } }
+  return out; }
+/* every entry that can be read, and in .skipped the ones that cannot, each with its reason; .lost holds their names. A kept file (files/…) stays bytes, a large one a Blob; a note keeps where it was in the zip,
+   so two README.md in two folders are two notes */
+async function zipReadAll(src){ const D = new TextDecoder(), out = [], Z = zipWin(src), BIG = 1 << 24; out.skipped = []; out.lost = [];
+  for(const z of await zipHeads(Z)){ if(zipJunk(z.name)) continue; const file = /(^|\/)files\/[^/]+$/.test(z.name), lose = why => { out.skipped.push(zipSkip(z, why)); out.lost.push(file ? 'files/' + zipBase(z.name) : zipBase(z.name)); };
+    if(z.st == null){ lose('cut off'); continue; } if(z.m !== 0 && z.m !== 8){ lose('unknown compression'); continue; } if(z.m === 8 && !file && z.us > 3e7){ lose('too big'); continue; }
+    let d; try{ d = file && z.cs > BIG ? Z.blob(z.st, z.cs) : await Z.at(z.st, z.cs); if(z.m === 8) d = file && z.us > BIG ? await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() : await zipInflate(d);
+      if(z.crc != null && (d instanceof Blob ? await crcBlob(d) : crc32(d)) !== z.crc){ lose('damaged'); continue; } }catch(_){ lose(z.m === 8 && typeof DecompressionStream !== 'function' ? 'this browser cannot unzip it' : 'damaged'); continue; }
+    out.push(file ? {name: zipBase(z.name), data: d instanceof Blob ? d : d.slice()} : {name: zipBase(z.name), text: D.decode(d), ...(z.name.includes('/') ? {path: z.name} : {})}); }
   return out; }
 const slug = t => t.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 48) || 'card';
 const placeOf = c => c.place === 'archive' ? (c.arch || 'done') : c.place === 'desk' ? 'desk' : c.someday ? 'someday' : 'drawer';
@@ -5643,15 +5666,56 @@ function histParse(text){ const p = text.replace(/\r/g, '').split(/\n<!-- versio
 const LASTX = (MINE ? MINE_KEY : 'desk.demo') + '.lastExport';
 function ownPick(which){ const now = iso(simNow()), last = localStorage.getItem(LASTX) || '', wk = isoDay(S.day - 6), order = [...S.desk, ...S.cards.filter(c => !S.desk.includes(c.id)).map(c => c.id)];
   return order.map(byId).filter(c => c && !c.occOf && !c.virt && (which === 'today' ? c.changed.slice(0, 10) === now.slice(0, 10) : which === 'week' ? c.changed.slice(0, 10) >= wk : which === 'since' ? !last || c.changed >= last : true)); }
-function ownFiles(which){ const cs = ownPick(which || 'all'), fs = []; cs.forEach(c => { fs.push({name: `${c.uid}-${slug(c.t).slice(0, 40)}.md`, text: mdOf(c)}); if(c.hist && c.hist.length) fs.push({name: `${c.uid}.history.md`, text: histOf(c)}); }); if(EVS.length) fs.push({name: 'calendar.ics', text: icsOut()}); return {cs, fs}; }
-function ownExport(which, opt){ const {cs, fs} = ownFiles(which); if(!cs.length && !EVS.length){ note('Nothing to export for that choice'); return null; }
-  if(filesOf(cs).length) return zipWithFiles(fs, cs).then(skip => { const b = ownExportZip(which, opt, cs, fs); if(skip.length) note(`Too big for the zip, so it stays on this desk: ${skip.slice(0, 2).join(', ')}${skip.length > 2 ? ' and ' + (skip.length - 2) + ' more' : ''}`); return b; });   // files are read from the folder first, so this one waits for them
-  return ownExportZip(which, opt, cs, fs); }
-function ownExportZip(which, opt, cs, fs){
-  const b = zipMake(fs), a = document.createElement('a'), now = iso(simNow()), bk = !!(opt && opt.backup); cs.forEach(ship); /* any export sends these versions out, a backup too: a later change knows what it came after */ a.href = URL.createObjectURL(b); a.download = `desknotes-${which || 'all'}-${now.slice(0, 10)}.zip`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  if(!bk){ cs.forEach(c => { c.sync = hc(c); c.syncN = c.notes; wixDirty(c); }); localStorage.setItem(LASTX, now); const l = $('#ownlast'); if(l) l.textContent = now; }   // a backup is not a send: it leaves "changed since the last copy or export" alone
-  if((which || 'all') === 'all'){ try{ localStorage.setItem(LASTB, now); }catch(_){} }   // only a whole-desk file counts as a backup; a partial export does not
-  mineSave(); bkCheck(); note(bk ? `Backed up ${cs.length} cards · ${Math.max(1, Math.round(b.size / 1024))} KB · in your Downloads folder` : `Exported ${cs.length} cards · ${b.size} bytes`); return b; }
+function ownFiles(which){ const cs = ownPick(which || 'all'), fs = []; cs.forEach(c => { fs.push({name: `${c.uid}-${slug(c.t).slice(0, 40)}.md`, text: mdOf(c), title: c.t}); if(c.hist && c.hist.length) fs.push({name: `${c.uid}.history.md`, text: histOf(c), title: c.t + ', earlier versions'}); }); if(EVS.length) fs.push({name: 'calendar.ics', text: icsOut()}); return {cs, fs}; }
+/* A backup (Dec 23) holds everything this desk keeps, says exactly what that is, and is read back before it counts.
+   Its first entry, backup.txt, lists every other entry with its size, then what was left out and why. The desk is called backed up only when nothing was left out: a file too big for one zip,
+   a file that could not be read, or one in a notes folder that is not connected makes the backup partial, which its name, the line at the top right and Your notes all say until a whole one is made.
+   A file a note links that this desk never had (it came in a desk message, which carries no files) cannot be backed up here: it is named, and the backup is still whole */
+const BKF = 'backup.txt', ZIP_MAX = 4e9, oneLine = (t, n) => String(t).replace(/\s+/g, ' ').trim().slice(0, n || 80), plur = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const andMore = (a, n = 3) => a.slice(0, n).join(', ') + (a.length > n ? ` and ${a.length - n} more` : '');
+const gapList = out => andMore(out.map(([n, why]) => `${n} (${why})`));
+function bkText(i, fs){ return `DeskNotes backup 1\nmade: ${i.at}\ndesk: ${i.desk}\nresult: ${i.out.length ? 'partial, ' + plur(i.out.length, 'file') + ' left out' : 'complete'}\nnotes: ${i.notes}\nevents: ${i.events}\nfiles: ${i.files}\n`
+  + `\nIn this zip: size in bytes, name, title\n` + fs.map(f => `in\t${f.size}\t${f.name}\t${f.title ? oneLine(f.title) : ''}`).join('\n') + '\n'
+  + (i.out.length ? `\nLeft out, still on the desk that made this\n` + i.out.map(([n, why]) => `out\t${n}\t${why}`).join('\n') + '\n' : '')
+  + (i.absent.length ? `\nLinked from a note, but not on the desk that made this\n` + i.absent.map(n => `absent\t${n}`).join('\n') + '\n' : '')
+  + `\nNot in any backup: pins, gathered cards, view choices and the Review schedule. They belong to one browser.\n`; }
+function bkParse(fs){ const f = fs.find(x => x.name === BKF && /^DeskNotes backup/.test(x.text || '')); if(!f) return null; const L = f.text.replace(/\r/g, '').split('\n').map(l => l.split('\t')), pick = k => L.filter(l => l[0] === k && l[1]);
+  return {at: ((L.find(l => l[0].startsWith('made:')) || [''])[0].slice(5)).trim(), has: pick('in').map(l => ({name: l[2] || '', title: l[3] || ''})).filter(x => x.name), out: pick('out').map(l => [l[1], l[2] || 'left out']), absent: pick('absent').map(l => l[1])}; }
+let BKBUSY = null;
+function ownExport(which, opt){ return BKBUSY || (BKBUSY = ownExportGo(which || 'all', opt).finally(() => { BKBUSY = null; })); }   // one at a time: a second x while one is being made is the same backup
+async function ownExportGo(which, opt){ const all = which === 'all', bk = !!(opt && opt.backup);
+  if(all && FS.dir && FS.perm !== 'granted' && FS.perm !== 'denied' && bkLinks()) await reconnectFolder();   // the files are in the folder: Chrome's own question comes first, while the key press still counts
+  const {cs, fs} = ownFiles(which), now = iso(simNow()), sent = cs.map(c => [c, hc(c), c.notes, vid(c)]); if(!cs.length && !EVS.length){ note('Nothing to export for that choice'); return null; }
+  if(fs.length > 5000 || bkLinks()) note(bk ? 'Making the backup…' : 'Making the zip…');
+  const g = await zipFiles(cs, all), info = {at: now, desk: deskMe().name, notes: cs.length, events: EVS.length, files: g.fs.length, out: g.out, absent: g.absent};
+  const make = async files => { const list = [...fs, ...files], E = new TextEncoder(); if(all){ list.forEach(f => { f.size = f.data ? f.data.size : E.encode(f.text).length; }); list.unshift({name: BKF, text: bkText(info, list)}); } const b = zipMake(list); return {b, bad: await zipCheck(b, list)}; };
+  let r = await make(g.fs);
+  if(r.bad.length && g.fs.length){ info.out = [...g.fs.map(f => [f.name.slice(6), 'this browser had no room to pack it']), ...g.out]; info.files = 0; r = await make([]); }   // the notes come first: a zip without the files is better than none
+  if(r.bad.length){ bkKeep({...info, failed: 1}); bkCheck(); note(`The ${bk ? 'backup' : 'zip'} did not read back, so it was not saved: ${andMore(r.bad)} · try again`); return null; }
+  const b = r.b, part = info.out.length, a = document.createElement('a'); sent.forEach(([c, h, n, v]) => { linAdd(c, v); if(!bk){ c.sync = h; c.syncN = n; } });   /* any export sends these versions out, a backup too: a later change knows what it came after. A backup is not a send: it leaves "changed since the last copy or export" alone */
+  a.href = URL.createObjectURL(b); a.download = `desknotes-${which}-${now.slice(0, 10)}${part ? '-partial' : ''}.zip`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  if(!bk){ try{ localStorage.setItem(LASTX, now); }catch(_){} const l = $('#ownlast'); if(l) l.textContent = now; }
+  if(all){ if(!part) try{ localStorage.setItem(LASTB, now); }catch(_){} bkKeep(info); }   // only a whole-desk file with nothing left out counts as a backup
+  mineSave(); bkCheck(); bkDraw(); const what = plur(info.notes, 'note') + (info.files ? ' and ' + plur(info.files, 'file') : ''), size = Math.max(1, Math.round(b.size / 1024)).toLocaleString() + ' KB', lacks = info.absent.length ? ` · linked but not on this desk: ${andMore(info.absent)}` : '';
+  note(part ? `Partial ${bk ? 'backup' : 'export'}: ${what} are in it. Left out: ${gapList(info.out)}` : bk ? `Backed up and checked · ${what} · ${size} · in your Downloads folder${lacks}` : `Exported ${what} · ${size}${lacks}`); return b; }
+/* the check: the finished zip is read back the way a restore reads it, and every entry has to be there with the bytes that went in */
+async function zipCheck(b, files){ const bad = []; try{ const Z = zipWin(b), by = new Map((await zipHeads(Z)).map(z => [z.name, z]));
+    for(const f of files){ const z = by.get(f.name), ok = z && z.st != null && z.cs === f.size && z.crc === f.crc && (z.cs > PIECE ? await crcBlob(Z.blob(z.st, z.cs)) : crc32(await Z.at(z.st, z.cs))) === f.crc; if(!ok) bad.push(f.title || f.name); } }catch(e){ console.error('backup check', e); bad.push('the zip itself'); } return bad; }
+/* what the last whole-desk export held, for the line at the top right and for Your notes */
+const BKINFO = (MINE ? MINE_KEY : 'desk.demo') + '.lastBackupInfo', bkInfo = () => { try{ return JSON.parse(localStorage.getItem(BKINFO) || 'null'); }catch(_){ return null; } };
+function bkKeep(i){ try{ localStorage.setItem(BKINFO, JSON.stringify({...i, out: i.out.slice(0, 50), nOut: i.out.length, absent: i.absent.slice(0, 50), nAbsent: i.absent.length})); }catch(_){} }
+const bkLinks = () => S.cards.some(c => c.notes && c.notes.includes('](files/'));
+let BKOLD = null; const bkUnchecked = () => { if(BKOLD == null) BKOLD = bkLinks(); return BKOLD; };   // a backup from before Dec 23 could leave files out without saying so. Looked at once a session: it only matters until the next backup
+function bkHTML(){ const i = bkInfo(), last = localStorage.getItem(LASTB), li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`; let h = '';
+  if(i) h = i.failed ? `<p><b>The last try, ${esc(i.at)}, failed its check and was not saved.</b>${last ? ' Last whole backup: ' + esc(last) + '.' : ''}</p>`
+    : i.nOut ? `<p><b>Last backup, ${esc(i.at)}: partial.</b> ${plur(i.notes, 'note')} and ${plur(i.files, 'file')} are in it. ${last ? 'Last whole backup: ' + esc(last) + '.' : 'No whole backup yet.'} Left out:</p>${li([...i.out.map(([n, w]) => `${n}: ${w}`), ...(i.nOut > i.out.length ? [`and ${i.nOut - i.out.length} more`] : [])])}`
+    : `<p>Last backup, ${esc(i.at)}: complete and checked. ${plur(i.notes, 'note')} and ${plur(i.files, 'file')}.</p>`;
+  else if(last) h = `<p>Last backup: ${esc(last)}${bkUnchecked() ? ', by an older DeskNotes that did not check for files it left out' : ''}.</p>`;
+  if(i && i.nAbsent) h += `<p>Linked from your notes, but not on this desk:</p>${li([...i.absent, ...(i.nAbsent > i.absent.length ? [`and ${i.nAbsent - i.absent.length} more`] : [])])}`;
+  if(INGAP) h += `<p><b>The zip brought in at ${esc(INGAP.at)} had gaps:</b></p>${li(INGAP.list)}`;
+  return h; }
+function bkDraw(){ const el = $('#bkinfo'); if(el) el.innerHTML = bkHTML(); }
+let INGAP = null, INSEEN = true;   // what the last zip brought in said it had and did not
 /* A status and its action travel together. A reconnect can never fall
    through to a picker or an export, even if permission changed in flight. */
 const LASTB = (MINE ? MINE_KEY : 'desk.demo') + '.lastBackup', FIRSTB = (MINE ? MINE_KEY : 'desk.demo') + '.firstSeen', BK_DAYS = 5, BK_FIRST = 2;
@@ -5661,17 +5725,20 @@ function deskStatus(){
   if(FS.dir && FS.perm && FS.perm !== 'granted')
     return {text:'Reconnect notes folder · Space s f', action:reconnectFolder};
   if(FS.dir && FS.err) return {text:'Folder sync failed · Retry', action:()=>fsSync('retry')};
+  const toBackup=()=>{ INSEEN=true; if(!$('#help').open)toggleHelp(true); helpTab(3); };
   let reason=SAVEFAIL ? 'Not saved · storage full' : SAVELEN>4e6 ? 'Storage nearly full' : '';
+  if(!reason && !INSEEN) return {text:'The zip you brought in had gaps · See what', action:toBackup};
   if(!reason && S.cards.some(c=>!c.occOf && !c.virt && !c.cal)) try{
     const now=simNow();
     if(!localStorage.getItem(FIRSTB)) localStorage.setItem(FIRSTB,iso(now));
     const last=localStorage.getItem(LASTB), since=Math.floor((now-new Date((last || localStorage.getItem(FIRSTB)).replace(' ','T')))/864e5);
-    if(since >= (last ? BK_DAYS : BK_FIRST)) reason=last ? 'Last backup '+since+' days ago' : 'Not backed up yet';
+    const info=bkInfo();
+    if(info && info.failed) reason='Last backup failed its check';
+    else if(info && info.nOut) reason='Last backup left out '+plur(info.nOut,'file');
+    else if(last && !info && bkUnchecked()) reason='Last backup may lack files';
+    else if(since >= (last ? BK_DAYS : BK_FIRST)) reason=last ? 'Last backup '+since+' days ago' : 'Not backed up yet';
   }catch(_){}
-  if(reason) return {text:reason+' · Backup options', action:()=>{
-    if(!$('#help').open)toggleHelp(true);
-    helpTab(3);
-  }};
+  if(reason) return {text:reason+' · Backup options', action:toBackup};
 }
 function bkCheck(){
   const el=$('#bk'), item=deskStatus();
@@ -5692,18 +5759,30 @@ $('#bk').addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); if(!e.repeat) e.currentTarget.click(); }
 });
 function bkInit(){ if(MINE){ try{ navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); }catch(_){} } bkCheck(); }   // asks the browser to keep this storage: harmless, and not a backup
-async function ownImport(buf){ if(deskCopy.recognizes(buf))return deskCopy.read(new Blob([buf]));  let fs; try{ fs = await zipReadAll(buf); }catch(e){ note('That file is not a .zip'); return false; } if(!fs.length && !fs.skipped.length){ note('That file is not a .zip, or it is empty'); return false; } const bin = fs.filter(f => f.data), txt = fs.filter(f => !f.data); txt.skipped = fs.skipped; const kept = bin.length ? await zipFilesIn(bin) : 0;
-  if(!txt.length && !txt.skipped.length){ note(kept ? `${kept} file${kept === 1 ? '' : 's'} kept` : 'Nothing new in that file'); return kept ? {added: 0, updated: 0, skipped: 0, both: 0, bothTitles: [], gone: []} : false; } return ownImportFiles(txt); }
+async function ownImport(src){ const B = src instanceof Blob ? src : new Blob([src]); let fs; try{ if(deskCopy.recognizes(await B.slice(0, 64).arrayBuffer())) return deskCopy.read(B); fs = await zipReadAll(B); }catch(e){ console.error(e); note('That file could not be read'); return false; } if(!fs.length && !fs.skipped.length){ note('That file is not a .zip, or it is empty'); return false; }
+  const inv = bkParse(fs), bin = fs.filter(f => f.data), txt = fs.filter(f => !f.data && f !== (inv && fs.find(x => x.name === BKF))); txt.skipped = fs.skipped; txt.inv = inv; const kept = await zipFilesIn(bin), gaps = await zipGaps(inv, fs, kept);
+  INGAP = gaps.length ? {at: iso(simNow()), list: gaps} : null; INSEEN = !gaps.length; bkDraw(); bkCheck(); txt.gaps = gaps.length ? ` · ${gaps[0]}${gaps.length > 1 ? ` and ${gaps.length - 1} more: ? 4 lists them` : ''}` : '';
+  if(!txt.length && !txt.skipped.length){ note((kept.n ? `${plur(kept.n, 'file')} kept` : 'Nothing new in that file') + txt.gaps); return kept.n ? {added: 0, updated: 0, skipped: 0, both: 0, bothTitles: [], gone: []} : false; } return ownImportFiles(txt); }
+/* what a zip should have brought and did not: entries its own list names that are not in it, files it says were left out, files its notes link that came neither with it nor before it (a backup from before
+   Dec 23 has no list, so this is how its gaps show), and files that could not be kept here. A desk message carries no files by design, so for one only missing notes count */
+async function zipGaps(inv, fs, kept){ const out = [], msg = fs.find(f => f.name === MSGF), got = new Set([...fs.map(f => (f.data ? 'files/' : '') + f.name), ...fs.lost]);
+  if(inv){ const miss = inv.has.filter(x => !got.has(x.name)), nt = miss.filter(x => !x.name.startsWith('files/')), fl = miss.filter(x => x.name.startsWith('files/')); nt.forEach(x => out.push(`${x.title ? '“' + x.title + '”' : x.name}: listed in the backup, not in the zip`)); fl.forEach(x => out.push(`${x.name.slice(6)}: listed in the backup, not in the zip`)); }
+  if(msg){ const n = +((/^cards: (\d+)/m.exec(msg.text) || [])[1] || 0), isN = x => /\.md$/i.test(x) && !/\.history\.md$/i.test(x), have = fs.filter(f => !f.data && isN(f.name)).length + fs.lost.filter(isN).length; if(have < n) out.push(`${plur(n - have, 'note')} the message says it carries, not in the zip`); }
+  else { const why = new Map((inv ? inv.out : []).map(([n, w]) => [n, 'left out when the backup was made, ' + w])), abs = new Set(inv ? inv.absent : []), told = new Set([...(inv ? inv.has.map(x => x.name) : []), ...fs.lost]);
+    for(const n of new Set([...why.keys(), ...filesOf(fs.filter(f => f.text && f.text.includes('](files/')).map(f => ({notes: f.text})))])){ if(told.has('files/' + n) || await fileGet(n)) continue; out.push(`${n}: ${why.get(n) || (abs.has(n) ? 'was not on the desk that made the backup' : 'linked from a note, not in the zip and not on this desk')}`); } }
+  kept.bad.forEach(n => out.push(`${n}: could not be kept here, no room or no access`)); kept.aside.forEach(([n, m]) => out.push(`${n}: a different file with that name is here already, so the zip’s is kept as ${m}`));
+  return out; }
 function ownImportFiles(fs, quiet){
   if(fs.some(f=>f.name==='desknotes-copy.json')){note('Use Review a copy in Sync');return false}
+  const isMd = f => /\.md$/i.test(f.name) && !/\.history\.md$/i.test(f.name), unread = fs.filter(f => isMd(f) && !mdParse(f.text, f.name)).map(f => zipBase(f.name) + (f.text.trim() ? ' (not a note DeskNotes can read)' : ' (empty)'));   // Dec 23: a note that opens but does not parse is named too, never dropped without a word
   const msg = syncParse(fs); if(msg && msg.id === deskMe().id){ note(syncLine({own: true})); return false; }
-  const tOf = new Map(msg ? msg.pairs.map(([u, , t]) => [u, t]) : []), sk = (fs.skipped || []).map(x => { const u = (/^([a-z0-9]+)-/i.exec(x) || [])[1], t = u && tOf.get(u); return t ? `“${t}”` + x.slice(x.lastIndexOf(' (')) : x; });   // name the note, not its file
-  const bad = sk.length ? ` · could not read ${sk.slice(0, 3).join(', ')}${fs.skipped.length > 3 ? ' and ' + (fs.skipped.length - 3) + ' more' : ''}` : '';   // an entry that cannot be read never stops the rest
+  const tOf = new Map(msg ? msg.pairs.map(([u, , t]) => [u, t]) : (fs.inv ? fs.inv.has : []).filter(x => x.title).map(x => [x.name.split('-')[0], x.title])), sk = [...(fs.skipped || []), ...unread].map(x => { const u = (/^([a-z0-9]+)-/i.exec(x) || [])[1], t = u && tOf.get(u); return t ? `“${t}”` + x.slice(x.lastIndexOf(' (')) : x; });   // name the note, not its file
+  const bad = (sk.length ? ` · could not read ${andMore(sk)}` : '') + (fs.gaps || '');   // an entry that cannot be read never stops the rest
   if(msg){ const had = new Set((deskPeers()[msg.id] || {}).has || []); if(had.size) liveCards().forEach(c => { if(had.has(dKey(c.uid, dRev(c)))){ c.sync = dRev(c); c.syncN = c.notes; wixDirty(c); } }); }   // what that desk held when it last wrote, and we still hold unchanged, is the common state: only it changed since
   const icz = fs.filter(f => /\.ics$/i.test(f.name)), runIcs = () => icz.length ? icsImport(icz.map(f => f.text).join('\n')) : null; let cr = null;   // calendar after the cards, so event cards match by key, not twice
   const H = {}; fs.filter(f => /\.history\.md$/i.test(f.name)).forEach(f => H[f.name.replace(/^.*\//, '').replace(/\.history\.md$/i, '')] = histParse(f.text));
   const tombs = goneList(msg ? msg.gone : goneParse(fs)), gm = goneMatches(tombs), dead = new Set(gm.filter(x => !x.keep).map(x => x.c.id));   // events the other desk's calendar dropped: this desk's copies go too, and are not sent back
-  const mdFs = fs.filter(f => /\.md$/i.test(f.name) && !/\.history\.md$/i.test(f.name)), bn = f => f.name.replace(/^.*\//, ''), base1 = new Map(); mdFs.forEach(f => { const k = bn(f).toLowerCase(), p = f.path || f.name; if(!base1.has(k) || p < base1.get(k)) base1.set(k, p); });
+  const mdFs = fs.filter(isMd), bn = f => f.name.replace(/^.*\//, ''), base1 = new Map(); mdFs.forEach(f => { const k = bn(f).toLowerCase(), p = f.path || f.name; if(!base1.has(k) || p < base1.get(k)) base1.set(k, p); });
   const seen = new Set(), mdName = f => { const b = bn(f), p = f.path || f.name; return base1.get(b.toLowerCase()) === p ? b : p; };   // Dec 23: a second file of the same name (another folder of the zip) is a note of its own, named by its path; the one whose path sorts first keeps the name it always had, whatever order the zip lists them in
   const plan = mdFs.map(f => mdParse(f.text, mdName(f))).filter(o => o && o.uid && !seen.has(o.uid) && seen.add(o.uid)).map(o => {
     const c = cxUids().get(o.uid) || (o.cal && S.cards.find(x => keyHit(x, o.cal.keys))), hf = hsh([o.t, o.notes.trim(), o.arch || (o.someday ? 'someday' : o.place)].join('\u0001')), vo = vidOf(o.changed, hf); o.hist = H[o.uid] || [];
@@ -5763,7 +5842,8 @@ function syncMake(full){ const me = deskMe(), all = liveCards(), now = simNow(),
   return {me, cs, files, nAll: all.length, peers: peers.length, digest}; }
 function syncSend(full){ return syncSendZip(syncMake(full), full); }   // a desk message carries notes only: a file linked from a card stays on the desk it was added on, so nothing but text crosses between networks (the owner, Nov 24). A backup (Space x) still keeps the files
 function syncSendZip(m, full){ const blob = zipMake(m.files), a = document.createElement('a'); mineSave(); a.href = URL.createObjectURL(blob); a.download = `desknotes-desk-${slug(m.me.name) || 'desk'}-${iso(simNow()).slice(0, 10)}.zip`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  note(full ? `Everything: all ${m.cs.length} cards · attach the file to an email · Space s sends only what others lack` : m.peers ? `Message for your other desks: ${m.cs.length} card${m.cs.length === 1 ? '' : 's'} some of them lack · attach the file to an email` : `First message: all ${m.cs.length} cards · attach the file to an email`); return m; }
+  const nf = filesOf(m.cs).length, stay = nf ? ` · ${plur(nf, 'linked file')} stay${nf === 1 ? 's' : ''} on this desk` : '';   // Dec 23: it carries the links, and says that the files stay
+  note((full ? `Everything: all ${m.cs.length} cards · attach the file to an email · Space s sends only what others lack` : m.peers ? `Message for your other desks: ${m.cs.length} card${m.cs.length === 1 ? '' : 's'} some of them lack · attach the file to an email` : `First message: all ${m.cs.length} cards · attach the file to an email`) + stay); return m; }
 function syncParse(fs){ const h = fs.find(f => f.name === MSGF), inv = fs.find(f => f.name === INVF); if(!h || !inv) return null; const L = h.text.replace(/\r/g, '').split('\n'); if(!/^(DeskNotes|LifeOS) desk message/.test(L[0])) return null;
   const g = k => ((L.find(l => l.startsWith(k + ':')) || '').slice(k.length + 1)).trim(), pairs = inv.text.replace(/\r/g, '').split('\n').map(l => { const [k, t = ''] = l.split('\t'), a = k.trim().split(' '); return a.length === 2 ? [a[0], a[1], t.trim()] : null; }).filter(Boolean), all = g('all').split(' ');
   const gf = fs.find(f => f.name === GONEF), gone = gf ? gf.text.replace(/\r/g, '').split('\n').map(l => { try{ return JSON.parse(l); }catch(_){ return null; } }).filter(x => x && typeof x.uid === 'string' && typeof x.at === 'string' && Array.isArray(x.keys) && x.keys.every(k => typeof k === 'string')) : [];
@@ -5783,7 +5863,7 @@ function deskRowsHTML(){ const me = deskLoad(MEKEY, null), now = simNow(), ps = 
    Chrome and Edge write it (File System Access); this browser's storage becomes a cache. Safari cannot write a folder: f reads it, and Space s s downloads a message zip (set Safari's download folder to DeskNotes/inbox).
    Rules: a missing file is never a deletion (only removed.txt or a toss is); an iCloud conflict copy ("… 2.md") is merged by version history and then removed; an older version never replaces a newer one ---------- */
 const FSOK = MINE && typeof showDirectoryPicker === 'function', FSK = DKEY + '.dir', FS_COPY = /(?: \d+| \(\d+\))\.md$/i;
-var FS = {dir: null, name: '', perm: '', at: '', n: 0, busy: false, again: false, seen: {}, out: {}, mine: new Set()};   // mine: the notes whose file in the folder this desk wrote from its own card and has not read back since
+var FS = {dir: null, name: '', perm: '', at: '', n: 0, busy: false, again: false, seen: {}, out: {}, mine: new Set(), bad: new Set()};   // bad: files in notes/ that could not be read as notes (Dec 23: the Sync sheet names them). mine: the notes whose file in the folder this desk wrote from its own card and has not read back since
 const idbOpen = () => new Promise((ok, no) => { const r = indexedDB.open('lifeos-folder', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function idbGet(k){ try{ const d = await idbOpen(); return await new Promise(ok => { const q = d.transaction('h').objectStore('h').get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); }catch(_){ return null; } }
 async function idbSet(k, v){ try{ const d = await idbOpen(); return await new Promise(ok => { const t = d.transaction('h', 'readwrite'); t.objectStore('h').put(v, k); t.oncomplete = () => ok(true); t.onerror = () => ok(false); }); }catch(_){ return false; } }
@@ -5820,7 +5900,7 @@ function goneAdopt(gs){ const all = goneList(gs); goneSet(Object.fromEntries(all
 async function fsIngest(notes, ledgers, rm, ics, del){ let lg = 0; ledgers.forEach(t => { if(ledgerLearn(ledgerParse(t))) lg++; });
   const main = [], hist = [], copies = [];
   notes.forEach(r => { const cp = FS_COPY.test(r.file), name = r.file.replace(FS_COPY, '.md'), rec = {name, text: r.text, file: r.file};
-    if(/\.history\.md$/i.test(name)){ (cp ? copies : hist).push(rec); return; } const o = mdParse(r.text, r.file.replace(/^.*\//, '')); if(!o || !o.uid) return; if(!cp){ FS.out[o.uid] = {name, h: hsh(r.text), hf: hfOf(o)}; FS.mine.delete(o.uid); }
+    if(/\.history\.md$/i.test(name)){ (cp ? copies : hist).push(rec); return; } const o = mdParse(r.text, r.file.replace(/^.*\//, '')); if(!o || !o.uid){ FS.bad.add(r.file); return; } FS.bad.delete(r.file); if(!cp){ FS.out[o.uid] = {name, h: hsh(r.text), hf: hfOf(o)}; FS.mine.delete(o.uid); }
     const c = cxUids().get(o.uid); if(!cp && c && hc(c) === hfOf(o)) return; (cp ? copies : main).push(rec); });
   const rmF = rm ? [{name: GONEF, text: rm}] : [], icF = ics ? [{name: 'calendar.ics', text: ics}] : []; let rep = '';
   if(main.length){ const r = ownImportFiles([...main, ...hist, ...rmF, ...icF], true); if(r && r.added + r.updated + r.both) rep = 'yes'; }
@@ -5850,10 +5930,11 @@ async function fsSync(why){ if(!FS.dir) return; if(FS.busy){ FS.again = true; re
       for(const n of names){ if(!n.includes('/') && inMon.has(n.replace(FS_COPY, '.md')) && !FS_COPY.test(n)){ await fsNDel(D, n); continue; }   // moved into its month already: the old copy goes
         here.add(n); const t = await fsNRead(D, n, FS_COPY.test(n) ? null : 'N/' + n); if(t != null) notes.push({file: n, text: t}); }
       const rm = await fsRead(FS.dir, GONEF, 'R'), ics0 = await fsRead(FS.dir, 'calendar.ics', 'C'), ics = ics0 && hsh(ics0) !== FS.out['calendar.ics'] ? ics0 : null;
+      FS.bad.forEach(n => { if(!here.has(n)) FS.bad.delete(n); });
       Object.keys(FS.out).forEach(k => { const w = FS.out[k]; if(w && w.name && !here.has(w.name)) delete FS.out[k]; else if(/\.history\.md$/.test(k) && !here.has(k)) delete FS.out[k]; });   // a missing file is written again, never read as a deletion
       await fsIngest(notes, ledgers, rm && hsh(rm) !== FS.out[GONEF] ? rm : null, ics, n => fsNDel(D, n));
       const done = await D.inbox.getDirectoryHandle('done', {create: true});
-      for(const [n, h] of await fsList(D.inbox)) if(/\.zip$/i.test(n)){ const buf = await (await h.getFile()).arrayBuffer(); await ownImport(buf); await fsPut(done, n, buf); await fsDel(D.inbox, n); }   // imported once, then out of the way
+      for(const [n, h] of await fsList(D.inbox)) if(/\.zip$/i.test(n)){ const zf = await h.getFile(); await ownImport(zf); await fsPut(done, n, zf); await fsDel(D.inbox, n); }   // imported once, then out of the way
       const ph = await fsRead(D.inbox, 'phone.txt', 'P'); if(ph != null && phoneTake(ph) < 0) delete FS.seen.P;   // D-70: read, never written
       FS.full = Date.now(); }
     else { const due = fsDue(); for(const c of due){ const w = FS.out[c.uid]; if(w && w.name){ const t = await fsNRead(D, w.name, 'N/' + w.name); if(t != null) notes.push({file: w.name, text: t}); } }
@@ -5898,7 +5979,7 @@ async function reconnectFolder(){
 }
 async function fsPick(){ if(!MINE){ note('The notes folder is for your own desk: open the page without ?demo'); return; } if(!FSOK){ fsOpenRead(); return; }
   if(FS.dir && FS.perm !== 'granted') return reconnectFolder();
-  try{ const d = await showDirectoryPicker({id: 'lifeos', mode: 'readwrite'}); FS.dir = d; FS.name = d.name; FS.seen = {}; FS.out = {}; FS.mine = new Set(); FS.perm = 'granted'; await idbSet(FSK, d); await fsSync('pick'); await filesToFolder(); note(`Notes folder: ${d.name} · ${FS.n} notes saved there`); }
+  try{ const d = await showDirectoryPicker({id: 'lifeos', mode: 'readwrite'}); FS.dir = d; FS.name = d.name; FS.seen = {}; FS.out = {}; FS.mine = new Set(); FS.bad = new Set(); FS.perm = 'granted'; await idbSet(FSK, d); await fsSync('pick'); const beside = await filesToFolder(); note(`Notes folder: ${d.name} · ${FS.n} notes saved there${beside ? ' · ' + beside : ''}`); }
   catch(e){ if(!e || e.name !== 'AbortError') note('Could not use that folder: ' + (e && e.message || e)); } fsDraw(); }
 /* Safari (and any browser without folder writing): read the folder once with the system picker. It reads; it never writes */
 function fsOpenRead(){ const i = document.createElement('input'); i.type = 'file'; i.webkitdirectory = true; i.multiple = true; i.style.display = 'none'; document.body.appendChild(i);
@@ -5918,7 +5999,7 @@ function syncClose(){ if(!S.syncp) return false; S.syncp = false; $('#syncp')?.c
 function syncDraw(){ if(!S.syncp) return; let el = $('#syncp'); if(!el){ el = document.createElement('dialog'); el.id = 'syncp'; el.setAttribute('aria-label','Sync'); el.oncancel=syncClose; document.body.appendChild(el); }
   const fb=document.activeElement?.closest?.('#syncp button'),selected=fb?(fb.dataset.copy||'exit'):null;
   const me = deskMe(), now = simNow(), ps = Object.entries(deskPeers()), pk = syncPick(false), kb = Math.max(1, Math.round(pk.cs.reduce((a, c) => a + mdOf(c).length, 0) / 1024)), row = (a, b) => `<div class="srow"><b>${esc(a)}</b><span>${b}</span></div>`;
-  const fl = !MINE ? 'only on your own desk (no ?demo)' : FS.dir ? (FS.perm === 'granted' ? `${esc(FS.name)} · saved ${FS.at || '…'} · ${FS.n} notes${FS.err ? ' · ' + esc(FS.err) : ''}` : `${esc(FS.name)} · <b>f</b> reconnects (one click)`) : FSOK ? 'none · <b>f</b> chooses one (iCloud Drive › DeskNotes)' : 'this browser reads a folder (<b>f</b>) but cannot write one · <b>s</b> downloads to it';
+  const fl = !MINE ? 'only on your own desk (no ?demo)' : FS.dir ? (FS.perm === 'granted' ? `${esc(FS.name)} · saved ${FS.at || '…'} · ${FS.n} notes${FS.bad.size ? ' · could not read ' + esc(andMore([...FS.bad].map(zipBase), 2)) : ''}${FS.err ? ' · ' + esc(FS.err) : ''}` : `${esc(FS.name)} · <b>f</b> reconnects (one click)`) : FSOK ? 'none · <b>f</b> chooses one (iCloud Drive › DeskNotes)' : 'this browser reads a folder (<b>f</b>) but cannot write one · <b>s</b> downloads to it';
   el.innerHTML = `<div class="sh"><span>Sync</span><span>this desk: ${esc(me.name)}</span></div>` + row('Folder', fl)
     + ps.map(([id, p]) => { const d = Math.floor((now - dparse(p.at)) / 864e5), g = syncGap(id); return row(p.name, `heard ${d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'} · ${g ? 'lacks ' + g + esc(syncNames(id)) : 'up to date'}`); }).join('')
     + `<div class="sf"><span><b>s</b> send changes · ${pk.cs.length ? `${pk.cs.length} note${pk.cs.length === 1 ? '' : 's'} · ${kb} KB` : 'every desk is up to date'}</span><span><b>x</b> back up everything · <b>:sendall</b> send everything</span></div><div class="sf"><span>drop a .zip anywhere to bring it in</span><span><b>u</b> undoes an import</span></div><div class="sf"><button data-copy="out">Prepare a copy · p</button><button data-copy="in">Review a copy · r</button><button data-exit>Close · Esc</button></div>`;
@@ -5993,7 +6074,7 @@ function icsOut(){ const f = ms => new Date(ms).toISOString().replace(/[-:]/g, '
   const tm = (k, e, ms) => { const w = e.tz && e.tz !== 'UTC' ? wall(ms, e.tz) : null; return w ? `${k};TZID=${e.tz}:${w}` : e.rrule && !e.tz ? `${k}:${lc(ms)}` : `${k}:${f(ms)}`; };
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DeskNotes//desk//EN', ...EVS.flatMap(e => ['BEGIN:VEVENT', `UID:${e.uids[0]}`, ...(e.uids.length > 1 ? [`X-LIFEOS-UIDS:${e.uids.join(',')}`] : []), `X-LIFEOS-SOURCES:${e.src.join(',')}`, ...(e.rid ? [`RECURRENCE-ID;VALUE=DATE:${fd(e.rid)}`] : []),
     e.all ? `DTSTART;VALUE=DATE:${fd(e.sd)}` : tm('DTSTART', e, e.s), e.all ? `DTEND;VALUE=DATE:${fd(e.ed)}` : tm('DTEND', e, e.e), `SUMMARY:${q(e.t)}`, ...(e.loc ? [`LOCATION:${q(e.loc)}`] : []), ...(e.rrule ? [`RRULE:${e.rrule}`] : []), ...((e.ex || []).length ? [`EXDATE;VALUE=DATE:${e.ex.map(fd).join(',')}`] : []), `SEQUENCE:${e.seq || 0}`, ...(e.lm ? [`LAST-MODIFIED:${e.lm}`] : []), 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n') + '\r\n'; }
-function ownFile(file){ if(/\.dncopy\.zip$/i.test(file.name))return deskCopy.read(file);  if(/\.ics$/i.test(file.name) || /calendar/.test(file.type)) return file.text().then(t => icsImport(t, file.name)); if(/\.(md|markdown|txt)$/i.test(file.name)) return file.text().then(t => ownImportFiles([{name: file.name.replace(/\.(markdown|txt)$/i, '.md'), text: t}])); return file.arrayBuffer().then(ownImport); }
+function ownFile(file){ if(/\.dncopy\.zip$/i.test(file.name))return deskCopy.read(file);  if(/\.ics$/i.test(file.name) || /calendar/.test(file.type)) return file.text().then(t => icsImport(t, file.name)); if(/\.(md|markdown|txt)$/i.test(file.name)) return file.text().then(t => ownImportFiles([{name: file.name.replace(/\.(markdown|txt)$/i, '.md'), text: t}])); return ownImport(file); }
 addEventListener('dragover', e => { if(e.dataTransfer && [...e.dataTransfer.types].includes('Files')){ e.preventDefault(); dropShow(true); } });
 /* Nov 24 (the owner): while a file is dragged over the page, the page says what a drop does */
 let dropT = 0; function dropShow(on){ const z = $('#dropz'); if(z.parentNode !== document.body) document.body.appendChild(z); clearTimeout(dropT);   /* on the page itself, not inside the scaled stage, so it covers the window */ if(!on){ z.classList.remove('on'); return; } if(!z.classList.contains('on')){ z.innerHTML = `<div><b>Drop to bring it in</b><span>A calendar (.ics), notes or a .zip from your other desk come in.</span><span>${S.ed ? `A PDF or document is kept with “${esc(byId(S.ed.id).t)}”.` : 'A PDF or document gets a card of its own; drop it on an open card to keep it there.'}</span></div>`; z.classList.add('on'); } dropT = setTimeout(() => z.classList.remove('on'), 300); }   // dragover repeats while over the page; when it stops (left, or dropped), the zone goes
@@ -6003,8 +6084,8 @@ addEventListener('drop', e => { dropShow(false); const all = e.dataTransfer ? [.
 const NOTE_FILE = /\.(zip|ics|md|markdown|txt)$/i;
 /* Nov 24 (the owner: link a note to saved files, a PDF or a .docx): a file is kept in the DeskNotes folder's files/, beside notes/, and a note links it in plain Markdown, [Lease.pdf](files/Lease.pdf).
    Dropped on an open card (or Space a) it joins that card; dropped on the desk it gets a reference card of its own. Without a folder the file waits in this browser, and moves to the folder once one is chosen.
-   gf on the link, or a click, opens it: Chrome shows a PDF, a picture or text in a tab; anything else (a .docx) is saved to Downloads, since a page cannot hand a file to Word. A backup zip carries the files its cards link; a desk message (Space s s) does not, so the file opens only on the desk it was added on */
-const FILE_IDB = n => 'file:' + n, FILE_ZIP_MAX = 25e6;
+   gf on the link, or a click, opens it: Chrome shows a PDF, a picture or text in a tab; anything else (a .docx) is saved to Downloads, since a page cannot hand a file to Word. A backup zip carries every file kept here; a desk message (Space s s) does not, so the file opens only on the desk it was added on */
+const FILE_IDB = n => 'file:' + n;
 const FILE_TYPES = {pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', txt: 'text/plain', html: 'text/html', htm: 'text/html', mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg', m4a: 'audio/mp4', heic: 'image/heic'};
 const FILE_VIEW = /\.(pdf|png|jpe?g|gif|webp|svg|txt|mp4|mov|mp3|m4a)$/i;
 const fileType = n => FILE_TYPES[(/\.([a-z0-9]+)$/i.exec(n) || [])[1]?.toLowerCase()] || 'application/octet-stream';
@@ -6015,7 +6096,7 @@ const filesOf = cs => [...new Set(cs.flatMap(c => (c.notes ? parseNotes(c.notes,
 async function fileDir(){ if(FS.dir && FS.perm === 'granted'){ try{ return await FS.dir.getDirectoryHandle('files', {create: true}); }catch(_){} } return null; }
 async function fileGet(n){ const d = await fileDir(); if(d){ try{ return await (await d.getFileHandle(n)).getFile(); }catch(_){} } const b = await idbGet(FILE_IDB(n)); return b ? new File([b], n, {type: b.type || fileType(n)}) : null; }
 async function filePut(n, blob){ const d = await fileDir(); if(d){ await fsPut(d, n, blob); return 'folder'; } return (await idbSet(FILE_IDB(n), blob)) ? 'browser' : null; }
-async function fileSame(a, b){ if(a.size !== b.size) return false; const [x, y] = await Promise.all([a.arrayBuffer(), b.arrayBuffer()]), u = new Uint8Array(x), v = new Uint8Array(y); for(let i = 0; i < u.length; i++) if(u[i] !== v[i]) return false; return true; }
+async function fileSame(a, b){ if(a.size !== b.size) return false; return pieces(a, async (u, o) => { const v = new Uint8Array(await b.slice(o, o + u.length).arrayBuffer()); for(let i = 0; i < u.length; i++) if(u[i] !== v[i]) return false; }); }
 async function fileFree(n, blob){ const dot = n.lastIndexOf('.'), base = dot > 0 ? n.slice(0, dot) : n, ext = dot > 0 ? n.slice(dot) : '';   // the same file again keeps its name; a different one with that name gets "Name 2.pdf"
   for(let i = 1; i < 200; i++){ const t = i === 1 ? n : `${base} ${i}${ext}`, x = await fileGet(t); if(!x || await fileSame(x, blob)) return t; } return `${base} ${Date.now()}${ext}`; }
 function attachPick(id){ const inp = $('#attachi'); inp.value = ''; inp.onchange = () => { const fs = [...inp.files]; if(fs.length) attachFiles(fs, id); }; inp.click(); }
@@ -6036,17 +6117,33 @@ async function fileOpen(path){ const n = fileName(path), view = FILE_VIEW.test(n
   const u = URL.createObjectURL(f.type ? f : new Blob([f], {type: fileType(n)})); setTimeout(() => URL.revokeObjectURL(u), 120000);
   if(w){ w.location.href = u; note(`Opened ${n}`); return; }
   const a = document.createElement('a'); a.href = u; a.download = n; document.body.appendChild(a); a.click(); a.remove(); note(`${n} · a copy is in Downloads to open${FS.dir ? ' · the file itself is in your DeskNotes folder, files' : ''}`); }
-async function filesToFolder(){ const d = await fileDir(); if(!d) return; for(const n of filesOf(S.cards)){ const b = await idbGet(FILE_IDB(n)); if(!b) continue; let has = false; try{ await d.getFileHandle(n); has = true; }catch(_){} if(!has) await fsPut(d, n, b); } }   // files kept before there was a folder move into it
-async function zipWithFiles(fs, cs){ const skip = [];   // the files these cards link go into the zip under files/, so the other desk can open them too
-  for(const n of filesOf(cs)){ const f = await fileGet(n); if(!f) continue; if(f.size > FILE_ZIP_MAX){ skip.push(n); continue; } fs.push({name: 'files/' + n, data: new Uint8Array(await f.arrayBuffer())}); } return skip; }
-async function zipFilesIn(fs){ let n = 0; for(const f of fs.filter(x => x.data)){ const nm = fileClean(f.name); if(await fileGet(nm)) continue; if(await filePut(nm, new Blob([f.data], {type: fileType(nm)}))) n++; } return n; }
+async function filesToFolder(){ const d = await fileDir(); if(!d) return; const aside = [];   // files kept before there was a folder move into it; one whose name is taken there by a different file goes in beside it, and the note says so (Dec 23: it used to stay behind, and the link opened the other file)
+  for(const n of filesOf(S.cards)){ const b = await idbGet(FILE_IDB(n)); if(!b) continue; let there = null; try{ there = await (await d.getFileHandle(n)).getFile(); }catch(_){} if(!there){ await fsPut(d, n, b); continue; } if(await fileSame(there, b)) continue; const m = await fileFree(n, b); if(await fileGet(m)) continue; await fsPut(d, m, b); aside.push(`${n} as ${m}`); }
+  if(aside.length) return `the folder already had other files with these names, so this desk’s are kept beside them: ${andMore(aside)}`; }
+/* the files that go into a zip under files/. A backup takes every file this desk keeps, linked or not; a partial export takes the ones its cards link. Each is copied and measured here, so nothing that changes later can spoil the zip.
+   out: files this desk has, or may have, that are not in it, each with the reason. absent: files the notes link that are not on this desk at all */
+async function zipFiles(cs, all){ const fs = [], out = [], absent = [], linked = filesOf(cs), names = new Set(linked); let kept = [], dir = null, shut = false, blind = false, listed = false, total = 0; const cloud = new Set();
+  let fd = FS.dir; if(!fd && FSOK) fd = await idbGet(FSK);   // the folder may not have been opened yet in this tab's first moments
+  if(fd){ let ok = false; try{ ok = await fd.queryPermission({mode: 'readwrite'}) === 'granted'; }catch(_){} if(!ok) shut = true; else try{ dir = await fd.getDirectoryHandle('files', {create: true}); const list = []; for await(const [n, h] of dir.entries()) if(h.kind === 'file'){ const c = /^\.(.+)\.icloud$/.exec(n); if(c) cloud.add(c[1]); else if(!zipJunk(n) && !n.startsWith('.')) list.push(n); } kept = list; listed = true; }catch(e){ console.error(e); blind = true; } }
+  let held = new Set(); try{ const db = await idbOpen(); held = new Set((await new Promise((ok, no) => { const q = db.transaction('h').objectStore('h').getAllKeys(); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); })).filter(k => typeof k === 'string' && k.startsWith('file:')).map(k => k.slice(5))); }catch(e){ console.error(e); blind = true; }
+  if(all){ kept.forEach(n => names.add(n)); held.forEach(n => names.add(n)); cloud.forEach(n => names.add(n)); }
+  for(const n of names){ let f = null, why = '';
+    if(cloud.has(n) && !kept.includes(n)) why = 'still in iCloud, not on this computer yet';
+    else if(dir){ try{ f = await (await dir.getFileHandle(n)).getFile(); }catch(e){ if(listed && kept.includes(n)) why = 'could not be read'; } }
+    if(!f && held.has(n)) f = await idbGet(FILE_IDB(n)); if(!f){ if(!why && shut) why = 'in your notes folder, which is not connected'; if(!why && blind) why = 'this browser could not look for it'; if(why) out.push([n, why]); else absent.push(n); continue; }
+    if(total + f.size > ZIP_MAX || f.size > 2e9){ out.push([n, 'too big for one zip']); continue; }
+    try{ const u = new Uint8Array(await f.arrayBuffer()); fs.push({name: 'files/' + n, data: new Blob([u]), crc: crc32(u)}); total += u.length; }catch(e){ console.error(n, e); out.push([n, 'could not be read']); } }
+  return {fs, out, absent}; }
+/* the files a zip brings: a new one is kept, the same one again is nothing new, and a different one under a name already here is kept beside it (Dec 23: it used to be dropped without a word) */
+async function zipFilesIn(fs){ const r = {n: 0, aside: [], bad: []}; for(const f of fs){ const nm = fileClean(f.name), b = new Blob([f.data], {type: fileType(nm)});
+    try{ const m = await fileFree(nm, b); if(await fileGet(m)) continue; if(!(await filePut(m, b))){ r.bad.push(nm); continue; } r.n++; if(m !== nm) r.aside.push([nm, m]); }catch(e){ console.error(nm, e); r.bad.push(nm); } } return r; }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-file]'); if(!a) return; e.preventDefault(); e.stopPropagation(); fileOpen(a.dataset.file); }, true);
 function ownRestore(uid, i){ const c = cxUids().get(uid), v = c && (c.hist || [])[i]; if(!v) return false; pushUndo(); c.hist = histMerge(c.hist, [{...verOf(c), at: iso(simNow())}]); c.t = v.t; CXT++; c.notes = v.notes; c.stamps = v.notes.split('\n').map(() => null); touch(c); derive(c); render(); return true; }   // next step: a picker in the open card
 function ownHTML(){
   return `${helpHead(3, '<h2>Your notes</h2>')}<div class="nrows"><b>Desk</b><div>${MINE ? 'Your own desk, saved in this browser as you go. Add <code>?demo</code> to the address for the fictional one.' : 'Sample edits reset on reload. Only use fictional files here.'}</div>
-<b>Backup and restore</b><div><p>Browser storage is not a backup. Keep the ZIP somewhere safe. It includes Markdown notes and available linked files. Check for a warning about skipped files. Temporary excerpts are excluded.</p>
+<b>Backup and restore</b><div><p>Browser storage is not a backup. Keep the ZIP somewhere safe. It holds every note, its earlier versions, your calendar and every file you attached. It is read back before it counts, and <code>backup.txt</code> inside lists what it holds. If anything had to be left out, the ZIP is named partial and this page says what.</p><div id="bkinfo">${bkHTML()}</div>
 <button data-own="backup">Download backup ZIP</button>
-<p>To restore, open Bring in and choose your ZIP. Import merges notes by ID and can replace older text. Back up your current desk first.</p><p>Shortcut for a backup · <code>:backup</code> or ${kbdHTML('Space s')} then ${kbdHTML('x')}.</p></div>
+<p>To restore, open Bring in and choose your ZIP. Import merges notes by ID and can replace older text, and says if anything the backup lists is missing. Back up your current desk first.</p><p>Shortcut for a backup · <code>:backup</code> or ${kbdHTML('Space s')} then ${kbdHTML('x')}.</p></div>
 <b>Export</b><div><span class="own"><button data-own="all">All</button><button data-own="today">Today</button><button data-own="week">This week</button><button data-own="since">Changed since last export</button></span><p>One .md per card in a ZIP. Export All also resets the changed-since-export list. Download backup ZIP leaves that list alone. Last export: <span id="ownlast">${localStorage.getItem(LASTX) || 'never'}</span>.</p></div>
 <b>Bring in</b><div><span class="own"><button data-own="import">Import .zip, .ics or .md…</button><input type="file" id="ownfile" accept=".zip,.ics,.md,.markdown,.txt,application/zip,text/calendar,text/markdown,text/plain" hidden> or drop the file on the page</span><p>A plain .md becomes a card, titled by its first heading or line. A .zip merges by id: new cards are added, newer text wins, and the replaced text is kept as a version. Nothing is deleted, and ${kbdHTML('u')} undoes it.</p></div>
 <b>Calendar</b><div>An .ics from Apple Calendar or Outlook becomes cards tagged #calendar. Importing it again updates them in place and keeps your notes on them.</div>

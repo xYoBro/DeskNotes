@@ -68,7 +68,7 @@ Every key in DeskNotes. Press `?` in the app for the same list. `python3 src/bui
 | `:links` | the cards linked with this one, as a map: j k walk them, ↵ opens one, Esc back. Ctrl-N/P preview the next or previous card. K peeks at the same links in a line each; Links on an open card opens this map too. |
 | `:tossed` | what you tossed in the last 30 days: m and a place brings one back |
 | `:archive` | done and tossed cards |
-| `:backup` | download everything as one .zip. x on the sync sheet does the same. A line shows at the top right when the last backup is five days old. |
+| `:backup` | download everything as one .zip. x on the sync sheet does the same. It is checked after it is made. A line shows at the top right when the last one is five days old or had to leave a file out. |
 | `:sendall` | send everything: a message with every card, for when something looks off. Space s sends only what other desks lack. |
 | `:ai` | hand the band to an AI, or anyone: copies it as plain text (its state notes, its next and last lines, what changed, its recent log) with how to answer in DeskNotes lines. The next time in a session, only what is new; again at once, the whole band. With an AI set (:ai http://… model), asks it instead *(bolt-on: handoff)* |
 | `:paste` | take an AI's answer back: paste it (⌘V), type or dictate; each line shows where it lands in the band's log, Shift-Enter adds a line and Enter files them all (u takes them back). Only what is inside a ```text block, when there is one; lines the log has are left out *(bolt-on: handoff)* |
