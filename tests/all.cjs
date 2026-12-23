@@ -2,7 +2,7 @@
 /* Runs every browser test and exits 0 only when each one ran and passed.
      node tests/all.cjs                    all of them, four at a time
      node tests/all.cjs o27 pages          only the ones whose names start so
-     node tests/all.cjs --shard 2/6        one sixth of them (GitHub runs the six side by side)
+     node tests/all.cjs --shard 2/8        one eighth of them (GitHub runs the eight side by side)
    Needs `npm i playwright` and Chrome (or DESKNOTES_CHROME=/path/to/chromium). --jobs N sets how many run at once, --out DIR keeps each test's output.
    A test counts as failed when it fails, crashes, hangs past its time, or never ran. A failed one is tried again alone, because a busy computer can miss a key, and has to pass twice in a row; it is then named as unsteady.
    Every .js and .cjs file here is a test, apart from the three named below, so a new one is run without being listed anywhere. A .js test is run by run.js, which judges its result; a .cjs test ends by printing PASS all. */

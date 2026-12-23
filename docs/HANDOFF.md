@@ -28,7 +28,7 @@ Answers that read every card (titles, links in, band logs, state) are kept and u
 
 ## The hosted copy
 
-`tools/pages/build.py` makes the site from `DeskNotes.html` and adds a manifest, icons and a service worker. The worker always asks for the newest page and opens the last good one when there is no network. It never touches notes. `.github/workflows/pages.yml` publishes after each push to `main` whose tests pass. To see it refuse, run it by hand with `plant_a_failure` on: a test fails on purpose, and the live version has to stay as it was. The repository's Pages source has to be GitHub Actions: with the branch setting, GitHub publishes the README over the app. `tests/pages.cjs` holds all of this.
+`tools/pages/build.py` makes the site from `DeskNotes.html` and adds a manifest, icons and a service worker. The worker always asks for the newest page and opens the last good one when there is no network. It never touches notes. `.github/workflows/pages.yml` publishes after each push to `main` whose tests pass. To see it refuse, run the workflow by hand on `main` with `plant_a_failure` on (another branch never publishes): a test fails on purpose, and the live version has to stay as it was. The repository's Pages source has to be GitHub Actions: with the branch setting, GitHub publishes the README over the app. `tests/pages.cjs` holds the site; the workflow has only that switch.
 
 ## Tests
 
