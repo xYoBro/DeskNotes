@@ -21,12 +21,12 @@ async (p,ctx)=>{
    await key('Enter');await p.waitForTimeout(95);
    const a=await ev(id=>({mode:S.mode,here:here(),ask:S.ask?.kind,cmd:S.cmd&&$('#cmdi').value,kept:byId(id).isRef,
      note:$('#note').textContent,sheet:$('#one-sheet')?.open,one:$('#one-heading')?.innerText,picked:$('#one-sheet header')?.innerText,
-     copy:!!window.clip}),id);
+     copy:!!window.clip,tutor:typeof TW==='object'&&TW?TW.page:null}),id);
    const checks={':attach':pickers.length===1,':keep':a.kept,':links':a.mode==='links',':archive':a.here==='archive',
      ':tossed':a.here==='drawer'||/tossed/i.test(a.note),':backup':dl.length===count+1&&dl.at(-1).startsWith('desknotes-all-'),
      ':sendall':dl.length===count+1&&dl.at(-1).startsWith('desknotes-desk-'),':name':a.cmd==='name ',
      ':guide':ctx.pages().length>tabs,':ai':a.copy,':paste':a.ask==='take',':template':a.ask==='tpl',
-     ':one':a.sheet&&!!a.one,':pick':a.sheet&&a.picked.includes('Your task')};
+     ':one':a.sheet&&!!a.one,':tutor':a.tutor==='menu',':refresher':a.tutor==='',':pick':a.sheet&&a.picked.includes('Your task')};
    ok[s]=!!checks[s]&&cmd===s.slice(1); if(!ok[s])info[s]={a,cmd};
  }
  const probes=[

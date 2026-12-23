@@ -36,7 +36,7 @@ Every key in DeskNotes. Press `?` in the app for the same list. `python3 src/bui
 | `dd` | toss the card. It waits 30 days: u now, :tossed later. On an open card dd deletes a line; :toss tosses the card. |
 | `yy · p` | copy a card · put the copy below (P above). On a #template note, p makes a fresh one from it. A count puts that many; one u takes them all back. |
 | `V` | a range of cards: j and k grow it. x, dd, m and yy then work on all of them, and one u takes it back. V or Esc ends it. |
-| `.` | repeat the last action, with the same answer. m fri ↵, then j . j . |
+| `.` | repeat the last action, with the same answer. m fri ↵ sends a card away and selects the next, so . . sends two more. When the card stays (m kai, m due fri), j first: j . j . |
 | `u · CTRL-R` | undo · redo (⌘Z too), always. A count or a V range is one step: 3m6 then u puts all three back. |
 | `/ · n N` | search here: this place, the open card · next and last match |
 | `gf · CTRL-]` | follow the [[link]] under the cursor. [[Kai#Health]] opens at that field. A link to nothing makes a reference card first. |
@@ -75,5 +75,7 @@ Every key in DeskNotes. Press `?` in the app for the same list. `python3 src/bui
 | `:template` | a new note from a template: your #template notes, the last used first (j k or 1–9, then ↵), and the note you are on, last. On a template, yy p does the same at once. The copy takes the text (fields, headings, lines, a checklist unticked), not times or history; its title is the template's name and today's date, ready to type over *(bolt-on: templates)* |
 | `:name` | name this desk, as other desks see it: :name work |
 | `:guide` | open the guidebook in a new tab, offline too (? 5) |
+| `:tutor` | learn the keys by using them, in about five minutes. For someone who knows vim. Pick what you'd keep (a game, a project, a house), then make each move on a practice desk. Your own notes aren't touched, and :q leaves. *(bolt-on: tutor)* |
+| `:refresher` | been away? Ten goals, with the keys hidden until you need them. It ends on what you had to look up, then on your trail. *(bolt-on: tutor)* |
 
 <!-- KEYMAP:end -->

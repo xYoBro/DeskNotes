@@ -1,0 +1,4 @@
+[
+ {"id": "tutor", "g": "Commands", "k": ":tutor", "d": "learn the keys by using them, in about five minutes", "x": "For someone who knows vim. Pick what you'd keep (a game, a project, a house), then make each move on a practice desk. Your own notes aren't touched, and :q leaves.", "c": "tutor", "after": "guide"},
+ {"id": "refresher", "g": "Commands", "k": ":refresher", "d": "been away? Ten goals, with the keys hidden until you need them", "x": "It ends on what you had to look up, then on your trail.", "c": "refresher", "after": "tutor"}
+]

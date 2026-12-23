@@ -15,6 +15,10 @@ It is built for Chrome on a computer. Edge should work the same way. Safari and 
 
 ## Start here
 
+**Know vim?** [Take the five-minute run](https://xyobro.github.io/DeskNotes/?tutor), or type `:tutor` in the app. You make each move on a practice desk that is thrown away afterwards, with the words of a use you pick: a campaign, a game you run, a project, a house, study or a live problem. Back after a break? `:refresher` gives you the same moves as goals, with the keys hidden.
+
+Or start by hand:
+
 1. Press `⌘K` (or `Ctrl K`), type a thought and press `↵`. It waits in Today.
 2. Move with `h j k l`, open a card with `↵`, type with `i`, and leave with `Esc`. The keys are vim's wherever vim has one.
 3. Press `m` to send a card somewhere: `m fri`, `m @930`, or `m` and a topic's name.

@@ -776,7 +776,7 @@ body.lead #ed .tools .ea,body.lead #ed .tools [data-ver],#ed .tools:hover .ea,#e
 #cap{position:absolute;left:50%;transform:translateX(-50%);top:120px;width:620px;z-index:99;display:none;align-items:center;gap:8px;background:var(--paper);border-radius:10px;box-shadow:0 4px 18px rgba(40,28,10,.3);padding:10px 12px;font:500 max(15px,var(--f11))/1.3 var(--sans);color:var(--ink)}
 #band{position:absolute;left:50%;transform:translateX(-50%);top:120px;width:620px;z-index:99;display:none;flex-wrap:wrap;align-items:center;gap:8px;background:var(--paper);border-radius:10px;box-shadow:0 4px 18px rgba(40,28,10,.3);padding:10px 12px;font:500 max(15px,var(--f11))/1.3 var(--sans);color:var(--ink)}#band.on{display:flex}#band span{color:var(--rust-ink)}#band b{font-weight:600;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}#band input{flex:1;min-width:160px;border:0;background:transparent;font:inherit;color:inherit;outline:none}#band .lkres{flex-basis:100%;display:flex;flex-direction:column;gap:2px}
 #layer [data-id].gath{outline:2px dashed rgba(155,80,40,.6);outline-offset:2px}#pins .pin.gath i{background:none;color:var(--rust-ink)}
-#ed .turn{position:absolute;left:112px;right:40px;bottom:calc(100% + 10px);display:none;flex-direction:column;gap:4px;background:var(--paper);border-radius:9px;box-shadow:0 3px 14px rgba(40,28,10,.28);padding:9px 14px;font:500 max(14px,var(--f11))/1.3 var(--sans);color:var(--ink)}#ed .turn.on{display:flex}#ed .turn p{margin:0;display:flex;gap:10px;align-items:baseline;min-width:0}#ed .turn b{flex:none;width:34px;font:600 max(12px,var(--f11))/1 var(--sans);color:var(--pencil)}#ed .turn p.next b{color:var(--rust-ink)}#ed .turn .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ed .turn p.last .tx{color:#4a4339}#ed .turn .at{flex:none;font-size:max(12.5px,var(--f11));color:#5b5247}
+#ed .turn{position:absolute;left:206px;right:40px;bottom:calc(100% + 10px);display:none;flex-direction:column;gap:4px;background:var(--paper);border-radius:9px;box-shadow:0 3px 14px rgba(40,28,10,.28);padding:9px 14px;font:500 max(14px,var(--f11))/1.3 var(--sans);color:var(--ink)}#ed .turn.on{display:flex}#ed .turn p{margin:0;display:flex;gap:10px;align-items:baseline;min-width:0}#ed .turn b{flex:none;width:34px;font:600 max(12px,var(--f11))/1 var(--sans);color:var(--pencil)}#ed .turn p.next b{color:var(--rust-ink)}#ed .turn .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ed .turn p.last .tx{color:#4a4339}#ed .turn .at{flex:none;font-size:max(12.5px,var(--f11));color:#5b5247}
 #layer .drow.tr .tn{flex:none;width:22px;font:600 max(13px,var(--f11))/1 var(--sans);color:var(--pencil)}#layer .drow.tr .t{flex:0 1 auto;max-width:30%;margin-right:4px}#layer .drow.tr .tl{flex:1 1 0;min-width:0;padding-left:16px;font:500 max(13px,var(--f11))/1 var(--sans);color:#4a4339;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#layer .drow.tr .tl i{font-style:normal;font-weight:600;color:var(--pencil);margin-right:4px}#layer .drow.tr .tl.nx i{color:var(--rust-ink)}
 #cap.on{display:flex}#cap.ml{align-items:flex-start}#cap span{font-weight:700;color:var(--rust-ink)}#cap i{max-width:55%;overflow-wrap:anywhere;font-style:normal;color:#4a4339;font-size:max(13px,var(--f11));white-space:normal}#cap i em{font-style:normal;opacity:.6}#cap.ml i em{display:none} /* the Shift-↵ hint is faint, and leaves once a second line is there: he knows it by then */
 #capi{min-height:max(24px,var(--t24));flex:1;border:0;outline:none;background:none;resize:none;overflow-y:auto;max-height:40vh;padding:0;margin:0;font:500 max(17px,var(--f11))/1.3 var(--sans);color:var(--ink)}
@@ -1638,6 +1638,7 @@ CARDS.push(mk('Haircut', {notes:`plan ${L(1)} 9:30–10:00\n#errands`}), mk('Cal
 
 /* O: ?seed=navsim is the fictional day NAV-SIM.md walks through (open with ?now=2026-11-16T08:10) */
 const NAVSIM = /[?&]seed=navsim\b/.test(location.search);
+if(/[?&]seed=empty\b/.test(location.search)){ CARDS.length = 0; CXM++; CXT++; CXF++; ARRIVALS.length = 0; SEQ = 0; }   // ?seed=empty: a sample desk with nothing on it. Like every sample desk it is kept nowhere (the practice desk of :tutor starts here)
 if(NAVSIM){ CARDS.length = 0; CXM++; CXT++; CXF++; SEQ = 0; const P = (t, o) => { const c = mk(t, o); CARDS.push(c); return c; }, at = (d, m) => stampAt(d, m);
   P('Tax form', {place: 'desk', notes: 'Box 3 is still blank\n#admin'}); P('Car insurance', {place: 'desk', notes: 'Compare the two quotes\n#admin'});
   ['Renew passport photo', 'Call plumber about the leak', 'Gift for Mia', 'Ski deals newsletter', 'Book the dentist', 'Read the garden article', 'Old raffle ticket', 'Quote from Sam for the deck', 'Call the bank about the fee', 'Water the plants']
@@ -2019,8 +2020,8 @@ function clearWaitsOn(c){ const t = c.t.toLowerCase(), freed = [];
 // after an edit: a new title must be unique; links to the old title follow it; a link to nothing makes a reference card
 function settleEdit(c, t0){ const msgs = []; wixDirty(c);
   if(taken(c.t, c.id)){ const nt = uniqueTitle(c.t, c.id); msgs.push(`Another card is called "${c.t}", so this one is "${nt}"`); c.t = nt; cxTitled(); wixDirty(c); }
-  if(t0 && c.t !== t0){ let n = 0; S.cards.forEach(x => { if(x === c || x.occOf) return; const re = new RegExp(linkRe(t0).source, 'gi'); if(re.test(x.notes)){ setNotes(x, x.notes.replace(new RegExp(linkRe(t0).source, 'gi'), (m0, part) => '[[' + c.t + (part || '') + ']]')); derive(x); n++; } });
-    S.m.renames = (S.m.renames || 0) + 1; if(n) msgs.push(`${n} link${n === 1 ? '' : 's'} now say "${c.t}"`); }
+  if(t0 && c.t !== t0){ let n = 0; S.cards.forEach(x => { if(x === c || x.occOf) return; const re = new RegExp(linkRe(t0).source, 'gi'); if(re.test(x.notes)){ setNotes(x, x.notes.replace(new RegExp(linkRe(t0).source, 'gi'), (m0, part) => '[[' + c.t + (part || '') + ']]')); derive(x); if(!isTrail(x)) n++; } });   // Dec 23: the trail follows a new name too, but it is not a link you made, so it isn't counted
+    S.m.renames = (S.m.renames || 0) + 1; if(n) msgs.push(`${n} link${n === 1 ? '' : 's'} now ${n === 1 ? 'says' : 'say'} "${c.t}"`); }
   const tm = titleMap(); let spellings;
   [...c.refs, ...(c.wait && c.wait.card ? [c.wait.card] : [])].forEach(r => { if(resolve(r, tm)) return;
     // Multiple links can share a line. Recover this link's spelling, not its first neighbour's.
@@ -2214,7 +2215,7 @@ function renderHand(){
     el.classList.toggle('primary', rel === 0); el.classList.toggle('side', rel !== 0); el.tabIndex = rel === 0 ? 0 : -1; el.style.transform = tf;
   });
   hand.querySelectorAll('.slotmark, .hempty').forEach(s => s.remove());
-  if(!n) hand.insertAdjacentHTML('beforeend', '<div class="hempty"><b>Nothing in Priority</b><span><b>m0</b> on any card brings it here · <b>⌘K</b> captures a thought</span></div>');   // an empty mat says what it is for
+  if(!n) hand.insertAdjacentHTML('beforeend', '<div class="hempty"><b>Nothing in Priority</b><span><b>m0</b> on any card brings it here · <b>⌘K</b> captures a thought</span>' + modsHTML('empty') + '</div>');   // an empty mat says what it is for, and a bolt-on may add a line
   for(let k = n; k < HAND_MAX; k++){ const slot = HAND[k], s = document.createElement('div'); s.className = 'slotmark'; Object.assign(s.style, {left: slot.x + 'px', top: slot.y + 'px', width: 560*slot.s + 'px', height: 336*slot.s + 'px'}); hand.prepend(s); }
 }
 
@@ -2374,8 +2375,11 @@ const BLK = {tk: c => [logBandT(c) || ''], add: (m, c) => isLog(c) && blAdd(m, c
 function bandLogs(){ return cxKeep('blogs', blRole, () => { const m = new Map(), tm = titleMap(); for(const c of cxSub('logs', isLog)){ if(c.occOf || c.place === 'archive') continue; const b = resolve(logBandT(c) || '', tm); if(!b || b === c) continue; const a = m.get(b); if(a) a.push(c); else m.set(b, [c]); } m.forEach(a => a.sort((x, y) => x.created < y.created ? -1 : x.created > y.created ? 1 : 0)); return m; }, cxSameMapOfLists, BLK); }
 const isBand = c => !!c && !c.occOf && !c.logBy && c.place !== 'archive' && (bandTitles(c).length > 0 || !!c.show || bandLogs().has(c));
 const WHERE = {band: null};   // the band you were in last: a note in two bands counts in this one
-const valueBand = k => { const w = WHERE.band, has = b => { const tg = stateOfBand(b); return !!tg && fieldVal(tg, k) != null; };   // Health:: 1 with no [[name]]: the band you were in last whose state note has Health, newest first along the trail
-  if(w && byId(w.id) === w && w.place !== 'archive' && has(w)) return w; const s = trailStops().find(x => isBand(x.c) && x.c.place !== 'archive' && has(x.c)); return s ? s.c : null; };
+const valueBand = k => { const w = WHERE.band, at = has => { if(w && byId(w.id) === w && w.place !== 'archive' && has(w)) return w; const s = trailStops().find(x => isBand(x.c) && x.c.place !== 'archive' && has(x.c)); return s ? s.c : null; };
+  /* Health:: 1 with no [[name]]: the band you were in last whose state note has Health, newest first along the trail; then (Dec 23) the last band you were in, when its log holds a Health of its own, or the last note you were in,
+     when it has a number by that name and no log yet: the value starts its log. Only the last one, never a template: Status:: on some older card must not catch what you type now */
+  const o = (trailStops()[0] || {}).c, v = o && !isBand(o) && !o.logBy && o.place !== 'archive' && !o.tags.includes('template') ? fieldVal(o, k) : null;
+  return at(b => { const tg = stateOfBand(b); return !!tg && fieldVal(tg, k) != null; }) || [w, o].find(b => b && byId(b.id) === b && isBand(b) && !b.stT && (bandLogs().get(b) || []).some(L => logRows(L).some(r => !r.f.to && r.f.k === k))) || (v != null && (NUMV.test(nv(v)) || NUMMAX.test(nv(v))) ? o : null); };
 /* where you are: a log is its band, a band itself, a note in a band that band (the one you came from, else the newest); a note in no band is its own stop */
 function stopOf(c){ if(!c || c.occOf && !(c = byId(c.occOf))) return null; if(isTrail(c)) return null; if(c.logBy) return logBandOf(c); if(isBand(c)) return c;
   const bs = (cxRefsIn().get(c.t.toLowerCase()) || []).filter(x => x !== c && isBand(x) && bandTitles(x).includes(c.t.toLowerCase())); if(!bs.length){ const sb = stateBands(c); return sb.length ? pickBand(sb) : c; }   // a state note no band lists is still part of the band its state: line names
@@ -2778,13 +2782,13 @@ function fieldStep(d){ const V = S.ed.v, B = vbuf(), l = V.cur.l, line = B[l] ||
   const g = fieldOf(nl), mm = NUMMAX.exec(nv(g.v)), val = mm ? mm[1] : g.v;
   if(c.logBy && !c.trail){ const text = (f.to ? `[[${f.to}#${f.name}]]` : f.name) + ':: ' + val, body = c.notes.replace(/\n+$/, ''), n = body.split('\n').length, st = c.stamps.slice(0, n); while(st.length < n) st.push(null);
     c.notes = body + '\n' + text + '\n'; st.push(nowS(), null); c.stamps = st; derive(c); edRefresh(); fieldTook(c, n); edRender(); return true; }   // a log only grows: the stepped value is a new line
-  const bs = stateBands(c); if(f.to || !bs.length) return inPlace();
-  const b = pickBand(bs), lt = f.name + ':: ' + val, L = logAppend(b, lt); S.ed.f0.set(f.k, nv(g.v)); stwAdd(c, f.k, g.v, f.v); stvSet(c, f.k, nv(g.v)); inPlace(); const U = S.ed.v.ul[S.ed.v.ul.length - 1]; if(U) U.logged = {L: L.id, text: lt, k: f.k, was: nv(f.v), now: nv(g.v)}; note(`${c.t} · ${f.name} ${g.v} · in ${deskNote(b, false).t}`); modsAll('views'); return true; }
+  const bs = stateBands(c), own = !bs.length && bandLogs().has(c) && stateOfBand(c) === c; if(f.to || !bs.length && !own) return inPlace();   // Dec 23: a band that keeps its own values logs the step too, as a state note's band does
+  const b = own ? c : pickBand(bs), lt = f.name + ':: ' + val, L = logAppend(b, lt); S.ed.f0.set(f.k, nv(g.v)); stwAdd(c, f.k, g.v, f.v); stvSet(c, f.k, nv(g.v)); inPlace(); const U = S.ed.v.ul[S.ed.v.ul.length - 1]; if(U) U.logged = {L: L.id, text: lt, k: f.k, was: nv(f.v), now: nv(g.v)}; note(`${c.t} · ${f.name} ${g.v} · in ${deskNote(b, false).t}`); modsAll('views'); return true; }
 /* ⌘K with [[Kai#Health]]:: 2: no card in Today; the line goes into the log of Kai's band (Kai's own log when it is in none) */
 /* where [[Kai#Health]]:: 2 goes: Kai, and the band whose log takes the line; null when no note can take it (then it is a capture like any other, and the hint says so) */
 function capFieldTo(f){ const tg = resolve(f.to.toLowerCase()); if(!tg || tg.logBy) return null; const bs = stateBands(tg), b = pickBand(bs) || stopOf(tg); return b && !isTrail(b) ? {tg, bs, b} : null; }
 function capField(title, more){ const f = fieldOf(title); if(!f) return false;
-  if(!f.to){ const b = valueBand(f.k), tg = b ? stateOfBand(b) : null; if(!tg) return false; pushUndo();
+  if(!f.to){ const b = valueBand(f.k); if(!b) return false; pushUndo();
     const L = logAppend(b, f.name + ':: ' + f.v); fieldTook(L, L.notes.split('\n').length - 1); if(more) more.split('\n').forEach(l => { if(!l.trim()) return; const L2 = logAppend(b, l); if(fieldOf(l)) fieldTook(L2, L2.notes.split('\n').length - 1, true); }); render(); return true; }
   const d = capFieldTo(f); if(!d) return false; const {tg, bs, b} = d; pushUndo();
   const L = logAppend(b, (bs.includes(b) ? f.name : `[[${tg.t}#${f.name}]]`) + ':: ' + f.v); fieldTook(L, L.notes.split('\n').length - 1); if(more) more.split('\n').forEach(l => { if(!l.trim()) return; const L2 = logAppend(b, l); if(fieldOf(l)) fieldTook(L2, L2.notes.split('\n').length - 1, true); }); render(); return true; }   // lines after the value go into the same log, each with its time; a value among them sets the state note too
@@ -4570,12 +4574,14 @@ const RUN = {
    Hooks: run (its keys' actions), ask[kind] {render, key} (a question it asks), views() (values or the open card changed), edited(c), edOpen(c),
    rail (a slot at the top of the right rail), leavesToday(c, ed) (a reason the note just closed should leave Today), cmd(text) (a : command),
    handOut(c) (:ai, an AI that answers in place of the copy), aiSend(a, brief, q) (send a question, answer into the box), faq {group: html} (its lines in ? help),
+   busy() (a window of its own is open: the new-day reload waits), empty() (a line of html on an empty Priority), help() (rows for the ? start page, [id, label, key, what, search words], and helpDo(id) when one is picked),
    copy(c) (p on a card it knows), screen {id, name, keys, after, plate, notes} (its screen in ? 1) */
 const MODS = {};
 function mod(name, m){ MODS[name] = m; if(m.run) Object.assign(RUN, m.run); }
 function modsAll(hook, ...a){ for(const m of Object.values(MODS)) if(typeof m[hook] === 'function') m[hook](...a); }
 function modsFirst(hook, ...a){ for(const m of Object.values(MODS)) if(typeof m[hook] === 'function'){ const r = m[hook](...a); if(r) return r; } return null; }
 const modAsk = kind => { for(const m of Object.values(MODS)) if(m.ask && m.ask[kind]) return m.ask[kind]; return null; };
+const modsHTML = hook => Object.values(MODS).map(m => typeof m[hook] === 'function' ? m[hook]() || '' : '').join('');
 const modFaq = g => Object.values(MODS).map(m => (m.faq && m.faq[g]) || '').join('');
 /*MODS_JS*/
 const KEYMAP = KEYMAP_DATA.map(r => r.c ? {...r, run: RUN[r.c]} : r);
@@ -4763,7 +4769,7 @@ function key(k){
   if(k === 'u'){ for(let i = 0; i < n; i++) undo(); return true; }   // always: bare u is undo, with no pause and no guard (CTRL-R redoes)
   if(k === '<C-r>'){ for(let i = 0; i < n; i++) redo(); return true; }
   if(k === '.'){ if(!S.rep){ note('Nothing to repeat yet'); return true; } if(S.rep.cnt && nTyped) S.rep.cnt = n; doRep(S.rep, S.rep.cnt || n); return true; }   // Dec 21: after a V range, . acts on as many cards as the range held, as vim's . repeats on as many lines; a count before . replaces it
-  if(k === '/'){ if(S.mode === 'links'){ lkFind(); return true; } if(S.mode === 'drawer'){ goSearch(); return true; } if(!hfList().length){ note('Nothing here to search · Space Space finds anything'); return true; } hfOpen(); return true; }   // Dec 7: / searches here; Space Space finds anywhere
+  if(k === '/'){ if(S.mode === 'links'){ lkFind(); return true; } if(S.mode === 'drawer'){ goSearch(); return true; } if(!hfList().length){ if(quickFindReady()) quickFindShow(); else note('Nothing here to search · Space Space finds anything'); return true; } hfOpen(); return true; }   // Dec 23: a place with no list (Priority) finds everywhere, as f does. It said there was nothing to search and read the word typed next as commands   // Dec 7: / searches here; Space Space finds anywhere
   if(k === '<C-o>' || k === '<C-i>'){ jlGo(k === '<C-o>' ? -1 : 1); return true; }   // in the links list / filters the list; elsewhere it is the drawer's search
   if(S.mode === 'links' && (k === '<C-n>' || k === '<C-p>')){ lkStep(k === '<C-n>' ? 1 : -1, n); return true; }   // every linked card in turn, page by page
   if(S.mode === 'review') return reviewKeyO(k, n);
@@ -5223,7 +5229,7 @@ function capOpen(){ const c = $('#cap'), i = $('#capi'); if(c.classList.contains
   const el = document.activeElement; let a = null, b = null; try { a = el.selectionStart; b = el.selectionEnd; } catch(_) {} capBack = {el, id: el && el.id, a, b, cls: el && el.matches?.('input,textarea,[tabindex]') && !el.dataset?.id && el.classList.length ? el.tagName.toLowerCase() + '.' + [...el.classList].filter(x => /^[\w-]+$/.test(x)).join('.') : null};   // Dec 21: a redraw can replace a search box that has no id (the drawer's find line): it is found again by its classes
   i.value = S.capNext ? '' : CAPDRAFT; c.classList.add('on'); capFit(); i.focus(); if(i.value) i.select(); }
 function capFit(){ const i = $('#capi'); i.style.height = 'auto'; i.style.height = i.scrollHeight + 'px'; $('#cap').classList.toggle('ml', i.value.includes('\n'));
-  if(S.capNext) return; const l1 = i.value.split('\n')[0], f0 = fieldOf(l1), f = f0 && f0.to && !capFieldTo(f0) ? null : f0, b = f && !f.to ? valueBand(f.k) : null, st = b ? stateOfBand(b) : null, to = f && (f.to ? linkT(f.to) : st ? st.t : null), cl = capLinkAt(i), lg = !f && capLogTo(l1), C = !f && !lg ? mwCap(l1) : null,
+  if(S.capNext) return; const l1 = i.value.split('\n')[0], f0 = fieldOf(l1), f = f0 && f0.to && !capFieldTo(f0) ? null : f0, b = f && !f.to ? valueBand(f.k) : null, st = b ? stateOfBand(b) : null, to = f && (f.to ? linkT(f.to) : st ? st.t : b ? b.t : null), cl = capLinkAt(i), lg = !f && capLogTo(l1), C = !f && !lg ? mwCap(l1) : null,
     h = cl ? 'Tab → [[' + esc(cl.t) + ']]<em> · ↵ saves</em> · Esc' : to ? '↵ sets <strong>' + esc(to) + '’s ' + esc(f.name) + '</strong>' + (b && /\[\[.+?\]\]\s*$/.test(l1) ? ' · bare field uses ' + esc(b.t) + ' · [[Note#Field]] overrides' : '') + ' · Esc' : f && !f.to ? '↵ to Today<em> · no band you were in has ' + esc(f.name) + '</em> · Esc' : lg ? '↵ to ' + esc(lg.b.t) + '’s log<em> · a line, with its time</em> · Esc'
       : '↵ to ' + (C ? mwCapHint(C).map(esc).join(' · ') : 'Today') + '<em> · Shift-↵ a line</em> · Esc', e = $('#cap i');   // a value line says whose value it sets
   if(e.innerHTML !== h) e.innerHTML = h; }
@@ -5349,7 +5355,7 @@ const DAY_PINNED = new URLSearchParams(location.search).has('now');
 const NEWDAY_IN = (() => { const v = new URLSearchParams(location.search).get('newdayin'); if(v == null || !/^\d+$/.test(v)) return null; try{ if(sessionStorage.getItem('desk.newday.armed')) return null; sessionStorage.setItem('desk.newday.armed', '1'); }catch(_){} return +v; })(), DAY_BOOT = Date.now();
 const dayNow = () => NEWDAY_IN != null && Date.now() - DAY_BOOT >= NEWDAY_IN * 1000 ? dateOf(1) : new Date();
 if(NEWDAY_IN != null) setInterval(() => dayWatch(), 1000);
-function dayWatch(){ if(DAY_PINNED || dk(dayNow()) === dk(T0)) return false; if(S.ed || S.cmd || drag || (S.find && S.find.on) || S.ask || S.tc || S.lp || S.band || S.mode === 'review' || $('#cap').classList.contains('on')){ dayWatch.flushed = false; return false; }   // never reload under a question, the time cursor, a long press, the m box or Review; anything done there needs a fresh folder write first
+function dayWatch(){ if(DAY_PINNED || dk(dayNow()) === dk(T0)) return false; if(modsFirst('busy') || S.ed || S.cmd || drag || (S.find && S.find.on) || S.ask || S.tc || S.lp || S.band || S.mode === 'review' || $('#cap').classList.contains('on')){ dayWatch.flushed = false; return false; }   // never reload under a question, the time cursor, a long press, the m box or Review; anything done there needs a fresh folder write first
   mineSave();
   const saved = () => { if(STORE === 'idb') return 'n' + SAVESEQ; try{ return localStorage.getItem(MINE_KEY) || ''; }catch(_){ return ''; } };
   if(typeof fsBeforeReload === 'function' && (!dayWatch.flushed || (dayWatch.at !== saved() && (dayWatch.n || 0) < 3))){ if(!dayWatch.wait){ dayWatch.wait = true; dayWatch.n = (dayWatch.n || 0) + 1; dayWatch.at = saved(); fsBeforeReload().catch(() => {}).finally(() => { dayWatch.wait = false; dayWatch.flushed = true; dayWatch(); }); } return true; }   // with a notes folder (#36): the last folder write finishes first, then the reload; the guards are checked again, and anything saved since the write starts another one
@@ -6312,6 +6318,7 @@ function helpHome(){
     question:'Esc backs out of the current choice.'};
   $('#helpWhere').textContent=where[ctx]||'DeskNotes';
   $('#helpTip').textContent=tip[ctx]||(editing?(typing?'Insert · Letters go into your note.':'Normal · Click the text to start typing.'):'');
+  for(const m of Object.values(MODS))if(m.help)actions.push(...m.help());
   if(['time','question'].includes(ctx)) actions.splice(0,actions.length,['resume','Return to my choice','esc','Close help without changing anything.','cancel']);
   $('#helpQuery').value='';
   const results=$('#helpResults');
@@ -6372,7 +6379,7 @@ function helpHome(){
       answer.append(title,shortcut.text);
       results.replaceChildren(answer);$('#helpCount').textContent='1 shortcut';return;
     }
-    const rows=actions.filter(([id,label,key,desc,tags])=>!query||score(label+' '+tags+' '+key)>=5);
+    const rows=actions.filter(([id,label,key,desc,tags,quiet])=>query?score(label+' '+tags+' '+key)>=5:!quiet);   // a quiet row shows only when searched for
     const ranked=topics.map(d=>({d,n:score(d.firstElementChild.textContent+' '+(d.dataset.tags||''),d.textContent)}));
     const answers=query?ranked.filter(t=>t.n>0).sort((a,b)=>b.n-a.n).slice(0,7).map(t=>t.d):[];
     results.innerHTML=rows.map(([id,label,key,desc])=>`<button data-do="${id}"><span>${label}<small>${desc}</small></span><kbd>${key}</kbd></button>`).join('');
@@ -6621,6 +6628,7 @@ function prepareHelp(){
     if(id==='edit'&&S.ed?.v)toInsert(S.ed.v.cur,'i');
     if(id==='local'&&S.ed?.v)vSearchOpen();
     if(id==='today')go('today');
+    modsAll('helpDo',id);
   });
 }
 /* keys that work inside one thing (the time cursor, review, the text of an open card): no command runs them, so they are not KEYMAP rows. They sit with the table so it is whole */
@@ -7400,6 +7408,11 @@ S.m.linkFails = S.m.linkFails || 0; setKeys('on'); rollRepeats(); fit(); render(
 </script>
 <script>/* Boot: your own desk is read from the browser's bigger store (IndexedDB) before the app starts; a sample desk starts at once. Nothing here writes */
 (function(){ const q = location.search, mine = /[?&]mine\b/.test(q) || !/[?&](demo|seed|stress|now)\b/.test(q); let done = false;
+  /* The practice desk (:tutor) runs in a frame on the same page address, so it would share this browser's storage with your own desk: its names, its settings, its attached files. It gets a store of its
+     own that lives in memory, and no database, before any of the app starts */
+  if(/[?&]seed=empty\b/.test(q)){ const mem = () => { const m = new Map(); return new Proxy({getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null},
+      {get: (t, k) => k === 'length' ? m.size : k in t ? t[k] : m.get(k), set: (t, k, v) => { m.set(k, String(v)); return true; }, deleteProperty: (t, k) => { m.delete(k); return true; }, ownKeys: () => [...m.keys()], getOwnPropertyDescriptor: (t, k) => m.has(k) ? {value: m.get(k), enumerable: true, configurable: true, writable: true} : undefined}); };
+    for(const [k, v] of [['localStorage', mem()], ['sessionStorage', mem()], ['indexedDB', undefined]]) Object.defineProperty(window, k, {value: v, configurable: true}); }
   // The optional one-task entry must never bootstrap a new desk, migrate
   // a legacy store, or fall back to a different store after an IDB failure.
   const existing = document.documentElement.hasAttribute('data-existing-desk');

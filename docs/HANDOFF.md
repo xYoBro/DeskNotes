@@ -12,6 +12,10 @@ What you need to change the app. For using it, open the guidebook (`docs/guidebo
 - **`core-and-rings.html`** is the model the app follows: how notes, logs, bands and state relate. Open it in Chrome.
 - **`DATABASE-PLAN.md`** is a plan for very large collections. Nothing in it is built.
 
+## The practice desk
+
+`:tutor` and `:refresher` are one add-on, `src/mods/tutor.js`. It lays a window over the desk and opens a second DeskNotes in a frame there, on `?seed=empty`, a sample desk that is kept nowhere. While the window is up, `ttGuard` stops every key, paste and drop before the real desk hears it, and the boot script at the end of `src/app.html` gives the practice desk a store in memory in place of the browser's. `tests/o131-practice-sealed.js` checks both. The frame reads its own state to see whether a step is done, and tells the window by message. A step's keys are written once, in `STEPS` and `GOALS`: the strip draws them, `Shift →` plays them, and `tests/o128-tutor.js` types them. So when you change a key, that test names the step to change with it. A use (`USES`) is only words. The address `?tutor` or `?refresher` opens either one over your own desk.
+
 ## Where notes are kept
 
 - **The browser.** IndexedDB `desknotes` holds the cards, and small settings sit in `localStorage`. A save writes only the cards that changed. `?demo`, `?seed=…`, `?stress` and `?now=…` open sample notes and never touch the real ones.

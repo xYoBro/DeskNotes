@@ -21,7 +21,7 @@
  {"id": "toss", "g": "Same as vim", "k": "dd", "d": "toss the card", "x": "It waits 30 days: u now, :tossed later. On an open card dd deletes a line; :toss tosses the card.", "c": "toss"},
  {"id": null, "g": "Same as vim", "k": "yy · p", "d": "copy a card · put the copy below (P above)", "x": "On a #template note, p makes a fresh one from it. A count puts that many; one u takes them all back."},
  {"id": null, "g": "Same as vim", "k": "V", "d": "a range of cards: j and k grow it", "x": "x, dd, m and yy then work on all of them, and one u takes it back. V or Esc ends it."},
- {"id": null, "g": "Same as vim", "k": ".", "d": "repeat the last action, with the same answer", "x": "m fri ↵, then j . j ."},
+ {"id": null, "g": "Same as vim", "k": ".", "d": "repeat the last action, with the same answer", "x": "m fri ↵ sends a card away and selects the next, so . . sends two more. When the card stays (m kai, m due fri), j first: j . j ."},
  {"id": "undo", "g": "Same as vim", "k": "u · CTRL-R", "d": "undo · redo (⌘Z too), always", "x": "A count or a V range is one step: 3m6 then u puts all three back.", "c": "undo"},
  {"id": null, "g": "Same as vim", "k": "/ · n N", "d": "search here: this place, the open card · next and last match"},
  {"id": null, "g": "Same as vim", "k": "gf · CTRL-]", "d": "follow the [[link]] under the cursor", "x": "[[Kai#Health]] opens at that field. A link to nothing makes a reference card first."},

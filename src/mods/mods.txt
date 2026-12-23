@@ -5,3 +5,4 @@ ai          # needs handoff; does nothing without it
 templates
 stream      # Space 9: a view built from the notes; keeps nothing
 reader      # narrow read-only view of the current desk
+tutor       # :tutor and :refresher: practice in a second DeskNotes, on a desk kept nowhere
