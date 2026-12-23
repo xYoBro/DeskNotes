@@ -6,6 +6,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      plant_a_failure:
+        description: Prove the gate. Adds a test that fails, so nothing may be published
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:           # main publishes one commit at a time, in order; a newer push to a pull request replaces the older run
@@ -27,6 +32,8 @@ jobs:
         if: matrix.part == 1
         run: python3 src/build.py --check && cp DeskNotes.html /tmp/committed.html && python3 src/build.py && cmp DeskNotes.html /tmp/committed.html
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1      # Chrome is on the machine already
+      - if: inputs.plant_a_failure
+        run: echo "async () => ({ok:{thisFailsOnPurpose:false}})" > tests/planted-failure.js
       - run: node tests/all.cjs --shard ${{ matrix.part }}/${{ strategy.job-total }} --jobs 2
   build:
     needs: test                # every part, or this never starts
