@@ -1,6 +1,6 @@
 // The hosted copy (tools/pages): the site is DeskNotes.html plus its install lines, opens with no network after one visit, shows a new version on the next open,
 // and takes a backup made by a copy opened from a file. Fictional notes only.   node tests/pages.cjs
-const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), {pathToFileURL} = require('url');
+const {chromium} = require('./chrome.cjs'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), {pathToFileURL} = require('url');
 const root = path.resolve(__dirname, '..'), work = fs.mkdtempSync(path.join(os.tmpdir(), 'desknotes-pages-')), site = path.join(work, 'DeskNotes');
 cp.execFileSync('python3', [path.join(root, 'tools/pages/build.py'), site]);
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json'};
@@ -36,4 +36,4 @@ const server = http.createServer((q, r) => { if(hang) return; asked++; const p =
   // what is not DeskNotes never replaces it
   for(const b of ['redirect', 'blocked']){ bad = b; await p.goto(URL0); await ready(p); const on = await has(p, 'Water the ferns'); await c2.setOffline(true); await p.goto(URL0); await ready(p); ok[b + 'PageNeverReplacesTheApp'] = on && await ver() === '3'; await c2.setOffline(false); } bad = '';
   let inst = null; try{ const s = await c2.newCDPSession(p); const m = await s.send('Page.getAppManifest'); inst = m.errors; ok.manifestReads = inst.length === 0; }catch(e){ inst = String(e.message); }
-  ok.noPageErrors = !errs.length; await br.close(); server.close(); server.closeAllConnections?.(); const pass = Object.values(ok).every(Boolean); console.log(JSON.stringify({pass, ok, info: {waited, asked, inst, errs}}, null, 1)); fs.rmSync(work, {recursive: true, force: true}); process.exit(pass ? 0 : 1); })().catch(e => { console.error(e); process.exit(2); });
+  ok.noPageErrors = !errs.length; await br.close(); server.close(); server.closeAllConnections?.(); const pass = Object.values(ok).every(Boolean); console.log(JSON.stringify({pass, ok, info: {waited, asked, inst, errs}}, null, 1)); fs.rmSync(work, {recursive: true, force: true}); console.log(pass ? 'PASS all' : 'FAIL'); process.exit(pass ? 0 : 1); })().catch(e => { console.error(e); process.exit(2); });

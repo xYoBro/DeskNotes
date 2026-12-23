@@ -42,7 +42,7 @@
  {"id": "links", "g": "Commands", "k": ":links", "d": "the cards linked with this one, as a map: j k walk them, ↵ opens one, Esc back", "x": "Ctrl-N/P preview the next or previous card. K peeks at the same links in a line each; Links on an open card opens this map too.", "c": "links"},
  {"id": "tossed", "g": "Commands", "k": ":tossed", "d": "what you tossed in the last 30 days: m and a place brings one back", "c": "tossed"},
  {"id": "archive", "g": "Commands", "k": ":archive", "d": "done and tossed cards", "c": "archive"},
- {"id": "backup", "g": "Commands", "k": ":backup", "d": "download everything as one .zip", "x": "x on the sync sheet does the same. A line shows at the top right when the last backup is five days old.", "c": "backup"},
+ {"id": "backup", "g": "Commands", "k": ":backup", "d": "download everything as one .zip", "x": "x on the sync sheet does the same. It is checked after it is made. A line shows at the top right when the last one is five days old or had to leave a file out.", "c": "backup"},
  {"id": "sendall", "g": "Commands", "k": ":sendall", "d": "send everything: a message with every card, for when something looks off", "x": "Space s sends only what other desks lack.", "c": "sendall"},
  {"id": "name", "g": "Commands", "k": ":name", "d": "name this desk, as other desks see it: :name work", "c": "name"},
  {"id": "guide", "g": "Commands", "k": ":guide", "d": "open the guidebook in a new tab, offline too (? 5)", "c": "guide"}

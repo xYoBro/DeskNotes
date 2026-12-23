@@ -26,5 +26,5 @@ A second memory you can trust. It has three jobs, and every change is judged by 
 
 1. Edit `src/`, then run `python3 src/build.py`. Commit the source, `DeskNotes.html` and `docs/KEYS.md` together.
 2. When a key changes, change it in `src/keymap.json`, the help text in `src/app.html` and the guidebook in the same pull request.
-3. Add or update a test in `tests/`, and run the ones near what you touched in Chrome.
-4. Open a pull request. A merge to `main` publishes the web copy, so `main` has to work.
+3. Add or update a test in `tests/`, and run the ones near what you touched: `node tests/all.cjs o27`. Retire a test only with a reason in the pull request.
+4. Open a pull request. GitHub runs every test in Chrome. Merge when they pass: a merge to `main` publishes the web copy once they pass there too.

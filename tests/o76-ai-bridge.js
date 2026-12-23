@@ -48,7 +48,8 @@ print(ans)
   const take = () => ev(() => S.ask && S.ask.kind === 'take' ? {phase: S.ask.phase, rows: (S.ask.rows || []).map(r => (r.kind || 'out:' + r.out) + '|' + r.t), err: S.ask.err || ''} : null);
   const logTxt = () => ev(() => S.cards.filter(c => isLog(c) && /^\[\[Fictional Ironsworn\]\]/.test(c.notes)).map(c => c.notes).join('\n'));
   const runs = () => fs.existsSync(seen) ? fs.readFileSync(seen, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
-  const askIt = async q => { await openT('Fictional Ironsworn'); await page.keyboard.press(':'); await W(150); await page.keyboard.type('ai', {delay: 3}); await K('Enter'); await W(250);   // Dec 6 (76d8d24): the bolt-ons are commands; Space , y is retired (it says :ai), :ai on the band asks the AI that is set await page.keyboard.insertText(q); await K('Enter');
+  const askIt = async q => { await openT('Fictional Ironsworn'); await page.keyboard.press(':'); await W(150); await page.keyboard.type('ai', {delay: 3}); await K('Enter'); await W(250);   // Dec 6 (76d8d24): the bolt-ons are commands; Space , y is retired (it says :ai), :ai on the band asks the AI that is set
+    await page.keyboard.insertText(q); await K('Enter');
     for(let i = 0; i < 80; i++){ const t = await take(); if(t && (t.phase === 'answer' || t.err)) break; await W(100); } return take(); };
 
   // ===== 1. the two printed lines, typed as they are; Space y, a question, ↵: Claude answers on its own sign-in

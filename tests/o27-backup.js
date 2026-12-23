@@ -27,7 +27,7 @@ async (page, ctx, bn) => {
   await ev(() => { go('today'); S.sel = S.cards.find(c => c.t === 'Write the report').id; S.zone = 'pal'; renderLayer(); }); await W(200);
   const [dl] = await Promise.all([page.waitForEvent('download'), bx()]); const path = await dl.path(); const buf = fs.readFileSync(path);
   out.ok.downloadsOneZip = /^desknotes-all-2026-11-17\.zip$/.test(dl.suggestedFilename()) && buf.length > 500 && buf.slice(0, 2).toString() === 'PK';
-  out.ok.saysSo = /^Backed up \d+ cards · \d+ KB · in your Downloads folder$/.test(await noteTxt());
+  out.ok.saysSo = /^Backed up and checked · \d+ notes · [\d,]+ KB · in your Downloads folder$/.test(await noteTxt());
   const names = await ev(b64 => { const u = Uint8Array.from(atob(b64), c => c.charCodeAt(0)); return zipRead(u.buffer).map(f => f.name); }, buf.toString('base64'));
   out.info.files = names.length; out.ok.onePlainTextFilePerCard = names.filter(n => /\.md$/.test(n) && !/\.history\.md$/.test(n)).length === live && names.some(n => /\.history\.md$/.test(n)) && names.includes('calendar.ics');
   // ===== 2. restore: the file brings everything back into an empty desk

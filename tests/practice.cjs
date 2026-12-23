@@ -1,5 +1,6 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs');
+const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict'),fs=require('fs');
 (async()=>{
+ require('child_process').execFileSync('python3',[require('path').join(__dirname,'copy-practice.py')]);   // makes evidence/Sender.html and Receiver.html
  const b=await chromium.launch({channel:'chrome'});
  try{
  const p=await b.newPage({offline:true,viewport:{width:1240,height:820}}), errors=[];
@@ -48,4 +49,4 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  assert.equal(await p.evaluate(()=>liveCards().filter(c=>!c.trail).length),20);
  assert.deepEqual(errors,[]);console.log('PASS practice pages, pointer entry, exclusions, approval reset, transfer and conflict')
  }finally{await b.close()}
-})().catch(e=>{console.error(e);process.exitCode=1})
+})().then(()=>console.log('PASS all')).catch(e=>{console.error(e);process.exitCode=1})

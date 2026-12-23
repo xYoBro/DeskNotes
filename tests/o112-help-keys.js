@@ -17,7 +17,7 @@ async p=>{
  });
  await p.goto('file:///workspace/lifeos/DeskNotes.html?demo&now=2026-12-19T09:00');await p.waitForTimeout(300);
  const st=()=>ev(()=>{const a=document.activeElement,pn=document.querySelectorAll('#help .hp-panel')[S.helpTab],r=pn&&pn.querySelector('.reading');
-  return {tab:S.helpTab,on:$('#help').classList.contains('on'),topic:pn&&pn.querySelector('select')?.selectedIndex,top:r?r.scrollTop:null,
+  return {tab:S.helpTab,on:$('#help').classList.contains('on'),topic:pn&&pn.querySelector('select')?.selectedIndex,top:r?r.scrollTop:null,max:r?r.scrollHeight-r.clientHeight:null,
    at:a===r?'reading':a&&a.closest('.topicIndex')?'index':a&&a.closest('#help .ht')?'tabs':a&&a.closest('#helpResults')?'result':a&&a.id||a&&a.tagName}});
  const before=await ev(()=>({done:S.cards.filter(c=>c.place==='archive').length,mode:S.mode,sel:S.sel,undo:S.undo.length}));
  await press('?','2');let s=await st();ok.opensOnTopics=s.tab===1&&s.at==='index'&&s.topic===0;
@@ -26,7 +26,7 @@ async p=>{
  await press('ArrowRight');s=await st();ok.rightReads=s.tab===1&&s.at==='reading';
  await press('ArrowRight');s=await st();ok.rightInReadingStays=s.tab===1&&s.at==='reading';info.right=s;
  await press('j','j');s=await st();ok.jScrolls=s.top===96&&s.tab===1;
- await press('G');s=await st();ok.GEnd=s.top>=2000;await press('g');s=await st();ok.gTop=s.top===0;
+ await press('G');s=await st();ok.GEnd=s.max>100&&Math.abs(s.top-s.max)<2;await press('g');s=await st();ok.gTop=s.top===0;
  await press('ArrowLeft');s=await st();ok.leftBack=s.at==='index'&&s.topic===1;
  await ev(()=>document.querySelector('#help .ht [data-ht="1"]').focus());await press('j');s=await st();ok.jFromTabRow=s.at==='reading'&&s.top===48&&s.tab===1;info.tabrow=s;
  await ev(()=>document.querySelector('#help .ht [data-ht="1"]').focus());await press('ArrowRight');s=await st();ok.arrowOnTabRowSwitches=s.tab===2;
@@ -34,7 +34,7 @@ async p=>{
  await press('2','j','j');s=await st();const t2=s.topic;await press('3','2');s=await st();ok.tabKeepsTopic=s.tab===1&&s.topic===t2&&t2>0;info.kept=[t2,s];   // Dec 21: coming back to a tab keeps its topic
  await press('Escape','?','2');s=await st();ok.newHelpStartsFresh=s.topic===0;
  await press('4');const inner=await ev(()=>{const b=document.querySelector('#help .hp-panel:not([hidden]) .reading button');if(b)b.focus();return !!b;});
- if(inner){await press('ArrowRight');s=await st();ok.arrowOnButtonInTextStays=s.tab===3;info.inner=s;await press('j');s=await st();ok.jFromButtonInText=s.at==='reading'&&s.top===48;}
+ if(inner){await press('ArrowRight');s=await st();ok.arrowOnButtonInTextStays=s.tab===3;info.inner=s;await press('j');s=await st();ok.jFromButtonInText=s.at==='reading'&&s.top===Math.min(48,s.max);}
  await press('x','d','d','u','Space','2');
  ok.boardUntouched=await ev(b=>S.cards.filter(c=>c.place==='archive').length===b.done&&S.mode===b.mode&&S.undo.length===b.undo&&!S.pk.p&&!S.pk.n,before);
  await press('Escape');s=await st();ok.escCloses=!s.on;

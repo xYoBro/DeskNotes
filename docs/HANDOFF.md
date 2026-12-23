@@ -17,6 +17,8 @@ What you need to change the app. For using it, open the guidebook (`docs/guidebo
 - **The browser.** IndexedDB `desknotes` holds the cards, and small settings sit in `localStorage`. A save writes only the cards that changed. `?demo`, `?seed=…`, `?stress` and `?now=…` open sample notes and never touch the real ones.
 - **The notes folder** (`Space s`, `f`). `notes/<month>/<id>-<title>.md`, plus `ledger/` (what each copy holds), `removed.txt`, `calendar.ics`, `files/` and `inbox/`. It is read on focus and every 30 seconds, and written about 2 seconds after typing stops.
 - **Zips** use the same layout. `Space s`, `x` is a full backup, and `Space s`, `s` sends only what other copies lack.
+- **A backup** (`ownExportGo`) takes every note and every file kept here, linked or not. Its first entry, `backup.txt`, lists the rest with their sizes and says what was left out and why. The finished zip is read back (`zipCheck`) before it is offered. The desk is called backed up only when nothing was left out; otherwise the zip is named `-partial`, the line at the top right says so until you have read why in Your notes, and the age of the last whole backup keeps counting. A file the notes link that this copy never had is named, and does not make a backup partial. Files kept in the browser move into the folder when it is chosen or connected (`filesToFolder`); a name taken there by a different file gets a number, and nothing is written over.
+- **Bringing a zip in** compares it with its list (`zipGaps`) and names what is missing. A backup from before the list existed still comes in, and any linked file it lacks is named.
 
 A missing file never means a deletion. Notes are matched by a permanent id. When two copies change the same note, the newer text shows and the other is kept in the card's Versions.
 
@@ -26,13 +28,15 @@ Answers that read every card (titles, links in, band logs, state) are kept and u
 
 ## The hosted copy
 
-`tools/pages/build.py` makes the site from `DeskNotes.html` and adds a manifest, icons and a service worker. The worker always asks for the newest page and opens the last good one when there is no network. It never touches notes. `.github/workflows/pages.yml` publishes after each push to `main`. The repository's Pages source has to be GitHub Actions: with the branch setting, GitHub publishes the README over the app. `tests/pages.cjs` holds all of this.
+`tools/pages/build.py` makes the site from `DeskNotes.html` and adds a manifest, icons and a service worker. The worker always asks for the newest page and opens the last good one when there is no network. It never touches notes. `.github/workflows/pages.yml` publishes after each push to `main` whose tests pass. To see it refuse, run the workflow by hand on `main` with `plant_a_failure` on (another branch never publishes): a test fails on purpose, and the live version has to stay as it was. The repository's Pages source has to be GitHub Actions: with the branch setting, GitHub publishes the README over the app. `tests/pages.cjs` holds the site; the workflow has only that switch.
 
 ## Tests
 
-`tests/run.js` runs one numbered test (`oN-….js`) in Playwright, and the `.cjs` files run on their own. Tests name a fixed path that the runner swaps for your checkout. `tests/RELEASE-CHECKS.md` is the list to go through before a large change.
+`node tests/all.cjs` runs every browser test and exits 0 only when each one ran and passed. It needs `npm i playwright` and Chrome; `DESKNOTES_CHROME` names another Chromium by its path. A name runs one test: `node tests/all.cjs o27`. A numbered test (`oN-….js`) is run by `tests/run.js`, which swaps the fixed path in it for your checkout and fails anything that errors, is not true, or gives no verdict. The `.cjs` files run on their own and end by printing `PASS all`. Every test in the folder runs without being listed. One that fails is tried again alone, has to pass twice then, and is named as unsteady.
 
-Run in Chromium 158 on Linux on 23 Dec 2026, these numbered tests fail and need a look: `o10`, `o12`, `o13`, `o39`, `o58`, `o76`, `o78`, `o79`, `o93` and `o112`. Some of them depend on a visible browser window or on Chrome's permission to reach your own computer.
+GitHub runs all of them in Chrome, in parts side by side, on every pull request and every push to `main`. `.github/workflows/pages.yml` publishes only a commit whose tests all passed. When one fails, the last good version stays live. After publishing it reads the live page back to see that it is that commit.
+
+Tests press a Mac's editing keys. `tests/chrome.cjs` presses the same thing's other keys on Linux and Windows. `tests/RELEASE-CHECKS.md` lists what a person still has to look at before a large change.
 
 ## Known and left
 

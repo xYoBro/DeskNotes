@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs');
+const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict'),fs=require('fs');
 (async()=>{
 const b=await chromium.launch({channel:'chrome'}),errors=[];
 try{
@@ -69,6 +69,7 @@ await third.waitForTimeout(600);
 assert(await third.evaluate(()=>S.cards.some(c=>c.t==='Maple second'&&c.notes.includes('cobalt')&&c.hist.some(h=>h.notes.includes('Original text')))));
 await key(third,'u');await third.waitForTimeout(300);
 assert.equal(await third.evaluate(()=>liveCards().filter(c=>!c.trail).length),1);
-assert.deepEqual(errors,[]);console.log('PASS cancel, conflict and Versions, reload, repeat, stale, corruption, keyboard')
+assert.deepEqual(errors,[]);console.log(String(require('child_process').execFileSync('python3',[require('path').join(__dirname,'audit-copy.py')])));   // the zip, read by something that is not DeskNotes
+console.log('PASS cancel, conflict and Versions, reload, repeat, stale, corruption, keyboard')
 }finally{await b.close()}
-})().catch(e=>{console.error(e);process.exitCode=1})
+})().then(()=>console.log('PASS all')).catch(e=>{console.error(e);process.exitCode=1})

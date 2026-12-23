@@ -4,5 +4,5 @@ async (page, bn) => {
   const r = await page.evaluate(() => { const M = window.O, S = M.S; return {desk: S.desk.map(id => M.byId(id).t), loose: M.loose().map(c => c.t), blocks: M.blocks().map(b => b.t), fails: S.m.fails, model: S.m.modelFails, mode: S.mode, rv: M.reviewDue().map(c => c.t), garden: M.tagCards ? 0 : 0}; });
   await page.keyboard.press(' '); await page.keyboard.press('1'); await page.waitForTimeout(100);
   const t = await page.evaluate(() => ({mode: O.S.mode, zone: O.S.zone, sel: O.S.sel && O.byId(O.S.sel).t}));
-  return {errs, r, t};
+  const ok = {deskAndDayFill: r.desk.length > 0 && r.loose.length > 0 && r.blocks.length > 0, modelHolds: !r.fails && !r.modelFails, spaceOneOpensToday: t.mode === 'today' && !!t.sel}; return {errs, ok, r, t, pass: Object.values(ok).every(Boolean) && !errs.length};
 }
