@@ -88,7 +88,7 @@
     let pane=null, origin=null, focus=null;
     function resize(){
       if(narrow.matches){
-        if(pane||document.querySelector('dialog[open]')||S.band||S.ask||S.cmd||S.tc||S.lp||$('#cap').classList.contains('on'))return;
+        if(/[?&]tutor=desk\b/.test(location.search)||pane||document.querySelector('dialog[open]')||S.band||S.ask||S.cmd||S.tc||S.lp||$('#cap').classList.contains('on'))return;
         focus=document.activeElement;origin=editPoint();
         pane=makeReader();return;
       }

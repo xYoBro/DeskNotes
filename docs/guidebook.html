@@ -622,6 +622,7 @@ body{margin:0;background:var(--paper)}
   <h2 tabindex="-1">Create your first note</h2>
   <p class="readerTip">If you see “Read only” in DeskNotes, widen the window on your Mac to write. You can still <a href="#s8">find a note</a>.</p>
   <p>The green Priority area holds the notes you want in sight. New notes go to Today.</p>
+  <p>Know vim? Type <kbd>:tutor</kbd> on the board instead. It teaches the keys on a practice desk in about five minutes, and your own notes are never touched.</p>
   <ol class="steps" role="list">
     <li><div>Click <strong>New note</strong> on the board.<span class="example">You can also press <kbd aria-label="Command K">⌘K</kbd> while writing another note.</span></div></li>
     <li><div>Type <strong>Return library book</strong>.</div></li>
@@ -1769,7 +1770,7 @@ Open: warm-up may skew run 7; see
 
 <!-- ===================== 18 ===================== -->
 <section class="spread" id="s18" data-part="Examples" data-t="Restart after a break">
-<div class="lesson"><span class="sn" hidden>18</span><small>Examples</small><h2 tabindex="-1">Restart after a break</h2><p>On the board press Space twice to see your recent work. Look for a last line or next step you recognize.</p></div>
+<div class="lesson"><span class="sn" hidden>18</span><small>Examples</small><h2 tabindex="-1">Restart after a break</h2><p>On the board press Space twice to see your recent work. Look for a last line or next step you recognize.</p><p>Keys gone rusty? Type <kbd>:refresher</kbd>. It gives you ten goals on a practice desk, shows the keys only when you need them, and ends on your own recent work.</p></div>
 <nav class="refNav"><a href="#s18-reference">Read the full reference →</a></nav>
 <article class="deep"><a class="backLesson" href="#s18">← Back to short guide</a><h2 tabindex="-1">Away, back, stuck</h2>
 <div class="cols even">
@@ -3190,7 +3191,9 @@ Reader warm-up may skew run 7. Kowal warms it 20 min.
 <div class="kc"><kbd>:paste</kbd></div><div class="kx">Take an AI's answer back: paste it (⌘V), type or dictate; each line shows where it lands in the band's log, Shift-Enter adds a line and Enter files them all (u takes them back). Only what is inside a ```text block, when there is one; lines the log has are left out</div>
 <div class="kc"><kbd>:template</kbd></div><div class="kx">A new note from a template: your #template notes, the last used first (j k or 1–9, then ↵), and the note you are on, last. On a template, yy p does the same at once. The copy takes the text (fields, headings, lines, a checklist unticked), not times or history; its title is the template's name and today's date, ready to type over</div>
 <div class="kc"><kbd>:name</kbd></div><div class="kx">Name this desk, as other desks see it: :name work</div>
-<div class="kc"><kbd>:guide</kbd></div><div class="kx">Open the guidebook in a new tab, offline too (? 5)</div></div>
+<div class="kc"><kbd>:guide</kbd></div><div class="kx">Open the guidebook in a new tab, offline too (? 5)</div>
+<div class="kc"><kbd>:tutor</kbd></div><div class="kx">Learn the keys by using them, in about five minutes<small>For someone who knows vim, on a practice desk. Pick a use: a campaign, a game you run, a project, a house, study or a live problem. :q leaves.</small></div>
+<div class="kc"><kbd>:refresher</kbd></div><div class="kx">Been away? Ten goals with the keys hidden until you need them</div></div>
 </div>
 <div class="txt">
 <h3>Move around a list</h3>
@@ -3207,7 +3210,7 @@ Reader warm-up may skew run 7. Kowal warms it 20 min.
 <div class="kc"><kbd>dd</kbd></div><div class="kx">Toss the card<small>It waits 30 days: u now, :tossed later. On an open card dd deletes a line; :toss tosses the card.</small></div>
 <div class="kc"><kbd>yy</kbd> <span class="kd">·</span> <kbd>p</kbd></div><div class="kx">Copy a card · put the copy below (P above)<small>On a #template note, p makes a fresh one from it. A count puts that many; one u takes them all back.</small></div>
 <div class="kc"><kbd>V</kbd></div><div class="kx">A range of cards: j and k grow it<small>x, dd, m and yy then work on all of them, and one u takes it back. V or Esc ends it.</small></div>
-<div class="kc"><kbd>.</kbd></div><div class="kx">Repeat the last action, with the same answer<small>m fri ↵, then j . j .</small></div>
+<div class="kc"><kbd>.</kbd></div><div class="kx">Repeat the last action, with the same answer<small>m fri ↵ sends a card away and selects the next, so . . sends two more. When the card stays (m kai, m due fri), j first: j . j .</small></div>
 <div class="kc"><kbd>u</kbd> <span class="kd">·</span> <kbd>CTRL-R</kbd></div><div class="kx">Undo · redo (⌘Z too), always<small>A count or a V range is one step: 3m6 then u puts all three back.</small></div>
 <div class="kc"><kbd>/</kbd> <span class="kd">·</span> <kbd>n</kbd> <kbd>N</kbd></div><div class="kx">Search here: this place, the open card · next and last match</div>
 <div class="kc"><kbd>gf</kbd> <span class="kd">·</span> <kbd>CTRL-]</kbd></div><div class="kx">Follow the [[link]] under the cursor<small>[[Kai#Health]] opens at that field. A link to nothing makes a reference card first.</small></div>
@@ -3535,7 +3538,7 @@ CHAOS   starts 5 · scene end +1 out of control,
 <div class="cols even">
 <div class="txt">
 <div class="tw"><table>
-<tr><td>Edition</td><td id="ed">1.8. Task-based help and guided first steps. Earlier examples are preserved for reference.</td></tr>
+<tr><td>Edition</td><td id="ed">1.9. The practice desk: :tutor and :refresher. Task-based help and guided first steps. Earlier examples are preserved for reference.</td></tr>
 <tr><td>Describes</td><td>DeskNotes on main as of this date, through the best-of-four redesign, and the Core and Rings standard</td></tr>
 <tr><td>Bolt-ons</td><td>The sheet, the hand-off, the AI, templates and the stream are bolt-ons; the first four answer to <kbd>:</kbd> commands (<code>:ai</code>, <code>:paste</code>, <code>:template</code>) and the stream to <kbd>Space</kbd> <kbd>9</kbd>. Whoever keeps DeskNotes can take one out by deleting its line in <code>src/mods/mods.txt</code> and building; every note stays as it was</td></tr>
 <tr><td>Holds</td><td>The Core and Rings page, whole, as Part VI. It is copied from the page on main, so the two never differ</td></tr>
