@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict');
 (async()=>{
  const b=await chromium.launch({channel:'chrome'});
  try{
@@ -34,4 +34,4 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.deepEqual(errors,[]);await p.close();
  }
  }finally{await b.close()}
-})();
+})().then(()=>console.log('PASS all'));

@@ -72,7 +72,7 @@ if bad: sys.exit('docs/guidebook.html has text decoded twice (mojibake), e.g. %r
 if not gdoc.exists() or gdoc.read_bytes() != gb:
     if check: sys.exit('docs/guidebook.html needs a refresh: run src/build.py')
     gdoc.write_bytes(gb); print('prepared the standalone guidebook from %s' % source)
-ged = (re.search(rb'<td id="ed">([0-9][0-9.]*)', gb) or [b'', b''])[1].decode()
+ged = (re.search(rb'<td id="ed">([0-9]+(?:\.[0-9]+)*)', gb) or [b'', b''])[1].decode()
 # Replace the local stylesheet with the same fonts for the single-file app.
 gfonts = root/'docs'/'guidebook-fonts.css'
 if gfonts.exists():

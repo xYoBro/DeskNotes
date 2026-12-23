@@ -1,17 +1,43 @@
-# Publishes DeskNotes to GitHub Pages after every push to main. It waits quietly while the repository is private.
+# Tests every push and pull request in Chrome, and publishes DeskNotes to GitHub Pages from main only when every test passed on that same commit.
+# When one fails nothing is published, and the last good version stays live.
 name: Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+    inputs:
+      plant_a_failure:
+        description: Prove the gate. Adds a test that fails, so nothing may be published
+        type: boolean
+        default: false
 permissions:
   contents: read
-concurrency:
-  group: pages
-  cancel-in-progress: false
+concurrency:           # main publishes one commit at a time, in order; a newer push to a pull request replaces the older run
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || format('pages-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2       # the version before this one, for the upgrade test
+      - name: DeskNotes.html is what src/ builds
+        if: matrix.part == 1
+        run: python3 src/build.py --check && cp DeskNotes.html /tmp/committed.html && python3 src/build.py && cmp DeskNotes.html /tmp/committed.html
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1      # Chrome is on the machine already
+      - if: inputs.plant_a_failure
+        run: echo "async () => ({ok:{thisFailsOnPurpose:false}})" > tests/planted-failure.js
+      - run: node tests/all.cjs --shard ${{ matrix.part }}/${{ strategy.job-total }} --jobs 2
   build:
-    if: ${{ !github.event.repository.private }}
+    needs: test                # every part, or this never starts
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -23,11 +49,30 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: order               # re-running an old run must not put an older version over a newer one
+        run: |
+          live=$(curl -fsSL "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || echo "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/")?order=$GITHUB_RUN_ID" | grep -o 'name="desknotes-commit" content="[0-9a-f]*' | grep -o '[0-9a-f]*$' || true)
+          if [ -n "$live" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$live" 2>/dev/null && [ "$(git rev-parse "$live")" != "$GITHUB_SHA" ]; then echo "::warning::Not published: the live version ($live) is newer than this one"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deploy
+        if: steps.order.outputs.go == 'yes'
         uses: actions/deploy-pages@v4
+      - name: The live page is this commit
+        if: steps.order.outputs.go == 'yes'
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          want="content=\"${GITHUB_SHA:0:7}"
+          for i in $(seq 1 20); do if curl -fsSL "$URL?check=$GITHUB_RUN_ID-$i" | grep -qF "name=\"desknotes-commit\" $want"; then echo "live"; exit 0; fi; sleep 15; done
+          echo "::error::The live page does not carry $GITHUB_SHA yet"; exit 1

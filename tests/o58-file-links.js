@@ -27,16 +27,18 @@ async (page, ctx, bn) => {
   await K('Escape'); await W(100);
   if(!(await ev(() => !!O.S.ed))) await ev(i => O.openEditor(i), cid);
   await ev(l => { vplace({l, c: 2}, 'n'); }, ln); await W(100);
+  // the tab is given the file's own address. Chrome then shows a PDF; a Chrome with no window has no PDF viewer and saves it from that address, which counts the same
+  const went = {}; page.context().on('page', p => { p.on('download', d => { went.url = d.url(); }); }); const gotFile = t => !!t && (/^blob:/.test(t.url()) || /^blob:/.test(went.url || ''));
   let tab = null; const tp = page.context().waitForEvent('page', {timeout: 4000}).then(p => tab = p).catch(() => null);
   await K('g', 'f'); await tp; await W(600);
   out.info.tabUrl = tab ? tab.url() : null;
-  out.ok.gfOpensTab = !!tab && /^blob:/.test(tab.url());
+  out.ok.gfOpensTab = gotFile(tab); went.url = '';
   if(tab) await tab.close();
   // a click on the chip opens it too
   if(!(await ev(() => !!O.S.ed))) await ev(i => O.openEditor(i), cid); await W(200);
   let tab2 = null; const tp2 = page.context().waitForEvent('page', {timeout: 4000}).then(p => tab2 = p).catch(() => null);
   await page.click('#ed .chip.file'); await tp2; await W(400);
-  out.ok.clickOpensTab = !!tab2 && /^blob:/.test(tab2.url()); if(tab2) await tab2.close();
+  out.ok.clickOpensTab = gotFile(tab2); if(tab2) await tab2.close();
   await K('Escape'); await W(150); if(await ev(() => !!O.S.ed)){ await K('Escape'); await W(300); }
   // a file dropped on the desk gets a reference card of its own
   await drop('Fictional meeting notes.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'PK fictional docx'); await W(700);
