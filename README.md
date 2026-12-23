@@ -62,6 +62,8 @@ node run.js o0-smoke.js chromium out.json
 
 Every push to `main` publishes the web copy through `.github/workflows/pages.yml`.
 
+Found a bug or have an idea? Open an issue. Please describe it with made-up notes, never your own, because issues are public.
+
 ## License
 
 [MIT](LICENSE). The fonts in the guidebook and one test tool carry their own licenses, listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
