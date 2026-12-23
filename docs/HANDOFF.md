@@ -34,7 +34,7 @@ Answers that read every card (titles, links in, band logs, state) are kept and u
 
 `node tests/all.cjs` runs every browser test and exits 0 only when each one ran and passed. It needs `npm i playwright` and Chrome; `DESKNOTES_CHROME` names another Chromium by its path. A name runs one test: `node tests/all.cjs o27`. A numbered test (`oN-….js`) is run by `tests/run.js`, which swaps the fixed path in it for your checkout and fails anything that errors, is not true, or gives no verdict. The `.cjs` files run on their own and end by printing `PASS all`. Every test in the folder runs without being listed. One that fails is tried again alone, has to pass twice then, and is named as unsteady.
 
-GitHub runs all of them in Chrome, six parts side by side, on every pull request and every push to `main`. `.github/workflows/pages.yml` publishes only a commit whose tests all passed. When one fails, the last good version stays live. After publishing it reads the live page back to see that it is that commit.
+GitHub runs all of them in Chrome, in parts side by side, on every pull request and every push to `main`. `.github/workflows/pages.yml` publishes only a commit whose tests all passed. When one fails, the last good version stays live. After publishing it reads the live page back to see that it is that commit.
 
 Tests press a Mac's editing keys. `tests/chrome.cjs` presses the same thing's other keys on Linux and Windows. `tests/RELEASE-CHECKS.md` lists what a person still has to look at before a large change.
 

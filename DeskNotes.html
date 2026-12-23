@@ -1297,7 +1297,7 @@ body:has(#deskSources.wide:not([hidden])) #ed .tools .ea button:not([data-ea=mov
 #newNote small{font-weight:500;margin-left:6px}
 #newNote:hover,#cap button:hover{background:#e1ebdf}
 body:has(#cap.on,#ed.on,#band.on,#cmd.on,#ask.on,dialog[open]) #newNote{display:none}
-body:has(#newNote) #bk{right:218px;max-width:calc(100vw - 230px);height:auto;min-height:28px;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+body:has(#newNote) #bk{right:var(--nn,218px);max-width:calc(100vw - var(--nn,218px) - 12px);height:auto;min-height:28px;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
 #help .nrows [data-own=backup]{background:#25553e;color:white;margin:10px 0;padding:10px 14px}
 #ed button.vmode{cursor:pointer;min-height:var(--t24)}
 #bandi{min-height:var(--t24)}.rvk>button,.rvk>button b{font-size:max(13px,var(--f11))}
@@ -6415,10 +6415,12 @@ function deskStatus(){
 function bkCheck(){
   const el=$('#bk'), item=deskStatus();
   el.hidden=!item;
+  if(item && !el.style.getPropertyValue('--nn')){ const n=$('#newNote')?.getBoundingClientRect(); if(n?.width) el.style.setProperty('--nn',Math.max(218,Math.ceil(innerWidth-n.left+8))+'px'); }   // beside New note, however wide this computer's font makes it
   el.textContent=item?.text || '';
   el.setAttribute('role',item?.action?'button':'status');
   el.tabIndex=item?.action?0:-1;
   el.style.cursor=item?.action?'pointer':'default';
+  el.style.pointerEvents=item?.action?'':'none';   // a line with nothing to press never covers a button in a small window
   el.onclick=item?.action ? async e=>{
     if(statusBusy || e.detail>1) return;
     statusBusy=true; el.setAttribute('aria-busy','true');

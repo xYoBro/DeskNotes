@@ -3,5 +3,4 @@ __pycache__/
 .playwright-cli/
 tests/shots/
 node_modules/
-test-output/
 evidence/
