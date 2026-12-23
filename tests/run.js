@@ -14,9 +14,10 @@ const localize = src => { let s = src.split('file:///workspace/lifeos/').join(UR
   if(DRIVE) s = s.split("'file://' + ").join("'file:///' + ").split('`file://${').join('`file:///${'); return s; };
 /* why a result is not a pass, or '' when it is one */
 function verdict(r){ if(!r || typeof r !== 'object' || Array.isArray(r)) return 'gave no result to judge'; if(r.error) return 'error: ' + r.error; if(r.cixStale) return 'a kept answer was stale: ' + r.cixStale.join(' | ');
-  const why = [], ok = r.ok && typeof r.ok === 'object' ? Object.entries(r.ok) : []; if('pass' in r && r.pass !== true) why.push('pass is ' + JSON.stringify(r.pass)); if(!('pass' in r) && !ok.length) why.push('it says neither pass nor fail');
+  const why = [], ok = r.ok && typeof r.ok === 'object' ? Object.entries(r.ok) : []; for(const k of ['pass', 'allOk']) if(k in r && r[k] !== true) why.push(k + ' is ' + JSON.stringify(r[k])); if(r.ok ? !ok.length : !('pass' in r)) why.push('it checked nothing');
   const bad = ok.filter(([, v]) => v !== true).map(([k, v]) => k + (v === false ? '' : ' → ' + String(JSON.stringify(v)).slice(0, 200))); if(bad.length) why.push('not true: ' + bad.join(', '));
-  if(Array.isArray(r.failed) && r.failed.length && !bad.length) why.push('failed: ' + r.failed.join(', ')); for(const k of ['errs', 'errors']) if(Array.isArray(r[k]) && r[k].length) why.push('page errors: ' + r[k].join(' | ').slice(0, 400)); return why.join('; '); }
+  if(Array.isArray(r.failed) && r.failed.length && !bad.length) why.push('failed: ' + r.failed.join(', ')); for(const [k, v] of [...Object.entries(r), ...Object.entries(r.info || {})]) if(/^(page)?(errs?|errors?)$/i.test(k) && (Array.isArray(v) ? v.length : typeof v === 'string' && v)) why.push('page errors: ' + String(Array.isArray(v) ? v.join(' | ') : v).slice(0, 400)); return why.join('; '); }
+process.exitCode = 1;   // until a verdict says otherwise: a test that never finishes lets Node run out of work and end quietly
 (async () => { const [file, brs = 'chromium', out] = process.argv.slice(2); const fn = eval(localize(fs.readFileSync(file, 'utf8'))); const res = {};
   await Promise.all(brs.split(',').map(async b => { const br = await pw[b].launch(); const ctx = await br.newContext({viewport: {width: 1512, height: 982}}); const stale = [];
     if(process.env.DESK_CIXCHECK){ await ctx.addInitScript(() => { window.CIXCHECK = true; }); ctx.on('page', p => p.on('console', m => { if(/cix stale/.test(m.text())) stale.push(m.text()); })); }   // DESK_CIXCHECK=1: every cached answer is checked against a fresh one

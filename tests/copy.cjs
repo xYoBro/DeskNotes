@@ -72,4 +72,4 @@ assert.equal(await third.evaluate(()=>liveCards().filter(c=>!c.trail).length),1)
 assert.deepEqual(errors,[]);console.log(String(require('child_process').execFileSync('python3',[require('path').join(__dirname,'audit-copy.py')])));   // the zip, read by something that is not DeskNotes
 console.log('PASS cancel, conflict and Versions, reload, repeat, stale, corruption, keyboard')
 }finally{await b.close()}
-})().catch(e=>{console.error(e);process.exitCode=1})
+})().then(()=>console.log('PASS all')).catch(e=>{console.error(e);process.exitCode=1})

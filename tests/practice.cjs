@@ -49,4 +49,4 @@ const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict'),fs
  assert.equal(await p.evaluate(()=>liveCards().filter(c=>!c.trail).length),20);
  assert.deepEqual(errors,[]);console.log('PASS practice pages, pointer entry, exclusions, approval reset, transfer and conflict')
  }finally{await b.close()}
-})().catch(e=>{console.error(e);process.exitCode=1})
+})().then(()=>console.log('PASS all')).catch(e=>{console.error(e);process.exitCode=1})

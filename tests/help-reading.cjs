@@ -54,4 +54,4 @@ const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict');
  assert(await reading.evaluate(e=>e===document.activeElement));
  await key('Escape');assert.deepEqual(errors,[]);console.log('PASS');
  }finally{await b.close()}
-})();
+})().then(()=>console.log('PASS all'));

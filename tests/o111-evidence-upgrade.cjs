@@ -142,7 +142,7 @@ fs.mkdirSync("evidence/results", { recursive: true });
     if (context) await context.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }
-})().catch((e) => {
+})().then(()=>console.log('PASS all')).catch((e) => {
   console.error(e);
   process.exitCode = 1;
 });

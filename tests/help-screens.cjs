@@ -61,4 +61,4 @@ const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict'),fs
  await key('ArrowDown');assert.equal(await p.evaluate(()=>document.activeElement.selectedIndex),1);
  assert.deepEqual(errors,[]);console.log('PASS');
  }finally{await b.close()}
-})().catch(e=>{console.error(e.message.slice(0,350),e.stack.split('\n').slice(-2));process.exitCode=1})
+})().then(()=>console.log('PASS all')).catch(e=>{console.error(e.message.slice(0,350),e.stack.split('\n').slice(-2));process.exitCode=1})

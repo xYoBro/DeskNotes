@@ -84,4 +84,4 @@ const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict');
  });
  assert.deepEqual(errors,[]);assert.deepEqual(fail,[]);
  }finally{await browser.close()}
-})();
+})().then(()=>console.log('PASS all'));

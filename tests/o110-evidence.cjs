@@ -291,4 +291,4 @@ const { chromium } = require("./chrome.cjs"),
   } finally {
     await b.close();
   }
-})();
+})().then(()=>console.log('PASS all'));

@@ -27,7 +27,7 @@ jobs:
         if: matrix.part == 1
         run: python3 src/build.py --check && cp DeskNotes.html /tmp/committed.html && python3 src/build.py && cmp DeskNotes.html /tmp/committed.html
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1      # Chrome is on the machine already
-      - run: node tests/all.cjs --shard ${{ matrix.part }}/6 --jobs 3 --out test-output
+      - run: node tests/all.cjs --shard ${{ matrix.part }}/${{ strategy.job-total }} --jobs 3 --out test-output
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -47,15 +47,27 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: order               # re-running an old run must not put an older version over a newer one
+        run: |
+          live=$(curl -fsSL "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url 2>/dev/null || echo "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/")?order=$GITHUB_RUN_ID" | grep -o 'name="desknotes-commit" content="[0-9a-f]*' | grep -o '[0-9a-f]*$' || true)
+          if [ -n "$live" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$live" 2>/dev/null && [ "$(git rev-parse "$live")" != "$GITHUB_SHA" ]; then echo "::warning::Not published: the live version ($live) is newer than this one"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deploy
+        if: steps.order.outputs.go == 'yes'
         uses: actions/deploy-pages@v4
       - name: The live page is this commit
+        if: steps.order.outputs.go == 'yes'
         env:
           URL: ${{ steps.deploy.outputs.page_url }}
         run: |
