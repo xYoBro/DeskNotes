@@ -1,0 +1,32 @@
+{
+ "chromium": {
+  "ok": {
+   "doneIsOneStepOnTheStack": true,
+   "uAfterAnUnboundKeyUndoes": true,
+   "ctrlRRedoes": true,
+   "theUOfProseUndoes": true,
+   "noPauseNoteIsShown": true,
+   "ddAfterProseStillWaits": true,
+   "ddAfterAPauseTosses": true
+  },
+  "info": {},
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "ok": {
+   "doneIsOneStepOnTheStack": true,
+   "uAfterAnUnboundKeyUndoes": true,
+   "ctrlRRedoes": true,
+   "theUOfProseUndoes": true,
+   "noPauseNoteIsShown": true,
+   "ddAfterProseStillWaits": true,
+   "ddAfterAPauseTosses": true
+  },
+  "info": {},
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

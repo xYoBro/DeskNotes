@@ -1,0 +1,22 @@
+[
+ {
+  "id": "stream",
+  "g": "The twelve keys",
+  "k": "Space 9",
+  "d": "the stream: every line and card you wrote this month, newest first, each named by its band",
+  "x": "A view, everything you wrote in order, so m skips it. The line you are on lights every name that shares its band; ] and [ follow that band, ↵ opens the line in it, / filters.",
+  "ld": 1,
+  "c": "stream",
+  "sl": "stream",
+  "h": "shows everything you wrote, in order",
+  "ed": 1,
+  "after": "places"
+ },
+ {
+  "id": "rail",
+  "g": "Same as vim",
+  "k": "] · [",
+  "d": "along a rail: the next or last line of the selected line’s band, in the stream",
+  "after": "peek"
+ }
+]

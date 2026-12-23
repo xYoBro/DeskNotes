@@ -1,0 +1,90 @@
+{
+ "webkit": {
+  "ok": {
+   "dueDayShows": true,
+   "dueSelectOpen": true,
+   "todayNotDueRow": true,
+   "weekDue": true
+  },
+  "info": {
+   "card": {
+    "plan": 0,
+    "due": 4,
+    "d4": 2
+   },
+   "t4": "Dial\nTimeline\nv\nFri 20 Nov\n0 planned · 2 due\nDueCall YoBroPlanned todayCall YoBro 2Planned today",
+   "rows": {
+    "rows": [
+     {
+      "t": "Call YoBro",
+      "l": "Due",
+      "x": 101,
+      "y": 230,
+      "due": true
+     },
+     {
+      "t": "Call YoBro 2",
+      "l": "",
+      "x": 101,
+      "y": 282,
+      "due": true
+     }
+    ],
+    "col": "rgb(138, 75, 20)",
+    "s1": "c1",
+    "s2": "c2",
+    "opened": "Call YoBro 2"
+   },
+   "wk": [
+    "Due · Call YoBro +1"
+   ]
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "chromium": {
+  "ok": {
+   "dueDayShows": true,
+   "dueSelectOpen": true,
+   "todayNotDueRow": true,
+   "weekDue": true
+  },
+  "info": {
+   "card": {
+    "plan": 0,
+    "due": 4,
+    "d4": 2
+   },
+   "t4": "Dial\nTimeline\nv\nFri 20 Nov\n0 planned · 2 due\nDue\nCall YoBro\nPlanned today\nCall YoBro 2\nPlanned today",
+   "rows": {
+    "rows": [
+     {
+      "t": "Call YoBro",
+      "l": "Due",
+      "x": 101,
+      "y": 230,
+      "due": true
+     },
+     {
+      "t": "Call YoBro 2",
+      "l": "",
+      "x": 101,
+      "y": 282,
+      "due": true
+     }
+    ],
+    "col": "rgb(138, 75, 20)",
+    "s1": "c1",
+    "s2": "c2",
+    "opened": "Call YoBro 2"
+   },
+   "wk": [
+    "Due · Call YoBro +1"
+   ]
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

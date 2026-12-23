@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Core and Rings: the capture-and-connect model for DeskNotes (Nov 27, 2026). Opens offline; fonts fall back to the system ones. -->
+<title>Core and Rings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a wide reading desk. Big drawn examples on the left, short notes beside them on the right; stacks on a phone. */
+:root{
+  --bg:#eef0ec; --paper:#fbfbf8; --ink:#1d222b; --soft:#5a616d; --line:#d5d9d2;
+  --rule:#b9c9e2; --red:#b8402f; --teal:#2f6f6a; --amber:#9a6a14; --tint:#e4e9e2;
+  --hi:rgba(184,64,47,.10); --state:rgba(47,111,106,.10);
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14171d; --paper:#1d2129; --ink:#e7e9ec; --soft:#a3a9b3; --line:#323844;
+  --rule:#33435c; --red:#e07a66; --teal:#6fb8b0; --amber:#d9a74a; --tint:#232831;
+  --hi:rgba(224,122,102,.14); --state:rgba(111,184,176,.13); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#14171d; --paper:#1d2129; --ink:#e7e9ec; --soft:#a3a9b3; --line:#323844;
+  --rule:#33435c; --red:#e07a66; --teal:#6fb8b0; --amber:#d9a74a; --tint:#232831;
+  --hi:rgba(224,122,102,.14); --state:rgba(111,184,176,.13); color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3,h4,.tab,.stab,.btn,.eyebrow,th{font-family:var(--f-head)}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;text-wrap:balance}
+p{margin:0}
+.thesis{font-size:clamp(18px,2vw,21px);max-width:60ch;color:var(--soft);margin-top:10px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--red);font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+
+/* view tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 26px;border-bottom:1px solid var(--line)}
+.tab{appearance:none;border:0;background:none;color:var(--soft);font-size:15px;font-weight:600;padding:10px 14px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.tab:focus-visible,.stab:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+
+/* step tabs */
+.steps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:22px;padding-bottom:2px}
+.steps::-webkit-scrollbar{display:none}
+.stab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--soft);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.stab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.stab .n{font-family:var(--f-mono);font-weight:500;margin-right:5px;opacity:.7}
+
+/* a step: visual left, notes right */
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;align-items:start}
+.stage>*{min-width:0}
+.notes{display:flex;flex-direction:column;gap:14px}
+.notes .lead{font-size:20px;line-height:1.4;font-weight:600;font-family:var(--f-body)}
+.notes p{max-width:46ch}
+.src{font-size:14px;color:var(--soft)}
+.done{border-left:3px solid var(--teal);padding:8px 12px;background:var(--state);border-radius:0 8px 8px 0;font-size:15px}
+.done b{font-family:var(--f-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:2px}
+@media (max-width:820px){.stage{grid-template-columns:1fr;gap:22px}}
+
+/* drawn objects */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 var(--line),0 8px 22px -14px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.card .hd{display:flex;justify-content:space-between;gap:12px;padding:12px 16px 9px;border-bottom:2px solid var(--red);font-family:var(--f-head);font-weight:600;font-size:15px}
+.card .hd span{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--soft)}
+.ruled{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 6px}
+.log{font-family:var(--f-mono);font-size:14.5px;line-height:32px;padding:6px 0 10px}
+.log div{display:grid;grid-template-columns:44px 52px 1fr;padding:0 14px 0 0}
+.log .ln{color:var(--red);text-align:right;padding-right:10px}
+.log .tm{color:var(--soft)}
+.log .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .chg .tx{color:var(--teal)}
+.log .new{background:var(--hi)}
+.state{font-family:var(--f-mono);font-size:15px;line-height:32px;padding:6px 16px 10px}
+.state div{display:flex;justify-content:space-between;gap:16px}
+.state b{font-weight:500}
+.state .was{color:var(--soft);text-decoration:line-through;margin-right:8px}
+.state .now{background:var(--state);color:var(--teal);padding:0 6px;border-radius:4px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.cap{font-family:var(--f-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.arrowline{display:flex;align-items:center;gap:10px;color:var(--soft);font-family:var(--f-head);font-size:13px;margin:14px 0}
+.arrowline::before,.arrowline::after{content:"";flex:1;height:1px;background:var(--line)}
+.tagbad{font-family:var(--f-mono);font-size:14px;color:var(--soft);text-decoration:line-through;text-decoration-color:var(--red)}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:12.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--soft);margin-left:6px}
+.lk{color:var(--teal)}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:8px}
+.rung{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.rung .k{font-family:var(--f-mono);font-size:20px;color:var(--red);text-align:center}
+.rung h4{margin:0;font-size:15.5px}
+.rung p{font-size:14.5px;color:var(--soft)}
+.rung .cost{font-family:var(--f-mono);font-size:13px;color:var(--soft);text-align:right;white-space:nowrap}
+
+/* your turn */
+.turn{margin-top:30px;border:1px dashed var(--soft);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px}
+.turn>*{min-width:0}
+@media (max-width:820px){.turn{grid-template-columns:1fr;gap:14px}}
+.turn h3{color:var(--red)}
+.ans{margin-top:4px}
+.ans[hidden]{display:none!important}
+.btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:default}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+.nav .where{font-family:var(--f-mono);font-size:13px;color:var(--soft)}
+ol.q{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+
+/* model view */
+.sec{padding:30px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:34px}
+.sec:first-child{border-top:0;padding-top:0}
+.sec>*{min-width:0}
+@media (max-width:820px){.sec{grid-template-columns:1fr;gap:16px}}
+.sec .intro p{color:var(--soft);margin-top:8px;max-width:42ch}
+.rings svg{width:100%;height:auto;max-width:560px;display:block}
+.rings text{font-family:var(--f-head);fill:var(--ink)}
+.rings .sub{font-family:var(--f-body);fill:var(--soft);font-size:13px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);text-align:left;font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+td .s{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+.num td{font-variant-numeric:tabular-nums}
+.num td.r{text-align:right;font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.bad{color:var(--red)} .good{color:var(--teal)}
+.list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+.list li>span:first-child{font-family:var(--f-mono);color:var(--red)}
+.list b{font-family:var(--f-head);font-weight:600}
+.list .s{color:var(--soft);font-size:15px}
+.mark{font-family:var(--f-mono);font-size:12px;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.mark.c{background:var(--state);color:var(--teal)} .mark.u{background:var(--hi);color:var(--red)}
+.foot{margin-top:40px;font-size:14px;color:var(--soft);max-width:80ch}
+.plain{margin:0;padding:12px 16px 14px;font-family:var(--f-mono);font-size:13.5px;line-height:1.75;white-space:pre;overflow-x:auto;color:var(--ink)}
+td .mark{margin-left:0}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px;align-items:start}
+.raw{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.raw .a{color:var(--soft);opacity:.75}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Capture · connect · find</div>
+    <h1>Core and Rings</h1>
+    <p class="thesis">Write a thing once, with its time. You never have to organize it to find it again. Links, groups and views grow around it later, mostly offered by the app. The same moves work for you, a solo campaign, a project and a whole team.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Parts">
+    <button class="tab" role="tab" id="t-steps" data-view="steps" aria-selected="true">Step by step</button>
+    <button class="tab" role="tab" id="t-model" data-view="model" aria-selected="false">The model</button>
+    <button class="tab" role="tab" id="t-runs" data-view="runs" aria-selected="false">Two runs</button>
+    <button class="tab" role="tab" id="t-desknotes" data-view="desknotes" aria-selected="false">In DeskNotes</button>
+  </nav>
+
+  <!-- ============ STEP BY STEP ============ -->
+  <section id="v-steps" class="view">
+    <div class="steps" role="tablist" aria-label="Steps" id="steptabs"></div>
+
+    <!-- START -->
+    <div class="panel" data-step="0" data-name="Start">
+      <div class="stage">
+        <div class="card">
+          <div class="hd">The five moves<span>one card</span></div>
+          <div class="log ruled">
+            <div><span class="ln">1</span><span class="tm"></span><span class="tx">You: write it in the band's log as it happens</span></div>
+            <div><span class="ln">2</span><span class="tm"></span><span class="tx">App: a value line in the log updates the state</span></div>
+            <div><span class="ln">3</span><span class="tm"></span><span class="tx">App: offers groups; you say yes or no</span></div>
+            <div><span class="ln">4</span><span class="tm"></span><span class="tx">Keys: find by where you've been</span></div>
+            <div><span class="ln">5</span><span class="tm"></span><span class="tx">You: end with one next line</span></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="lead">You do two things. You write things down as they happen, and you end each sitting with one line that says what to do next. The app does the rest.</p>
+          <p>Where does a line go? Log it, always. It goes in the log of the band you're in, and a <span class="mono">[[link]]</span> in it shows it on that note too. From a note in no band, Space o starts its own log. A to-do, or a thought on another subject, goes in with ⌘K. It lands in Today, or, if it names a <span class="mono">[[Band]]</span> at its start or end, in that band's log, and you stay where you were. You type in a note only to arrange it, or to write about one thing at length.</p>
+          <p>A few line forms help when you want them: two colons for a value, <span class="mono">waiting on</span> for someone else's move, a band's first line in your own words. None is required.</p>
+          <p>You never have to organize anything to find it again, and skipping reviews loses you nothing. The one pile that can grow is the captures you haven't answered yet. They don't crowd Today: from the next day they wait at the front of Review until you answer them, whenever you choose to.</p>
+          <p>Five short steps follow, one move each, then the team version. Each shows one example, then asks you to try it. The examples are a solo tabletop game (Ironsworn) and a work project, side by side, because the moves are the same.</p>
+          <p>Three words to know. A <b>sitting</b> is one stretch of work. A <b>band</b> is a note that lists the notes on one subject, like a campaign or a project. Its <b>state note</b> holds what is true now.</p>
+          <div class="done"><b>Done when</b>You can say your two habits without looking.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 CAPTURE -->
+    <div class="panel" data-step="1" data-name="Write it" hidden>
+      <div class="stage">
+        <div>
+          <div class="pair">
+            <div>
+              <p class="cap">Filed at capture</p>
+              <div class="card"><div class="state">
+                <div class="tagbad">Ironsworn/NPCs/Unknown/</div>
+                <div class="tagbad">Work/Launch/Decisions/</div>
+                <div class="tagbad">Ideas/Maybe/Later/</div>
+              </div></div>
+            </div>
+            <div>
+              <p class="cap">Written as it happened</p>
+              <div class="card"><div class="log ruled">
+                <div><span class="ln">4</span><span class="tm">19:02</span><span class="tx">Kai reaches the ford. Water high.</span></div>
+                <div><span class="ln">5</span><span class="tm">19:05</span><span class="tx">Face Danger: weak hit.</span></div>
+                <div class="new"><span class="ln">6</span><span class="tm">19:07</span><span class="tx">A hooded figure, no torch.</span></div>
+              </div></div>
+            </div>
+          </div>
+          <div class="arrowline">what the app adds for you</div>
+          <div class="card"><div class="state">
+            <div><b>line</b><span>6 of Ironsworn 2026-11</span></div>
+            <div><b>time</b><span>Fri 19:07, sitting 3</span></div>
+            <div><b>where you were</b><span>band: Ironsworn</span></div>
+          </div></div>
+        </div>
+        <div class="notes">
+          <p class="lead">Write what happened in the log of the band you're in. The app adds when and where. Don't decide where else it goes.</p>
+          <p>A <span class="mono">[[link]]</span> is all the filing a line needs. The line stays in the log and also shows on the note it names, newest first, under Links here.</p>
+          <p>Choosing a folder at capture is a guess about the future, and it costs attention you need for the thing itself.</p>
+          <p>The time and the band you were in label the line with no work from you. Memory finds things by the cues that were around when they went in. Your own words stay the strongest cue; time and place narrow the search.</p>
+          <p class="src">Tulving &amp; Thomson 1973, encoding specificity. Wagenaar 1986: over six years of his own diary, what happened was the best cue and when the weakest. Writing a timed line between tasks is interstitial journaling (Stubblebine 2018). Whittaker et al. 2011: people who never filed found their email as fast as those who did, by search and threads, so a typed word has to stay instant.</p>
+          <div class="done"><b>Done when</b>You've written three things down without choosing a home for any of them.</div>
+        </div>
+      </div>
+      <div class="turn">
+        <div>
+          <h3>Your turn</h3>
+          <p>Rewrite these three as log lines. One line each, no path.</p>
+          <ol class="q">
+            <li><span class="mono">Work/Launch/Decisions/ launch date moved to Oct 14, Dana owns checklist</span></li>
+            <li><span class="mono">Ironsworn/Vows/ swore to find my brother (dangerous)</span></li>
+            <li><span class="mono">Reading/Ideas/ structure notes = Luhmann hubs?</span></li>
+          </ol>
+        </div>
+        <div>
+          <button class="btn ghost" data-reveal="a1" aria-expanded="false" aria-controls="a1">Show one way</button>
+          <div class="ans" id="a1" hidden>
+            <div class="card"><div class="log ruled">
+              <div><span class="ln">1</span><span class="tm">10:14</span><span class="tx">Launch moves to Oct 14. Dana owns the checklist.</span></div>
+              <div><span class="ln">2</span><span class="tm">19:20</span><span class="tx">Vow: find my brother. Dangerous.</span></div>
+            </div></div>
+            <p class="mono" style="margin-top:8px">⌘K: Are structure notes the same as Luhmann's hubs?</p>
+            <p class="src" style="margin-top:8px">The paths are gone. 1 goes in the launch band's log and 2 in the campaign's, because the band you write in already says "work" or "campaign". 3 belongs to no band you're in, so it goes through ⌘K and waits in Today, unless you keep a reading band.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 STATE -->
+    <div class="panel" data-step="2" data-name="State" hidden>
+      <div class="stage">
+        <div class="pair">
+          <div>
+            <p class="cap">State note: latest</p>
+            <div class="card">
+              <div class="hd">Kai<span>pinned</span></div>
+              <div class="state ruled">
+                <div><b>Health</b><span><span class="was">4</span><span class="now">2</span> /5</span></div>
+                <div><b>Spirit</b><span>5 /5</span></div>
+                <div><b>Supply</b><span>3 /5</span></div>
+                <div><b>Momentum</b><span>+2</span></div>
+                <div><b>Brother vow</b><span>2/10</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="cap">Log: only grows</p>
+            <div class="card"><div class="log ruled">
+              <div><span class="ln">5</span><span class="tm">19:05</span><span class="tx">Face Danger: weak hit.</span></div>
+              <div class="chg"><span class="ln">6</span><span class="tm">19:05</span><span class="tx">Supply:: 3</span></div>
+              <div><span class="ln">7</span><span class="tm">19:07</span><span class="tx">A hooded figure.</span></div>
+              <div class="chg new"><span class="ln">8</span><span class="tm">19:10</span><span class="tx">Health:: 2</span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="lead">There are two kinds of record. One says what is true now, and the other says what happened.</p>
+          <p>Hit points, a project's status, a budget left: these change often. Keep them in one small note per band, which always shows the latest.</p>
+          <p>The state note is a layout: the names you want, in the order you want. The log fills it. Write the new value in the log, <span class="mono">Health:: 2</span>, and the state note shows it. The log keeps it, so nothing is typed twice.</p>
+          <p>Two colons make it a value line. One colon is just text, so "Ves: pay up" and "lost 2 health" stay sentences. The app marks the line so you see it took; u right after undoes it, and later you write the right value or strike the line. A name the state note lacks is added at its bottom, where you can move it. With two characters, <span class="mono">[[Kai#Health]]:: 2</span> says whose, and from ⌘K it updates Kai from anywhere.</p>
+          <p class="src">Libraries split the catalog record (what the work is) from the holdings record (which copy is on the shelf now). Software calls it an event log plus a snapshot. A Wikipedia article and its history work the same way.</p>
+          <div class="done"><b>Done when</b>Your band has a state note with the few numbers you check every sitting.</div>
+        </div>
+      </div>
+      <div class="turn">
+        <div>
+          <h3>Your turn</h3>
+          <p>Sort these. Which go in the state note, and which only in the log?</p>
+          <ol class="q">
+            <li>Kai's supply is now 3.</li>
+            <li>The ferryman lied about the toll.</li>
+            <li>The launch checklist is 6 of 9 done.</li>
+            <li>Dana flagged the vendor contract as late.</li>
+          </ol>
+        </div>
+        <div>
+          <button class="btn ghost" data-reveal="a2" aria-expanded="false" aria-controls="a2">Show the sort</button>
+          <div class="ans" id="a2" hidden>
+            <p><b>State:</b> 1 and 3. They will change again, and you want the latest one in front of you.</p>
+            <p style="margin-top:6px"><b>Log only:</b> 2 and 4. They happened once. If 4 becomes <span class="mono">Vendor:: late</span>, it goes in the state note too, and the log keeps when it changed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 BANDS -->
+    <div class="panel" data-step="3" data-name="Bands" hidden>
+      <div class="stage">
+        <div>
+          <div class="card"><div class="log ruled">
+            <div><span class="ln">7</span><span class="tm">19:07</span><span class="tx">A hooded figure at the ford.</span></div>
+            <div><span class="ln">14</span><span class="tm">19:31</span><span class="tx">Ferryman won't say who crossed.</span></div>
+            <div><span class="ln">21</span><span class="tm">20:02</span><span class="tx">Same hood at the mill. Watching.</span></div>
+            <div><span class="ln">26</span><span class="tm">20:15</span><span class="tx">Brother's knife, left on the stone.</span></div>
+            <div><span class="ln">33</span><span class="tm">20:40</span><span class="tx">The hood is Ves, a debt collector.</span></div>
+          </div></div>
+          <div class="arrowline">Review found a rare word they share</div>
+          <div class="card">
+            <div class="hd">Ves, the hooded one<span>band · 4 notes</span></div>
+            <div class="state ruled">
+              <div><span class="lk">[[Ironsworn 2026-11#^f3a]] at the ford</span></div>
+              <div><span class="lk">[[Ironsworn 2026-11#^m8k]] at the mill</span></div>
+              <div><span class="lk">[[Ironsworn 2026-11#^v2q]] name and trade</span></div>
+              <div><span class="lk">[[Brother]]</span><span class="chip">also in</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="lead">Groups come later, and the app suggests them. Your part is to say yes or no.</p>
+          <p>A band is a note that lists other notes, so it is cheap to make. When you're done with one, close it with x; it stays findable, with all your words. One note can sit in many bands.</p>
+          <p>Once a week, if you like, Space r shows lines that share a link or a rare word, and asks: band them? Yes, no, or Esc to stop. Time alone never makes an offer. Offers don't pile up, and cards that come back on their own are five a day at most, so a week you skip leaves no backlog of the app's making. Only your own unanswered captures wait, because they were yours to answer.</p>
+          <p>A band you say yes to waits in Kept with an empty first line, for a sentence in your own words on what its notes show. Write it when you know; the app won't ask for it.</p>
+          <p class="src">As an analogy, not proof: the brain records episodes fast and sorts them into categories slowly, by replaying them (McClelland, McNaughton &amp; O'Reilly 1995). Luhmann placed each card beside a related one as he wrote it, then added structure notes as clusters grew. Here the placing is the time and any link you add while writing, and the structure notes are bands. The first line is the heading a map of content opens with (Milo, Linking Your Thinking).</p>
+          <div class="done"><b>Done when</b>You have said yes or no to an offer, and never made a folder.</div>
+        </div>
+      </div>
+      <div class="turn">
+        <div>
+          <h3>Your turn</h3>
+          <p>Six lines from a work week, and three offers from the app. Which would you take?</p>
+          <ol class="q">
+            <li>Vendor says the contract slips a week.</li>
+            <li>Dana: checklist item 7 needs legal.</li>
+            <li>Legal wants the vendor's insurance letter.</li>
+            <li>New hire starts Monday, needs a laptop.</li>
+            <li>Laptop order placed, arrives Friday.</li>
+            <li>Launch moves to Oct 21.</li>
+          </ol>
+          <p style="margin-top:10px"><b>Offers:</b> A, Vendor contract: 1, 3, 6. B, Tuesday: 1, 2, 4. C, New hire: 4, 5.</p>
+        </div>
+        <div>
+          <button class="btn ghost" data-reveal="a3" aria-expanded="false" aria-controls="a3">Show one way</button>
+          <div class="ans" id="a3" hidden>
+            <p><b>Yes to A and C.</b> Each shares a subject.</p>
+            <p style="margin-top:6px"><b>No to B.</b> Those lines only share a day. Saying no loses nothing. The lines stay where they are, and time and words still find them.</p>
+            <p class="src" style="margin-top:6px">The app can count shared words, but only you know what they mean, so the yes or no stays with you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 FIND -->
+    <div class="panel" data-step="4" data-name="Find" hidden>
+      <div class="stage">
+        <div class="ladder">
+          <div class="rung"><span class="k">1</span><div><h4>Where you are</h4><p>The band you're in, and its state note.</p></div><span class="cost">no keys</span></div>
+          <div class="rung"><span class="k">2</span><div><h4>Landmarks you set</h4><p>A few pinned notes you use every sitting.</p></div><span class="cost">2 keys</span></div>
+          <div class="rung"><span class="k">3</span><div><h4>Where you were</h4><p>The trail: bands you were in, newest first, each with its last and next line.</p></div><span class="cost">2 keys</span></div>
+          <div class="rung"><span class="k">4</span><div><h4>A word you remember</h4><p>Type two to four letters of a name or a word.</p></div><span class="cost">3–5 keys</span></div>
+          <div class="rung"><span class="k">5</span><div><h4>What's next to it</h4><p>Every line that links it, newest first, and notes that share its words.</p></div><span class="cost">2 keys</span></div>
+        </div>
+        <div class="notes">
+          <p class="lead">Step through places you know, and type a word when you remember one. You should never have to scan a long list.</p>
+          <p>People prefer to reach a thing in small known steps, even when they could have searched. Steps keep your bearings; a box makes you remember the exact word.</p>
+          <p>So the top rungs are places, and search is a strong rung below them, not the front door.</p>
+          <p class="src">Teevan et al. 2004, orienteering. Bergman et al. 2008: with better search, people still went to their files through folders they had made, so the top rungs are places you set up. Your back-page index pointing to line numbers is rung 4 on paper.</p>
+          <div class="done"><b>Done when</b>Anything you use often is two keys away.</div>
+        </div>
+      </div>
+      <div class="turn">
+        <div>
+          <h3>Your turn</h3>
+          <p>Which rung for each?</p>
+          <ol class="q">
+            <li>Kai's health, right now.</li>
+            <li>The character from last month's game. You remember "Ves…".</li>
+            <li>Everything else that happened at the ford.</li>
+            <li>The move list you check every session.</li>
+            <li>The budget, which you left for the campaign an hour ago.</li>
+          </ol>
+        </div>
+        <div>
+          <button class="btn ghost" data-reveal="a4" aria-expanded="false" aria-controls="a4">Show the rungs</button>
+          <div class="ans" id="a4" hidden>
+            <p>1 → rung 1. 2 → rung 4. 3 → rung 5. 4 → rung 2. 5 → rung 3.</p>
+            <p class="src" style="margin-top:6px">None of them needed a folder.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 NEXT -->
+    <div class="panel" data-step="5" data-name="Next move" hidden>
+      <div class="stage">
+        <div class="pair">
+          <div class="card">
+            <div class="hd">Ironsworn<span>you're back</span></div>
+            <div class="state ruled">
+              <div><b>Next</b><span>Ask Ves what Kai owes</span></div>
+              <div><b>Health</b><span>2 /5</span></div>
+              <div><b>Supply</b><span>3 /5</span></div>
+              <div><span class="lk">last: Fri 20:40, the hood is Ves</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd">Vendor contract<span>you're back</span></div>
+            <div class="state ruled">
+              <div><b>Next</b><span>Chase insurance letter</span></div>
+              <div><b>Status</b><span>late, 1 wk</span></div>
+              <div><b>Owner</b><span>Dana</span></div>
+              <div><span class="lk">last: Tue 16:10</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="lead">End every sitting by writing one next move. It's the first thing you see when you come back.</p>
+          <p>Coming back is where most time is lost. A next line written while you still know the answer saves you from rebuilding the picture.</p>
+          <p>It answers "I don't know what to do": the next move was decided earlier, by you, while you still knew.</p>
+          <p>The next line is the fixed line <span class="mono">next: …</span>, written in the log, so the state note always holds the latest. Write it as when, then what: "at dawn, ask Elena". When the move is someone else's, write <span class="mono">waiting on Sam: the insurance letter</span> instead. The newer of the two is the next move. Striking one takes it back, and the one before it shows again; to move on, write a new one. Leave a band where you wrote since its last next line and the app asks once. Esc skips it, and so do Space, /, ' and :, which go on to the command you meant. Flipping away for a moment and straight back doesn't ask.</p>
+          <p class="src">Unfinished tasks pull us back (Ovsiankina effect). A plan in "when X, I do Y" form is carried out more often, a medium-to-large effect across 94 studies, so the next line names its moment (Gollwitzer &amp; Sheeran 2006). Working memory holds about four things (Cowan 2001), so show few. The same idea is GTD's next action and waiting for (Allen 2001) and Forte's Hemingway Bridge (2022).</p>
+          <div class="done"><b>Done when</b>Coming back takes one look, not ten minutes.</div>
+        </div>
+      </div>
+      <div class="turn">
+        <div>
+          <h3>Your turn</h3>
+          <p>You stop mid-session: Kai is at the mill, Ves is watching, health 2. Write the next line.</p>
+        </div>
+        <div>
+          <button class="btn ghost" data-reveal="a5" aria-expanded="false" aria-controls="a5">Show one way</button>
+          <div class="ans" id="a5" hidden>
+            <p class="mono">next: rest at the mill (Endure Harm), then confront Ves.</p>
+            <p class="src" style="margin-top:6px">A verb first, the move by name if the game has one. Keep it short enough to take in at one look.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 TEAM -->
+    <div class="panel" data-step="6" data-name="Team" hidden>
+      <div class="stage">
+        <div>
+          <div class="pair">
+            <div class="card">
+              <div class="hd">Launch: status<span>state note</span></div>
+              <div class="state ruled">
+                <div><b>Date</b><span>Oct 21</span></div>
+                <div><b>Checklist</b><span>6 / 9</span></div>
+                <div><b>Blocked</b><span>legal ← vendor</span></div>
+                <div><b>Next</b><span>Dana: insurance letter</span></div>
+              </div>
+            </div>
+            <div class="card"><div class="log ruled">
+              <div><span class="ln">17</span><span class="tm">Oct 2</span><span class="tx">Decided: slip to Oct 21. Why: vendor.</span></div>
+              <div class="chg"><span class="ln">18</span><span class="tm">Oct 2</span><span class="tx">Date:: Oct 21</span></div>
+              <div><span class="ln">19</span><span class="tm">Oct 3</span><span class="tx">Sam knows the insurer. Asked.</span></div>
+              <div><span class="ln">20</span><span class="tm">Oct 9</span><span class="tx">Review: what we planned, what happened…</span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="lead">A team uses the same five moves on one shared band per project.</p>
+          <p>The decision log is the log. The status board is the state note. Each decision line says what and why. Write it in the meeting, never after.</p>
+          <p>At each milestone, review the way the Army does: what was meant to happen, what happened, why, what we do next. New bands come out of that talk.</p>
+          <p>Link people to what they know, so the team can ask who knows, not just what's written.</p>
+          <p class="src">After Action Review (US Army TC 25-20). Decision records (Nygard 2011). Who-knows-what memory (Wegner 1987). Shared notes systems die when writing in them is extra work beside the job (Orlikowski 1992).</p>
+          <div class="done"><b>Done when</b>Your team's status and decisions live in one note and one log.</div>
+        </div>
+      </div>
+      <div class="turn">
+        <div>
+          <h3>Your turn</h3>
+          <p>Meeting notes: "We agreed to drop the beta. Pat will tell the customers by Friday. Sam knows their contact. Launch stays Oct 21." Turn this into log lines, one state change and a next line.</p>
+        </div>
+        <div>
+          <button class="btn ghost" data-reveal="a6" aria-expanded="false" aria-controls="a6">Show one way</button>
+          <div class="ans" id="a6" hidden>
+            <div class="card"><div class="log ruled">
+              <div><span class="ln">21</span><span class="tm">Oct 10</span><span class="tx">Decided: drop the beta.</span></div>
+              <div class="chg"><span class="ln">22</span><span class="tm">Oct 10</span><span class="tx">Beta:: dropped</span></div>
+              <div><span class="ln">23</span><span class="tm">Oct 10</span><span class="tx">Sam knows the customer contact.</span></div>
+              <div><span class="ln">24</span><span class="tm">Oct 10</span><span class="tx">Launch stays Oct 21.</span></div>
+            </div></div>
+            <p class="mono" style="margin-top:8px">waiting on Pat: tell the customers by Fri</p>
+            <p class="src" style="margin-top:6px">"Launch stays Oct 21" is logged, since it was said, but no value changes, so there is no value line for it. The move is Pat's, so it is a <span class="mono">waiting on</span> line, not <span class="mono">next:</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DONE -->
+    <div class="panel" data-step="7" data-name="Done" hidden>
+      <div class="stage">
+        <div class="card">
+          <div class="hd">Core and Rings<span>the whole method</span></div>
+          <div class="log ruled">
+            <div><span class="ln">1</span><span class="tm"></span><span class="tx">You log it in the band you're in; the app adds the time</span></div>
+            <div><span class="ln">2</span><span class="tm"></span><span class="tx">State in one note; a value line in the log updates it</span></div>
+            <div><span class="ln">3</span><span class="tm"></span><span class="tx">The app offers bands; you say yes or no</span></div>
+            <div><span class="ln">4</span><span class="tm"></span><span class="tx">Where you are, landmarks, where you were, a word, neighbors</span></div>
+            <div><span class="ln">5</span><span class="tm"></span><span class="tx">You write the next move last; it's first on return</span></div>
+            <div><span class="ln">◆</span><span class="tm"></span><span class="tx">Each ring is built only from the rings inside it</span></div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="lead">That is the whole method. Two habits are yours, the app does the rest, and one rule holds it together.</p>
+          <p>To teach it, use these steps in this order, one per session, with the practice. The course for your people is this page with their own examples.</p>
+          <p>The model tab has the full picture and the research. The DeskNotes tab says what the app does today, how fast, and what is left.</p>
+          <div class="done"><b>Done</b>You have the method. Use it for a week before you change it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" id="back">Back</button>
+      <span class="where" id="where"></span>
+      <button class="btn" id="next">Next</button>
+    </div>
+  </section>
+
+  <!-- ============ THE MODEL ============ -->
+  <section id="v-model" class="view" hidden>
+    <div class="sec">
+      <div class="intro">
+        <h2>A core and four rings</h2>
+        <p>The core is the only thing you make by hand every time. Each ring is built from the rings inside it. Links and bands, the first two rings, you make by hand too, so they are kept as plain lines in the notes. The facts the app reads and the views, the outer two, are rebuilt from the notes at any time: lose them and the app rebuilds them from the notes.</p>
+      </div>
+      <div class="rings" role="img" aria-label="Concentric rings: core note, links, bands, facts the app reads, views">
+        <svg viewBox="0 0 560 420">
+          <g fill="none" stroke-width="1.5">
+            <ellipse cx="280" cy="210" rx="270" ry="200" style="stroke:var(--line);fill:var(--tint)"/>
+            <ellipse cx="280" cy="210" rx="215" ry="160" style="stroke:var(--line);fill:var(--paper)"/>
+            <ellipse cx="280" cy="210" rx="160" ry="120" style="stroke:var(--rule);fill:var(--tint)"/>
+            <ellipse cx="280" cy="210" rx="105" ry="80" style="stroke:var(--rule);fill:var(--paper)"/>
+            <ellipse cx="280" cy="210" rx="52" ry="40" style="stroke:var(--red);fill:var(--hi)"/>
+          </g>
+          <text x="280" y="206" text-anchor="middle" font-size="16" font-weight="700">Note</text>
+          <text x="280" y="224" text-anchor="middle" class="sub">words · id · time</text>
+          <text x="280" y="152" text-anchor="middle" font-size="14" font-weight="600">1 · Links</text>
+          <text x="280" y="114" text-anchor="middle" font-size="14" font-weight="600">2 · Bands</text>
+          <text x="280" y="74" text-anchor="middle" font-size="14" font-weight="600">3 · Facts the app reads</text>
+          <text x="280" y="34" text-anchor="middle" font-size="14" font-weight="600">4 · Views</text>
+          <text x="280" y="290" text-anchor="middle" class="sub">you add, while writing</text>
+          <text x="280" y="326" text-anchor="middle" class="sub">you make, in review</text>
+          <text x="280" y="366" text-anchor="middle" class="sub">dates, numbers, names, use</text>
+          <text x="280" y="402" text-anchor="middle" class="sub">timeline · state · part of · neighbors · next</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>The five moves, and why</h2>
+        <p>Each move copies something memory already does without effort. The app does the same with plain math, and no AI.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Move</th><th>What memory does</th><th>Who does what</th></tr></thead>
+        <tbody>
+          <tr><td>Capture</td><td>Records an episode in one shot, with its context.<span class="s">Tulving 1972; Tulving &amp; Thomson 1973</span></td><td>You write. The app saves the time, and the trail saves the band you were in. It doesn't ask you anything.<span class="s">Interstitial journaling; Org-mode's LOGBOOK keeps timed lines the same way.</span></td></tr>
+          <tr><td>State apart</td><td>Holds a few things in mind now, against a long past.<span class="s">Cowan 2001; holdings vs catalog records</span></td><td>You set up one small note per band, once. A value line in the log updates it.</td></tr>
+          <tr><td>Bands in review</td><td>Sorts episodes into categories later, by replay.<span class="s">McClelland, McNaughton &amp; O'Reilly 1995; Luhmann's structure notes</span></td><td>Once a week the app offers lines that share links or rare words. You say yes or no, and a week you skip leaves no backlog. A new band's first line is yours to say what it shows.</td></tr>
+          <tr><td>Find by cue</td><td>A cue lights its neighbors; what you used lately and often comes first.<span class="s">Collins &amp; Loftus 1975; Anderson &amp; Schooler 1991; Teevan et al. 2004</span></td><td>Landmarks, then the trail, then a word, then neighbors. Ranked by recency and frequency.</td></tr>
+          <tr><td>Next move</td><td>Unfinished intentions stay active and pull you back.<span class="s">Ovsiankina; Gollwitzer &amp; Sheeran 2006</span></td><td>You write one line, <span class="mono">next:</span> or <span class="mono">waiting on</span>. The app asks once if you forget, and shows it first on return.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec" id="survive">
+      <div class="intro">
+        <h2>Why capture-only systems get abandoned</h2>
+        <p>Most people can capture but not organize, and abandon systems because of it. The tool wants structure, the unfiled pile grows, it starts to feel like a debt, and you leave.</p>
+        <p class="src" style="margin-top:12px">People keep "information scraps" outside their tools when the tools ask for structure first (Bernstein et al. 2008). People who never filed found their email as fast as people who did (Whittaker et al. 2011).</p>
+      </div>
+      <ul class="list">
+        <li><span>1</span><div><b>Nothing has to be organized to be found.</b><div class="s">Time, band and a word reach any line, filed or not.</div></div></li>
+        <li><span>2</span><div><b>Nothing grows into a debt.</b><div class="s">Today shows what ⌘K caught today and what is planned or due. A capture you haven't answered by the next day moves to the front of Review, so Today holds only today. Cards that come back on their own are five a day at most, and nothing marks a skipped week.</div></div></li>
+        <li><span>3</span><div><b>Organizing is answering.</b><div class="s">The app offers a band; you say yes or no; Esc ends it. You never start from a blank.</div></div></li>
+        <li><span>4</span><div><b>One habit of writing: the next line.</b><div class="s">Asked once when you leave a band you wrote in, and Esc skips it.</div></div></li>
+        <li><span>5</span><div><b>It pulls you back without holding you.</b><div class="s">A stray thought from ⌘K is kept, with its time, and you stay where you were. Coming back shows where you meant to go, and you're free to go elsewhere.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="days">
+      <div class="intro">
+        <h2>Six workflows, end to end</h2>
+        <p>As they run in DeskNotes today. In each, you decide nothing while you work, or at most one line. Keys are DeskNotes' own, written after what they do.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>When</th><th>What you do</th><th>You decide</th></tr></thead>
+        <tbody>
+          <tr><td>A solo session</td><td>A pin (<span class="mono">' 1</span>) opens the campaign at its next line, its state note and the last thing that happened. Write log lines. Write <span class="mono">Health:: 2</span> in the log and the state note follows; a new name is added to it. In Normal mode, CTRL-A or CTRL-X on a number writes that line for you. The sheet, top right, shows each value and what changed this session. Playing with an AI, <span class="mono">:ai</span> copies the band, and <span class="mono">:paste</span>, ⌘V takes its answer back after a look; with an AI set, <span class="mono">:ai</span> asks it. Esc at the end.</td><td>The next line</td></tr>
+          <tr><td>A work day</td><td>Open the project's band for a meeting and write in its log. A decision is one line: <span class="mono">Decided: drop the beta. Why: vendor.</span> Capture from anywhere (⌘K or CTRL-K) lands in Today, and the trail knows which band you were in. <span class="mono">m</span> and the band's name bands it later.</td><td>Nothing</td></tr>
+          <tr><td>Away from the desk</td><td>Write on paper or in a phone note; paste the lines into the band's log later. Start a line with its clock time, <span class="mono">19:05</span> or <span class="mono">7:30pm</span>, and it takes that time on the day of the line above. A line without one shows <span class="mono">~</span> in the margin and is read as just after the line above. To change a value from a phone, add a line to the log, never to the state note.<span class="s">Not tested: adding a line to a log file in the iCloud notes folder from a phone.</span></td><td>Nothing</td></tr>
+          <tr><td>Back after days</td><td>Today shows what's due. A pin opens each band at its next line and its last few lines.</td><td>Nothing</td></tr>
+          <tr><td>Switching trains of thought</td><td>A thought you only want kept: ⌘K, a line (Shift-↵ for a few more), and you stay. One you want to follow: open that band. Leaving asks once for a next line, and Esc skips. Go back with CTRL-O, to the same spot, or open the trail with Space Space when you've gone further.</td><td>Nothing, or the next line</td></tr>
+          <tr><td>Once a week, if you like</td><td>Space r goes through seven fixed rules, in order: lines two desks wrote differently, captures left a day, times that passed, waits of five days, bands with no next move, then Later weekly and Someday monthly, five a day at most, then the app's suggested bands. Kept is never reviewed.</td><td>Yes or no, for as long as you like</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec" id="switch">
+      <div class="intro">
+        <h2>Switching, and the trail</h2>
+        <p>You will switch, and the costly part is getting back. A switch leaves part of your mind on the last thing, and a one-line note of where you meant to go next lets it go. Most switched-away work is picked up again only after two or more other things, so one back key isn't enough; you need the trail.</p>
+        <p class="src" style="margin-top:12px">Leroy 2009, attention residue; Leroy &amp; Glomb 2018, a ready-to-resume plan; Altmann &amp; Trafton 2002, resuming from cues; Mark, Gonzalez &amp; Harris 2005, fragmented work.</p>
+      </div>
+      <div>
+        <div class="card"><pre class="plain">Space Space, before you type
+1  Ironsworn       14:05, 2 h ago
+   last  Ves won't cross the ford.
+   next  Ask Ves about the mill.
+2  Q1 budget       13:20
+   last  Vendor wants 30 days.
+3  Kitchen ideas   12:58
+   last  Open shelves, not uppers.</pre></div>
+        <ul class="list" style="margin-top:18px">
+          <li><span>1</span><div><b>A stop is a band, not a card.</b><div class="s">Forty edits in one sitting are one row. A note in no band is its own stop.</div></div></li>
+          <li><span>2</span><div><b>It counts where you wrote, or stayed a minute.</b><div class="s">A quick look doesn't push the rest down.</div></div></li>
+          <li><span>3</span><div><b>Each stop shows its last line and its next line.</b><div class="s">Where you were, and where you meant to go. With no next line, the last line is enough to pick up from.</div></div></li>
+          <li><span>4</span><div><b>Two keys either way.</b><div class="s">Space Space, before you type, is the trail; a digit or ↵ opens a stop at its next line. CTRL-O steps back along every card you opened, to the same spot, and CTRL-I forward, as in vim.</div></div></li>
+          <li><span>5</span><div><b>Kept as plain lines, one trail per desk per month.</b><div class="s">One timed link per stop, <span class="mono">[[Ironsworn]]  {2026-11-27 14:05:10}</span>, so it survives a reload. Space Space shows every desk's trail by time. Recency comes from the trail and the stamps, so nothing else is stored. No count and nothing to clear.</div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>How big is a note?</h2>
+        <p>Three levels, joined only by links. Nothing has a type, a schema or a parent class. A band is a note of links, so any note can become one.</p>
+      </div>
+      <div>
+        <ul class="list">
+          <li><span>L</span><div><b>Line.</b> A field that changes: <span class="mono">Health:: 2/5</span>. Reach it as <span class="mono">[[Kai#Health]]</span>.<div class="s">The hit point is a line in the state note, not a note of its own. Each band has one log per desk per month, <span class="mono">Ironsworn 2026-11</span>; a second desk or a teammate adds its name. The first time a line is linked, the app adds an id at its end, as Obsidian does, so <span class="mono">[[Ironsworn 2026-11#^k7f]]</span> holds even if a line is inserted above it. Split notes in review, never at capture.</div></div></li>
+          <li><span>N</span><div><b>Note.</b> One thought, or one thing.<div class="s">What happens to it is logged with a link to it; the note itself is for its layout and for writing about it at length. A line becomes its own note only when two places link to it, its history matters by itself, or it changes on its own clock. The app offers this when it sees the second link, so you never track the tests.</div></div></li>
+          <li><span>B</span><div><b>Band.</b> The assembled thing: a log per desk and month, one state note, and member notes.<div class="s">Composition only, as good object design advises (Gamma et al. 1994). A band can sit inside another band.</div></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec" id="compendium">
+      <div class="intro">
+        <h2>The compendium</h2>
+        <p>Yes, keep one, and keep it closed. Eight plain-text atoms are the rock. Everything else is how they're arranged, never a new kind of thing.</p>
+        <p>Everything is plain text. The file is the truth, and any editor can read it. The app only recognizes a few marks in it.</p>
+        <p>This list and its rules are for building the app. You never need them while writing.</p>
+        <p>A table is one atom: fields that share names, laid in rows. It is for lists of like things, such as gear, a roster or assets. It is not a spreadsheet.</p>
+        <p class="cap" style="margin-top:18px">One note, all eight</p>
+        <div class="card"><pre class="plain">Kai
+#ironsworn
+Health:: 2/5
+Supply:: 3/5
+next: rest at the mill, then Ves
+| Gear  | Qty | Note     |
+|-------|-----|----------|
+| Rope  | 1   |          |
+| Torch | 2   | one damp |
+- owes a debt to [[Ves]]
+map: [ford](files/ford.png)
+Rest at the mill @1930</pre></div>
+      </div>
+      <div>
+        <div class="tbl"><table>
+          <thead><tr><th>Atom</th><th>Looks like</th><th>How the app helps</th></tr></thead>
+          <tbody>
+            <tr><td>Line</td><td><span class="mono">Kai reaches the ford.</span><span class="s">The core. Every other atom is a line with a mark.</span></td><td><span class="mark c">now</span> Stamps the time and the sitting. The trail notes the band you were in.</td></tr>
+            <tr><td>Field</td><td><span class="mono">Health:: 2/5</span><span class="s">One name, one value, one line, for the facts of one thing. Two colons make a field; one colon is text, except the fixed names state, show, next, due, plan, why and waiting on. A value is the rest of the line: a number, with or without a unit, n/max and a date are read as such; anything else is text. A number written to n/max keeps the max. Names ignore case. Obsidian's Dataview reads the same form.</span></td><td><span class="mark c">now</span> Reads next, due, why and waiting on.<span class="s">A log line <span class="mono">Health:: 2</span> updates the state note, with a mark that it took. CTRL-A or CTRL-X adds to the number under the cursor: on a field it writes the log line, and in a place the number is the block's length.</span></td></tr>
+            <tr><td>Table</td><td><span class="mono">| Rope | 1 |</span><span class="s">For many things that share the same names. The header row holds the names, with the <span class="mono">|---|</span> row under it as Markdown needs; each row is one thing; the first cell names it. A cell is one line.</span></td><td><span class="mark u">later</span> Keeps the columns lined up as you type; Tab moves a cell; Enter starts a new row; a number steps like a field.</td></tr>
+            <tr><td>List item</td><td><span class="mono">- rope</span><span class="s">One level only.</span></td><td><span class="mark c">now</span> Reads as a line. Nothing to learn.</td></tr>
+            <tr><td>Link</td><td><span class="mono">[[Ves]]</span> <span class="mono">[[Kai#Health]]</span><span class="s">To a note, to one field or row in it, or to one line by its id, <span class="mono">[[Ironsworn 2026-11#^k7f]]</span>. Inside [[ ]] the first # starts the part, so a title can't hold # ^ [ ] or |, as in Obsidian. In another editor, <span class="mono">[[Kai#Health]]</span> still opens Kai.</span></td><td><span class="mark c">now</span> gf follows, CTRL-O comes back, :links shows neighbors. <span class="mono">#Health</span> opens at that line.</td></tr>
+            <tr><td>Tag</td><td><span class="mono">#ironsworn</span></td><td><span class="mark c">now</span> Space Space finds by tag.</td></tr>
+            <tr><td>Time</td><td><span class="mono">@930</span> <span class="mono">due fri</span><span class="s">Plus the stamp the app adds to a line, to the second, at its end: <span class="mono">Health:: 2  {2026-11-27 19:10:42}</span>. A line typed elsewhere that starts with a clock time, <span class="mono">19:05</span>, takes that time; one without shows <span class="mono">~</span> and is read as just after the line above. The app never writes a time it didn't see.</span></td><td><span class="mark c">now</span> @930 at the end of a title is when you'll do it: a 15-minute slot, or <span class="mono">@930 45m</span>. <span class="mono">due fri</span> is a deadline: from that day it stays in Today until done.</td></tr>
+            <tr><td>Reference</td><td><span class="mono">[ford](files/ford.png)</span><span class="s">A file kept beside the notes, or a web address.</span></td><td><span class="mark c">now</span> <span class="mono">:attach</span> or a drop attaches a file; gf opens it.</td></tr>
+          </tbody>
+        </table></div>
+
+        <p class="cap" style="margin-top:26px">Built from the atoms, never new kinds</p>
+        <ul class="list">
+          <li><span>·</span><div><b>Note:</b> lines with an id and a time.</div></li>
+          <li><span>·</span><div><b>State note:</b> a note of fields, and tables if it needs them.<div class="s">A band names it with one line, <span class="mono">state: [[Kai]]</span>, and it is named for its thing, so <span class="mono">[[Kai#Health]]</span> reaches it. A layout of values is never a to-do, so when a <span class="mono">state:</span> line comes to name a note that waits in Today, it moves to Kept (u puts it back, m1 brings it back for good); one with a date, a time, p1–3, a repeat or a wait stays where it is. A band that only lists links stays a to-do, since a list of names can be the job itself. The layout is yours: which names, in what order, and any other lines. The values are a copy of the log: each is the newest value line for that name, by stamp, then by place, or the note's own if no line exists. A bare name in a band's log sets that band's state note; <span class="mono">[[Elena#Health]]:: 3</span> in any log sets Elena's. A new name is added at the bottom by the desk that wrote the line; delete it there to drop it. A value in the file that the log never held is an edit from elsewhere: it is marked, y writes it to the log, Esc drops it. A value the log held before is a stale copy and is rewritten. Rename a field and the app logs its value under the new name. The log is each value's history: every line that set it, with its time, in the log of whoever wrote it.</div></div></li>
+          <li><span>·</span><div><b>Log:</b> timed lines, only ever added to.<div class="s">One per band, desk and month; one writer, so it never merges. The app only adds at the end, and deleting a line in the app strikes it. A sitting ends after 15 minutes with no line.</div></div></li>
+          <li><span>·</span><div><b>Band:</b> a note of links, with its logs and its state note.<div class="s">Its first line says, in your words, what the notes show. A note is written once and listed in any number of bands. Its place in a band is its line there, so you reorder by moving the line.</div></div></li>
+          <li><span>·</span><div><b>Location:</b> a story or real-world location is a note you link, like <span class="mono">[[Mill]]</span>, or a field, <span class="mono">Where:: mill</span>. (A place, in the app, is a list like Today.)</div></li>
+          <li><span>·</span><div><b>Next move:</b> the fixed line next:, or waiting on when the move is someone else's, in the log or the state note. The newest one that isn't struck counts, and only it is shaded.</div></li>
+          <li><span>·</span><div><b>Decision:</b> a log line that starts Decided:, with its reason after Why: as text.</div></li>
+          <li><span>·</span><div><b>Retraction:</b> a struck line, <span class="mono">~~Health:: 1~~</span>. It stays legible and stops counting.</div></li>
+          <li><span>·</span><div><b>View:</b> a show line.</div></li>
+          <li><span>·</span><div><b>Sheet:</b> a view of the state notes' values and what changed this session, drawn from the log. It holds nothing of its own.</div></li>
+          <li><span>·</span><div><b>Template:</b> a note with <span class="mono">#template</span> in it, which <span class="mono">:template</span>, or yy p on it, copies. It is a note you copy, not a note type.</div></li>
+          <li><span>·</span><div><b>Trail:</b> a log of where you were, one per desk per month, one time and link per stop.</div></li>
+        </ul>
+
+        <p class="cap" style="margin-top:26px">A new atom gets in only if all four hold</p>
+        <ul class="list">
+          <li><span>1</span><div><b>It reads right in any text editor,</b> with no app.</div></li>
+          <li><span>2</span><div><b>The eight can't already say it.</b><div class="s">A quest log is lines. A character is a state note. A project is a band.</div></div></li>
+          <li><span>3</span><div><b>Two different bands need it,</b> like a campaign and a work project.</div></li>
+          <li><span>4</span><div><b>It adds no type, no schema and no nesting past one level.</b><div class="s">So no formulas, no table inside a table, no note pasted inside another.</div></div></li>
+        </ul>
+        <p class="src" style="margin-top:14px">One thing, say it in fields. Three or more alike, say it in a table. A field value or a cell never runs past one line: if it needs more, it becomes its own note and the cell holds the link, as in <span class="mono">| Rope | 1 | [[Rope]] |</span>. A table row follows the same tests as a line. When two places link to it, its history matters or it changes on its own clock, it becomes its own note. The table form is the one GitHub and most Markdown tools already read, so the files stay portable.</p>
+      </div>
+    </div>
+
+
+    <div class="sec" id="spec">
+      <div class="intro">
+        <h2>The standard on one page</h2>
+        <p>For any text editor, with no app. DeskNotes does these for you; on your own you do them by hand.</p>
+      </div>
+      <ol class="list">
+        <li><span>1</span><div><b>A note is a plain text file.</b> Its first line is its title.</div></li>
+        <li><span>2</span><div><b>A line is the unit.</b> It may end with its time, <span class="mono">  {2026-11-27 19:10:42}</span>, and, once something links it, an id, <span class="mono">^k7f</span>.</div></li>
+        <li><span>3</span><div><b>A log holds timed lines for one band, one writer and one month:</b> <span class="mono">Ironsworn 2026-11</span>, <span class="mono">pH study Sam 2026-11</span>.<div class="s">Lines are only added. To take one back, strike it, <span class="mono">~~Health:: 1~~</span>; it stays and stops counting. A line with no time of its own is read as just after the line above; one that starts with a clock time, <span class="mono">19:05</span>, takes that time on that day.</div></div></li>
+        <li><span>4</span><div><b>Log it, always.</b> Every line goes in the log of the band you're in.<div class="s">A <span class="mono">[[link]]</span> in the line shows it on that note, so a fact about one thing is filed by naming it. A note in no band starts its own log. A to-do, or a thought on another subject, goes through capture to Today, with where you were; a line that starts with <span class="mono">[[Band]]</span> goes to that band's log. A note is typed in only to arrange it (its layout, its member links, its first line) or to write about one thing at length.</div></div></li>
+        <li><span>5</span><div><b>A value line is <span class="mono">Name:: value</span>.</b> One colon is text.<div class="s">In a band's log it sets that band's state note; <span class="mono">[[Kai#Health]]:: 2</span> sets Kai's. The newest line for a name, by time, wins.</div></div></li>
+        <li><span>6</span><div><b>A band is a note that lists links:</b> a list item that starts with one, <span class="mono">- [[Kai]]</span>, or a line that is only one. A sentence that opens with a link is only a link.<div class="s">Its first line says, in your words, what the notes show. <span class="mono">state: [[Kai]]</span> names its state note.</div></div></li>
+        <li><span>7</span><div><b>The state note is a copy of the log's newest values,</b> in the layout you keep.<div class="s">A value there that the log never held was typed elsewhere: write it to the log to keep it.</div></div></li>
+        <li><span>8</span><div><b>The next move is the newest line in a band that starts <span class="mono">next:</span> or <span class="mono">waiting on</span>.</b><div class="s">Write it last; read it first when you come back. To move on, write a new one; striking it brings back the one before.</div></div></li>
+        <li><span>9</span><div><b>A link is <span class="mono">[[Title]]</span>, <span class="mono">[[Title#Field]]</span> or <span class="mono">[[Title#^id]]</span>.</b></div></li>
+        <li><span>10</span><div><b>A few names are read with one colon:</b> state, show, next, waiting on, due, plan and why.</div></li>
+        <li><span>11</span><div><b>The trail is one note per desk per month,</b> a timed link per stop: a band you were in, or a note in no band.</div></li>
+        <li><span>12</span><div><b>Everything else is rebuilt from these files:</b> offers, views, the sheet, indexes and counts. Nothing else is kept.</div></li>
+      </ol>
+    </div>
+
+    <div class="sec" id="paper">
+      <div class="intro">
+        <h2>On paper</h2>
+        <p>The same five moves with a notebook, a pen and a pencil. Pen is the log; pencil is the copy of what's true now. The book's Part V is the full version, for games.</p>
+      </div>
+      <ul class="list">
+        <li><span>1</span><div><b>Write it down.</b> Number every line, and never restart the numbers. Write the date and time when you start a sitting.</div></li>
+        <li><span>2</span><div><b>State.</b> Write <span class="mono">Health:: 2</span> in pen in the log. Keep the current values in pencil on a folded sheet that sits at the page you're on, and rewrite them.</div></li>
+        <li><span>3</span><div><b>Bands.</b> Every few sittings, file what came up in index pages at the back: each name or subject with its line numbers, and a sentence on what ties them together.</div></li>
+        <li><span>4</span><div><b>Find.</b> A link is a line number, <span class="mono">(41)</span>, or notebook and line across notebooks, <span class="mono">1:41</span>. The dates are the trail.</div></li>
+        <li><span>5</span><div><b>Next move.</b> End each sitting with a boxed line: first, the one thing to do next time, then at most two open questions. Coming back, read the last box first.</div></li>
+        <li><span>✕</span><div><b>Never erase.</b> One line through a mistake keeps it legible.</div></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>Like a brain, like an LLM, without the AI</h2>
+        <p>Memory files by use, without effort. Most tools ask us to file by hand, up front. These are the parts of memory worth copying.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Brain</th><th>LLM</th><th>Here, in plain math</th></tr></thead>
+        <tbody>
+          <tr><td>Working memory, ~4 items</td><td>The context window</td><td>The band you are in and its state note</td></tr>
+          <tr><td>Long-term memory</td><td>The weights and a retrieval store</td><td>The log and every note</td></tr>
+          <tr><td>Spreading activation</td><td>Attention: each token weighs every other by match</td><td>Links, shared rare words and same sitting, one or two hops, fading with distance</td></tr>
+          <tr><td>Recency and frequency</td><td>Recent context counts most</td><td>Each past use adds to a score and counts half as much every 30 days. ACT-R, the memory model this follows, uses a power law; a half-life is simpler and close enough</td></tr>
+          <tr><td>Consolidation in sleep</td><td>Summaries that compress a long run</td><td>Review: bands and the state note</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src" style="grid-column:1/-1;margin-top:-6px">Attention learns its weights from data. Ours are explicit: what you linked, what words you share, what you touched together. That keeps every suggestion explainable.</p>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>Working with an AI</h2>
+        <p>The log line is the language you both read. You can type <span class="mono">Health:: 2</span> in two seconds, and any AI can read and write it with no schema, no plug-in and nothing to install.</p>
+      </div>
+      <ul class="list">
+        <li><span>1</span><div><b>Out: :ai.</b><div class="s">It copies the band as plain text: its next and last lines, each sheet note, what changed this session (<span class="mono">Health: 4 → 2</span>), the band note, the last 40 log lines with their times, and how to answer. What you see on the sheet is what the AI gets. Within two hours of the last hand-off it copies only what is new: new log lines, values that moved, the next line. :ai again at once copies the whole band. It copies a reading, not cards, so pasting it back into DeskNotes brings nothing in.</div></div></li>
+        <li><span>2</span><div><b>Back: :paste, ⌘V.</b><div class="s">The AI answers in lines like <span class="mono">Health:: 2</span> and <span class="mono">next: cross before dark</span>, all in one text block. Before anything changes, each line shows where it lands (<span class="mono">Health: 3 → 2</span>, the next move, a plain line), and a line the log already has is left out. ↵ files them in the band's log, each with its time, or one it starts with. u right after takes them all back.</div></div></li>
+        <li><span>3</span><div><b>Read before you keep.</b><div class="s">An AI's lines get in only after that look and your ↵. Once filed they are your lines, and the log keeps when they arrived.</div></div></li>
+        <li><span>4</span><div><b>Plugged in: :ai.</b><div class="s">An AI on your network, a server on the Mac or one at work, can be asked with :ai once you set its address and model: <span class="mono">:ai http://localhost:11434 llama3.2</span>. Claude Code, Codex or Gemini on your own plan go through a small bridge on the Mac, <span class="mono">python3 tools/ai-bridge.py</span>, then <span class="mono">:ai http://localhost:8484 claude</span>; each uses its own sign-in, and DeskNotes holds none. Type or dictate a question, ↵, and its answer comes back through the same look; ↵ files it, with the question as a line. Nothing is sent until the first ↵ and nothing filed until the second. <span class="mono">:ai off</span> goes back to by hand. The address stays in this browser, never in a note or a zip.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>Fast at 100,000, sound at a million</h2>
+        <p>Under 0.1 second feels instant; under 1 second keeps your train of thought (Card, Robertson &amp; Mackinlay 1991). Design for 100,000 notes with room to spare, and treat a million as the stress test. Monthly logs keep the file count down.</p>
+      </div>
+      <ul class="list">
+        <li><span>1</span><div><b>Never scan.</b><div class="s">Nothing ever asks you to read a list longer than a screen.</div></div></li>
+        <li><span>2</span><div><b>Index in the background.</b><div class="s">Words and title starts kept in an index that updates as you type, so a lookup reads a few entries, not every note.</div></div></li>
+        <li><span>3</span><div><b>Two keys to anything frequent.</b><div class="s">Where you are, pins and the trail cover most reaches; the rest is a short typed word.</div></div></li>
+        <li><span>4</span><div><b>Lines are addressable.</b><div class="s">Change a field without opening the note it lives in.</div></div></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>For a workforce on one project</h2>
+        <p>Same core, same rings. The band is shared; each person captures into it.</p>
+      </div>
+      <ul class="list">
+        <li><span>1</span><div><b>Decision log beside a status board.</b><div class="s">Log and state note. Each person writes their own log, so a line says who wrote it by where it is. Each value on the state note is the newest line for it by time, from any log; the logs show who set it and when. Each decision says what and why (Nygard 2011).</div></div></li>
+        <li><span>2</span><div><b>Capture is the work itself.</b><div class="s">Written in the meeting by whoever runs it. Separate "knowledge entry" fails (Orlikowski 1992).</div></div></li>
+        <li><span>3</span><div><b>Review as an After Action Review.</b><div class="s">Planned, happened, why, next. Groups agree what it means by talking it through (Weick 1995).</div></div></li>
+        <li><span>4</span><div><b>People are notes.</b><div class="s">Link work to who knows it (Wegner 1987). What's in heads becomes written through the log (Nonaka &amp; Takeuchi 1995).</div></div></li>
+        <li><span>5</span><div><b>Everyone writes to their own log in the shared band, state changes included.</b><div class="s">Each log has one writer and only grows, so many hands never clash. The newest line for a name wins, and the log shows who wrote it. One shared note, read many ways (Star &amp; Griesemer 1989).</div></div></li>
+      </ul>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>Every case, one outcome</h2>
+        <p>Each rule above, run against the cases that break systems like this. Every outcome uses only the core and the inner rings: values come from log lines, offers from links and words, recency from stamps and the trail. Nothing is kept that the files don't show.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Case</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>A value line</td><td><span class="mono">Health:: 2</span> in a band's log sets its state note. <span class="mono">[[Kai#Health]]:: 2</span> in any log sets Kai's; from ⌘K it goes into the log of Kai's band.</td></tr>
+          <tr><td>A new name</td><td>Added at the bottom of the note, by the desk that wrote the line. Delete it there to drop it; old lines stay as history.</td></tr>
+          <tr><td>A wrong value</td><td>Write the right one, or strike the line. State follows either way.</td></tr>
+          <tr><td>Undo</td><td>u takes back what you just did, the line and any name it added, until the page reloads. A line written since you opened the log can be deleted; one that was there when you opened it is struck, never removed.</td></tr>
+          <tr><td>A sentence with a colon</td><td>Text. Only two colons, or a fixed name, is read.</td></tr>
+          <tr><td>Paste</td><td>A line that starts with a clock time takes that time, on the day of the line above. One without shows ~ and is read as just after the line above. The app doesn't ask about either.</td></tr>
+          <tr><td>Another editor</td><td>The same as a paste: a clock time at the start is taken, and any other line shows ~. A state value the log never held is marked to keep or drop; one it held before is rewritten.</td></tr>
+          <tr><td>A line inserted mid-log</td><td>Links hold, since they use line ids. The numbers you see are display only.</td></tr>
+          <tr><td>Sync</td><td>Logs and trails have one writer and never merge. Other notes are merged by comparing both copies with the last version they shared; a line changed on both desks keeps both, one marked. A name shows once on a state note.</td></tr>
+          <tr><td>Two writers, one field</td><td>Each wrote a line in their own log, so nothing merges. The newest line by time wins, the same on every desk, and both stay in the logs. When bands are first shared, the app will also show the other value beside it, <span class="mono">(was 3, Sam)</span>, on screen only, until someone writes it again.</td></tr>
+          <tr><td>Rename</td><td>Links follow in every note the app holds. A band's logs rename with it. A field rename logs its value under the new name.</td></tr>
+          <tr><td>Bands inside bands</td><td>A log belongs to one band and sets only that band's state note.</td></tr>
+          <tr><td>A band with no state note</td><td>A bare value line stays in the log, and the app says so, until the band names one with <span class="mono">state: [[name]]</span>.</td></tr>
+          <tr><td>A note in two bands</td><td>Space o from it logs to the band you came from, or else the one you used last.</td></tr>
+          <tr><td>A note in no band</td><td>Space o from it starts its log, and so it becomes a band.</td></tr>
+          <tr><td>Close a band</td><td>Mark it done: it leaves the trail, Today and the offers, and stays findable. Undone reopens it.</td></tr>
+          <tr><td>A new month</td><td>A new log starts with the month's first line. Links into older logs hold.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>The outside review, judged</h2>
+        <p>An AI reviewer with no history of the design read the whole page on Nov 27. Each finding was checked against the model before it went in.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Finding</th><th>Call</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>S1 State has two sources</td><td>Adopt</td><td>The state file is a copy of the log; an outside edit is marked, a stale copy rewritten.</td></tr>
+          <tr><td>S2 Name: value misfires</td><td>Adopt</td><td>Two colons mark a value. Forward-only binding isn&#x27;t needed once only marked lines count.</td></tr>
+          <tr><td>S2 due and plan differ</td><td>Already</td><td>One date phrase after @, plan and due is in the QA fixes.</td></tr>
+          <tr><td>S3 Line numbers shift</td><td>Adopt</td><td>Obsidian-style line ids on first link. No hash per line: ids already hold, and state is recomputed.</td></tr>
+          <tr><td>S4 ⌘K files by band</td><td>Adopt</td><td>⌘K lands in Today. No soft link: the trail already knows the band by time. (1.5: a line that starts with [[Band]] goes to that band's log. 1.6: at the start or the end, and with a when it is a card that day too.)</td></tr>
+          <tr><td>S5 Sync loses notes</td><td>Adopt</td><td>Three-way merge for every note that isn&#x27;t a log.</td></tr>
+          <tr><td>S6 Stamps are weak</td><td>Adopt</td><td>Stamps to the second, a clash shown, one time ask per paste. The writer comes from the log&#x27;s name.</td></tr>
+          <tr><td>M1 Log per sitting</td><td>Adopt</td><td>One log per band, desk and month. Sittings stay: 15 minutes with no line ends one.</td></tr>
+          <tr><td>M2 Weak band offers</td><td>Adopt</td><td>In Review only, from shared links or rare words, never time.</td></tr>
+          <tr><td>M3 Trail has two writers</td><td>Adopt</td><td>One trail per desk per month.</td></tr>
+          <tr><td>M4 Table lacks |---|</td><td>Adopt</td><td>Added.</td></tr>
+          <tr><td>M5 Nested bands</td><td>Reject</td><td>No active-band guess is needed: a log belongs to one band.</td></tr>
+          <tr><td>M6 Missing cases</td><td>Adopt</td><td>Strike to retract, the log for a field's history, close by marking done, renames follow.</td></tr>
+          <tr><td>Cut the brain table</td><td>Reject</td><td>You asked for it; it is labeled as an analogy.</td></tr>
+          <tr><td>Atoms are muddled</td><td>Reject</td><td>Atoms are marks in the file; Place and Decision are arrangements of them.</td></tr>
+          <tr><td>CTRL-A does two things</td><td>Reject</td><td>One meaning: add to the number under the cursor.</td></tr>
+          <tr><td>Vow named two ways; C#</td><td>Adopt</td><td>One name, Brother vow. Titles can&#x27;t hold #.</td></tr>
+          <tr><td>Citations</td><td>Adopt</td><td>Bergman, Luhmann, Gollwitzer and Whittaker now say what they found.</td></tr>
+          <tr><td>Scale</td><td>Adopt</td><td>100,000 is the target, a million the test.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>The second review, judged</h2>
+        <p>On Nov 28 a second AI reviewer with no history of the design ranked this page against fifteen other systems. It is one reviewer's judgment, not a study. It put the method with the app first of sixteen, ahead of Org-mode, then Obsidian with maps of content and Roam or Logseq. The criteria lean toward logging; weigh writing your own ideas three times as much and Zettelkasten comes first. These are the gaps it found, and what we did.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Gap</th><th>Call</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1 No place for your own synthesis</td><td>Adopt, lightly</td><td>A band you say yes to waits in Kept with an empty first line, for what its notes show in your words. The app doesn't ask for it.</td></tr>
+          <tr><td>2 Next lines go stale; waiting isn't a move</td><td>Adopt</td><td><span class="mono">waiting on</span> counts as the next move. The newer of next and waiting on wins, and striking one takes it back. No owner syntax: each person's next line is in their own log.</td></tr>
+          <tr><td>3 Lines from another editor get a made-up time</td><td>Adopt</td><td>A clock time at the start of a line is taken. Any other line shows ~ and is read as just after the line above. The app no longer stamps such lines with the time you closed the log.</td></tr>
+          <tr><td>4 Two people, one value</td><td>Keep the rule</td><td>Newest by time wins, the same on every desk, decided from the files alone. A value shown twice, which this page once promised, isn't built: one person uses it today. When bands are shared, the other value will show beside it on screen.</td></tr>
+          <tr><td>5 Fixed names misfire in prose</td><td>Reject</td><td>Requiring <span class="mono">waiting on:</span> with a colon would break <span class="mono">Waiting on Sam</span> typed on a phone. A sentence that starts with a fixed name is rare, and striking it fixes it.</td></tr>
+          <tr><td>6 Claims run ahead of the research</td><td>Adopt</td><td>Words stay the strongest cue (Wagenaar). Gollwitzer's effect is stated as found. The first two rings are hand-made; only the outer two rebuild. Credits added: interstitial journaling, maps of content, GTD, the Hemingway Bridge, Org-mode.</td></tr>
+          <tr><td>7 Tied to one app</td><td>Adopt</td><td>The standard on one page, for any editor, and a paper version, both on this tab.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </section>
+
+  <!-- ============ TWO RUNS ============ -->
+  <section id="v-runs" class="view" hidden>
+    <div class="sec">
+      <div class="intro">
+        <h2>A solo session</h2>
+        <p>Session 4 of the campaign, the first of December. Every note it touched, as the file reads afterwards, with a band Review suggested at the end. Dim is what the app writes; the rest is typed.</p>
+      </div>
+      <div>
+<div class="files"><div class="card"><pre class="plain raw"><span class="a"># Ironsworn 2026-12</span>
+Session 4. Back at the mill at dusk. Ves waits by the wheel.  <span class="a">{2026-12-01 19:02:08}</span>
+Compel Ves to say what Kai owes: 4+2=6 vs 3 and 9. Weak hit.  <span class="a">{2026-12-01 19:04:31}</span>
+Ves: thirty silver by the new moon, or the mill is mine.  <span class="a">{2026-12-01 19:05:02}</span>
+Debt:: 30 silver  <span class="a">{2026-12-01 19:05:40}</span>
+Momentum:: +3  <span class="a">{2026-12-01 19:06:12}</span>
+Ves lets slip that someone with Kai&#x27;s face crossed the ford going north.  <span class="a">{2026-12-01 19:08:55} ^n4c</span>
+Gather Information on the north road: 3+2=5 vs 7 and 8. Miss.  <span class="a">{2026-12-01 19:15:20} ^w2h</span>
+Wolves. Endure Harm: 2+3=5 vs 4 and 8. Weak hit.  <span class="a">{2026-12-01 19:17:03} ^p9d</span>
+Health:: 3  <span class="a">{2026-12-01 19:17:30}</span>
+<span class="a">Spirit:: 4</span>  <span class="a">{2026-12-01 19:18:11}</span>
+A shepherd, [[Elena]], takes Kai in for the night.  <span class="a">{2026-12-01 19:24:46}</span>
+Forge a Bond with Elena: 5+1=6 vs 2 and 5. Strong hit.  <span class="a">{2026-12-01 19:26:14} ^b6e</span>
+Bonds:: 1/10  <span class="a">{2026-12-01 19:26:40}</span>
+Brother vow:: 4/10  <span class="a">{2026-12-01 19:27:05}</span>
+Supply:: 2  <span class="a">{2026-12-01 19:31:58}</span>
+next: at dawn, ask Elena who crossed the ford.  <span class="a">{2026-12-01 19:40:22}</span></pre></div><div class="card"><pre class="plain raw"># Kai
+Health:: <span class="a">3</span>/5
+Spirit:: <span class="a">4</span>/5
+Supply:: <span class="a">2</span>/5
+Momentum:: <span class="a">+3</span>
+Brother vow:: <span class="a">4</span>/10
+Bonds:: <span class="a">1</span>/10
+next: <span class="a">at dawn, ask Elena who crossed the ford.</span>
+- Wayfinder
+- Swordmaster
+- Hunter
+<span class="a">Debt:: 30 silver</span></pre></div><div class="card"><pre class="plain raw"># Ironsworn
+state: [[Kai]]
+Kai searches for a lost brother, north of the ford.
+[[Ves]]
+[[Brother]]
+[[Mill]]
+<span class="a">[[North road]]</span></pre></div><div class="card"><pre class="plain raw"># Elena
+Shepherd in the hills north of the ford. Hut by the split oak.  <span class="a">{2026-12-01 19:25:30}</span>
+Bond forged, [[Ironsworn 2026-12#^b6e]].  <span class="a">{2026-12-01 19:27:44}</span></pre></div><div class="card"><pre class="plain raw"># Buy printer ink</pre></div><div class="card"><pre class="plain raw"><span class="a"># Trail 2026-12</span>
+<span class="a">[[Q1 budget]]  {2026-12-01 18:51:07}</span>
+<span class="a">[[Ironsworn]]  {2026-12-01 19:02:08}</span>
+<span class="a">[[Ironsworn]] captured [[Buy printer ink]]  {2026-12-01 19:21:15}</span></pre></div><div class="card"><pre class="plain raw"><span class="a">Band these? North road: ^n4c, ^w2h, ^p9d, Elena</span>   y</pre></div><div class="card"><pre class="plain raw"><span class="a"># North road</span>
+Someone with Kai's face went north. Wolves on the road.
+<span class="a">[[Ironsworn 2026-12#^n4c]]</span>
+<span class="a">[[Ironsworn 2026-12#^w2h]]</span>
+<span class="a">[[Ironsworn 2026-12#^p9d]]</span>
+<span class="a">[[Elena]]</span></pre></div></div>
+        <p class="cap" style="margin-top:28px">What the run shows</p>
+<ul class="list" style="margin-top:22px"><li><span>1</span><div><b>Two colons mark a value line.</b><div class="s">Lines 2 and 3 have one colon, so they stay sentences. <span class="mono">Debt:: 30 silver</span> had no field yet, so the app added it at the bottom of Kai.</div></div></li><li><span>2</span><div><b>Logs by band, desk and month.</b><div class="s"><span class="mono">Ironsworn 2026-12</span>. A second desk or a teammate adds its name, <span class="mono">pH study Sam 2026-11</span>. One writer per log, so logs never merge.</div></div></li><li><span>3</span><div><b>Lines are linked by id.</b><div class="s">The app added <span class="mono">^b6e</span> when Elena's note linked line 12, so an insert above it can't break the link.</div></div></li><li><span>4</span><div><b>A number keeps its max.</b><div class="s"><span class="mono">Health:: 3</span> into <span class="mono">Health:: 4/5</span> reads 3/5.</div></div></li><li><span>5</span><div><b>⌘K lands in Today.</b><div class="s">The ink came up mid-session and went to Today. The trail's capture line shows you were in Ironsworn at 19:21.</div></div></li><li><span>6</span><div><b>A band says what it shows.</b><div class="s">North road started with an empty first line when the offer was taken. The sentence there is typed; the links are the app's.</div></div></li></ul>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="intro">
+        <h2>A research project</h2>
+        <p>Two weeks of a small lab study by Pat, Sam and Dana. Made-up data. Same rules, nothing added.</p>
+        <p>The model fits research. DeskNotes fits one researcher or a small group, beside the lab's own tools for data and citations. No new atom is needed.</p>
+      </div>
+      <div>
+<div class="files"><div class="card"><pre class="plain raw"># pH study
+state: [[pH study status]]
+Does LipA hold its activity from pH 6 to 8.5? For the spring meeting.  #lipase
+[[Paper draft]]
+[[Assay protocol v3]]
+[[Assay protocol v2]]
+[[arden2021]]
+[[kowal2023]]
+<span class="a">[[Plate reader drift]]</span></pre></div><div class="card"><pre class="plain raw"># pH study status
+Protocol:: [[Assay protocol v3]]
+Enzyme lot:: L-07
+Buffer lot:: <span class="a">B-0419</span>
+Reader calibrated:: 2026-11-10
+Runs:: <span class="a">8</span>/12
+Best pH:: <span class="a">7.5</span>
+waiting on Sam: <span class="a">whether run 7 needs a rerun for warm-up</span>
+next: <span class="a">Sam decides on a rerun of run 7.</span></pre></div><div class="card"><pre class="plain raw"><span class="a"># pH study Sam 2026-11</span>
+Run 7, protocol v3, plate 7. pH 6.0 to 8.5 in 0.5 steps, three wells each.  <span class="a">{2026-11-12 14:05:12}</span>
+New buffer lot opened.  <span class="a">{2026-11-12 14:06:03}</span>
+Buffer lot:: B-0419  <span class="a">{2026-11-12 14:06:20}</span>
+[run 7 raw](files/run7.csv)  <span class="a">{2026-11-12 15:12:44}</span>
+[run 7 fit](files/run7-fit.png)  <span class="a">{2026-11-12 15:40:09}</span>
+Rate at pH 7.5: 4.1 µmol/min, the highest of the run.  <span class="a">{2026-11-12 15:42:31} ^r75</span>
+Rate at pH 8.5: 1.2 µmol/min. Falls fast above 8.  <span class="a">{2026-11-12 15:43:02} ^r85</span>
+Well C4 dry, left out.  <span class="a">{2026-11-12 15:44:17}</span>
+Best pH:: 7.5  <span class="a">{2026-11-12 15:45:01}</span>
+Runs:: 7/12  <span class="a">{2026-11-12 15:45:20}</span>
+Same shape as [[arden2021]] fig. 3, but our peak sits half a unit lower.  <span class="a">{2026-11-12 15:51:48}</span>
+Decided: repeat pH 8.0 before we trust the drop. Why: one plate, new buffer lot.  <span class="a">{2026-11-12 16:02:10}</span>
+waiting on Dana: repeat pH 8.0, three wells, buffer B-0419.  <span class="a">{2026-11-12 16:03:35}</span></pre></div><div class="card"><pre class="plain raw"><span class="a"># pH study Dana 2026-11</span>
+Repeat of pH 8.0, three wells, buffer B-0419, protocol v3.  <span class="a">{2026-11-14 10:20:05}</span>
+[run 8 raw](files/run8.csv)  <span class="a">{2026-11-14 11:05:40}</span>
+Rate at pH 8.0: 2.9, 3.0 and 2.8 µmol/min. Matches run 7.  <span class="a">{2026-11-14 11:09:12} ^r80</span>
+Reader warmed up 5 min. [[kowal2023]] p. 4 says 20.  <span class="a">{2026-11-14 11:12:30} ^wu5</span>
+Runs:: 8/12  <span class="a">{2026-11-14 11:13:02}</span>
+waiting on Sam: whether run 7 needs a rerun for warm-up  <span class="a">{2026-11-14 11:15:10}</span>
+next: Sam decides on a rerun of run 7.  <span class="a">{2026-11-14 11:15:33}</span></pre></div><div class="card"><pre class="plain raw"># Assay protocol v3
+From [[Assay protocol v2]]. Reads every 30 s, not 60 s. Why: early rates were missed.  <span class="a">{2026-11-09 09:30:14}</span>
+- 50 mM phosphate buffer, pH set at 25 °C  <span class="a">{2026-11-09 09:31:02}</span>
+- 10 µL enzyme into 190 µL substrate, 96-well plate  <span class="a">{2026-11-09 09:31:40}</span>
+- Read 405 nm every 30 s for 10 min  <span class="a">{2026-11-09 09:32:05}</span>
+- Rate from the straight part of the first 3 min  <span class="a">{2026-11-09 09:32:51}</span></pre></div><div class="card"><pre class="plain raw"># arden2021
+Arden and Mehta 2021. Lipase activity across pH in soil bacteria. doi:10.5555/arden.2021  <span class="a">{2026-11-03 20:10:22}</span>
+LipB peaks at pH 8.0, fig. 3.  <span class="a">{2026-11-03 20:12:05}</span>
+Reads every 60 s; they say early rates came out low. p. 6  <span class="a">{2026-11-03 20:14:18}</span>
+#lipase #pH  <span class="a">{2026-11-03 20:14:30}</span></pre></div><div class="card"><pre class="plain raw"># kowal2023
+Kowal 2023. Plate reader warm-up and drift. doi:10.5555/kowal.2023  <span class="a">{2026-11-14 11:20:41}</span>
+Warm the reader 20 min before kinetic reads, or the first minutes drift. p. 4  <span class="a">{2026-11-14 11:22:09}</span></pre></div><div class="card"><pre class="plain raw"># Paper draft
+Claim 1. LipA is most active at pH 7.5. [[pH study Sam 2026-11#^r75]]  <span class="a">{2026-11-16 08:40:12}</span>
+Claim 2. Activity falls fast above pH 8. [[pH study Sam 2026-11#^r85]] [[pH study Dana 2026-11#^r80]]  <span class="a">{2026-11-16 08:42:30}</span>
+Against [[arden2021]]: their peak is 8.0, with 60 s reads.  <span class="a">{2026-11-16 08:44:05}</span>
+Open: warm-up may skew run 7. [[Plate reader drift]]  <span class="a">{2026-11-16 08:45:19}</span>
+Methods: [[Assay protocol v3]]  <span class="a">{2026-11-16 08:46:02}</span>
+Text: [draft.tex](files/draft.tex)  <span class="a">{2026-11-16 08:46:40}</span></pre></div><div class="card"><pre class="plain raw"><span class="a">Band these? Plate reader drift: ^wu5, kowal2023, Assay protocol v3</span>   y</pre></div><div class="card"><pre class="plain raw"><span class="a"># Plate reader drift</span>
+Reader warm-up may skew run 7. Kowal warms it 20 min.
+<span class="a">[[pH study Dana 2026-11#^wu5]]</span>
+<span class="a">[[kowal2023]]</span>
+<span class="a">[[Assay protocol v3]]</span></pre></div></div>
+        <p class="cap" style="margin-top:28px">What holds, and what strains</p>
+<ul class="list" style="margin-top:22px"><li><span>✓</span><div><b>The notebook.</b><div class="s">A log is what a lab notebook should be: written at the time, never erased, each line with who and when. That covers four of the ALCOA rules for research records: attributable, legible, written at the time, original (FDA 2018). Being accurate is still yours.</div></div></li><li><span>✓</span><div><b>A setup that changes.</b><div class="s">Protocol, lots and calibration are state. State comes from the log by time, so the setup on any past run can be read back.</div></div></li><li><span>✓</span><div><b>Reading and the draft.</b><div class="s">One note per paper, named by its cite key, matches <span class="mono">\cite{arden2021}</span> in the draft. Each claim links the lines that back it, by id.</div></div></li><li><span>✓</span><div><b>Several people.</b><div class="s">Each writes their own log in one shared band, so nothing clashes, and a measurement with one colon is never read as state.</div></div></li><li><span>~</span><div><b>Data.</b><div class="s">A plate is 96 numbers and an analysis. Raw data and scripts stay in files, linked; the note holds the result line. No formulas or plots, by design.</div></div></li><li><span>~</span><div><b>Citations.</b><div class="s">A note holds the key and DOI. The bibliography comes from Zotero or BibTeX, which stay the source.</div></div></li><li><span>~</span><div><b>Protocol versions.</b><div class="s">Editing a protocol in place hides what a past run used. Once a run uses it, the next change is a new note, as v3 is here. That is the own-note rule, applied.</div></div></li><li><span>✗</span><div><b>A large lab.</b><div class="s">The model holds, but DeskNotes syncs by iCloud and zip, with no accounts or access rights. Ten people need a shared folder or git under it.</div></div></li><li><span>✗</span><div><b>Regulated work.</b><div class="s">Plain files can be edited by anyone with the folder, and there are no signatures. Not the official record where a lab must use a compliant e-notebook (21 CFR Part 11).</div></div></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IN DESKNOTES ============ -->
+  <section id="v-desknotes" class="view" hidden>
+    <div class="sec">
+      <div class="intro">
+        <h2>What DeskNotes does now</h2>
+        <p>Read in the app's current released code, Dec 7. Every move is built. Keys are written after what they do.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Move</th><th>In DeskNotes</th></tr></thead>
+        <tbody>
+          <tr><td>Capture</td><td>⌘K from anywhere: a line, and you stay where you were. Shift-↵ adds lines under it, which become its notes. It lands in Today, unless its words say otherwise. They are the words m reads, at the end and in any order: <span class="mono">#home</span>, <span class="mono">due fri</span>, <span class="mono">fri @930</span>, <span class="mono">later</span>, <span class="mono">wait Dana</span>; a full stop at the end keeps the last word as text. A <span class="mono">[[Band]]</span> at the start or end makes it a line in that band's log, and with a when a card that day too. The hint says where ↵ puts it, and Tab finishes a <span class="mono">[[</span> name. A capture left in Today a day is Review's second rule. A phone can add lines to <span class="mono">inbox/phone.txt</span>; each desk files each new one once, as if typed in ⌘K. In a band, Space o writes a line in its log, from the band or any note in it, stamped to the second; the margin shows one time per sitting. The computer's own dictation types into ⌘K, a log or the :paste box, and into a note even in Normal mode, at the cursor.</td></tr>
+          <tr><td>State</td><td><span class="mono">state: [[Kai]]</span> on the band names its state note. <span class="mono">Health:: 2</span> in the log sets it, with a mark; u undoes. CTRL-A and CTRL-X on a value write the line for you. A value typed in another editor is marked: y keeps it, Esc drops it. A plain state note moves from Today to Kept once a band names it; u right after puts it back, and m 1 keeps it in Today.</td></tr>
+          <tr><td>Sheet</td><td>At the top right of any note in a band with a state note: the values in the note's order and under its headings, a bar for <span class="mono">2/5</span>, and other notes' values set from this band's log under their names. What changed this session, back to a gap of two hours, has a rust edge and <span class="mono">was 4</span> or <span class="mono">new</span>. A click opens the log with <span class="mono">Health:: </span> typed. Read only.</td></tr>
+          <tr><td>AI</td><td><span class="mono">:ai</span> copies the band as plain text, with how to answer; within two hours, only what is new. <span class="mono">:paste</span> takes the answer back: each line shows where it lands, ↵ files, u takes it back. <span class="mono">:ai</span> and an address make <span class="mono">:ai</span> ask an AI on the network, through the same look; <span class="mono">:ai off</span> stops it. A bridge, <span class="mono">tools/ai-bridge.py</span>, lets it ask Claude Code, Codex or Gemini on the Mac's own sign-in. The sheet, the hand-off, the AI, templates and the stream are bolt-ons, reached by : commands and Space 9, each removed by one line in <span class="mono">src/mods/mods.txt</span>.</td></tr>
+          <tr><td>Card keys</td><td>One grammar, as in vim: x is done, o a new card, dd tosses, yy p copies. m sends a card where it goes: a digit at once (0–7 a place, 8 Kept, as a reference), or the words ⌘K reads, <span class="mono">fri @930</span>, <span class="mono">due fri</span>, <span class="mono">wait Dana</span>, a band's name. Most card keys take a count (3x) and a V range, and . repeats the last one with the same answer. A count or a V range is one step, so one u takes it all back.</td></tr>
+          <tr><td>Retract</td><td>Deleting an older line strikes it, <span class="mono">~~Health:: 1~~</span>. A pasted line that starts with a clock time takes it; one without shows ~.</td></tr>
+          <tr><td>Bands</td><td>m and a band's name bands a card, and j . the next; K shows what a note is part of. A note that lists links is a band; a sentence that opens with a link is not. Once a week Space r offers lines that share a link or a rare word: y, n, or Esc to stop. A band you say yes to waits in Kept with an empty first line for what its notes show.</td></tr>
+          <tr><td>Links</td><td><span class="mono">[[Ves]]</span>, <span class="mono">[[Kai#Health]]</span> and <span class="mono">[[Ironsworn 2026-11#^k7f]]</span>; linking a line adds its id. gf follows, CTRL-O comes back.</td></tr>
+          <tr><td>Find</td><td>Four pins, <span class="mono">' 1–4</span>; a pin keeps its number, and the next pin fills the gap. A card reopens with the cursor where you left it, a log at its end. Space Space, before you type, is the trail; typed, it finds titles first, then note text. CTRL-O and CTRL-I go back and forward to the same spot. / searches only what is open. An open note lists under Links here each log line that links it, newest first, with its time; a click opens the log at that line. <span class="mono">:links</span> maps neighbors; up to three related notes show quietly as you write.</td></tr>
+          <tr><td>Stream</td><td>Space 9: every line and card written this month, newest first, each named by its band in a fixed column, so a switch of thought shows as the name changing. Pinned bands run down the left as rails; ] and [ follow the band of the line you are on. Built from the notes each time it opens; it keeps nothing.</td></tr>
+          <tr><td>Review</td><td>Space r, one card at a time, by seven fixed rules in order, each card saying which: lines two desks wrote differently (marked ⚑), captures left in Today a day, times that passed, waits of five days, bands with no next move, Later weekly and Someday monthly (five a day), then suggested bands. j is not now; m, x and dd act as anywhere.</td></tr>
+          <tr><td>Next move</td><td><span class="mono">next:</span> or <span class="mono">waiting on</span> in the log shows first when you come back, above the band and in the trail. Leaving a band you wrote in asks once; Esc skips it.</td></tr>
+          <tr><td>Templates</td><td><span class="mono">#template</span> in any note makes it one, and it leaves Today. <span class="mono">:template</span> from anywhere lists templates, the last used first, and the note you are on last; yy p on one copies it at once. The copy keeps headings, lines and fields, unticks checklists, drops <span class="mono">#template</span> and the times, and is titled with the template's name and today's date.</td></tr>
+          <tr><td>Time and day</td><td><span class="mono">Call dentist fri @930</span> from ⌘K plans it; on a card, <span class="mono">m fri @930</span> does, and <span class="mono">m due +3</span> sets the last day. They are written on the card as <span class="mono">plan</span> and <span class="mono">due</span> lines, with the date out in full when it closes. <span class="mono">m @</span> opens a time cursor to nudge a time and see the gaps.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>Measured at size</h2>
+        <p>In Chrome, on made-up desks. Under 0.1 second feels instant; under 1 second keeps your train of thought.</p>
+      </div>
+      <div>
+        <div class="tbl"><table class="num">
+          <thead><tr><th>Action</th><th style="text-align:right">100,000 notes</th><th style="text-align:right">1,000,000 notes</th></tr></thead>
+          <tbody>
+            <tr><td>A key typed in a note</td><td class="r good">46 ms</td><td class="r good">37 ms</td></tr>
+            <tr><td>Open a band</td><td class="r good">74 ms</td><td class="r good">125 ms</td></tr>
+            <tr><td>Space o, a log line</td><td class="r good">114 ms</td><td class="r good">307 ms</td></tr>
+            <tr><td>Close a note</td><td class="r good">30 ms</td><td class="r good">84 ms</td></tr>
+            <tr><td>⌘K ↵</td><td class="r good">49 ms</td><td class="r good">907 ms</td></tr>
+            <tr><td>A key in find</td><td class="r good">33 ms</td><td class="r good">86 ms</td></tr>
+          </tbody>
+        </table></div>
+        <p class="src" style="margin-top:12px">100,000 is the target, and every action there stays under a tenth of a second. A million works, with limits: it takes about 15 s to load, the word index is ready after about 40 s, and the page holds about 1.7 GB. That is about what one HTML file in Chrome can do without a database under it.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="intro">
+        <h2>Not built, and why</h2>
+        <p>Each is written down here so the rule is settled before it is needed.</p>
+      </div>
+      <ul class="list">
+        <li><span>1</span><div><b>Tables that keep their columns lined up as you type.</b><div class="s">A table reads and links today; Tab between cells and lining up wait for a real need.</div></div></li>
+        <li><span>2</span><div><b>The other value shown beside a shared one.</b><div class="s">Newest by time wins today. The <span class="mono">(was 3, Sam)</span> mark comes when a band is first shared.</div></div></li>
+        <li><span>3</span><div><b>A form you type into.</b><div class="s">It would be a second place for the same fact, and it breaks "log it, always". The sheet gives a form's speed instead: one click, then the number.</div></div></li>
+        <li><span>4</span><div><b>An AI inside the app.</b><div class="s">A computer where you can't install software still has to run it, and plain lines already work with any AI on any machine. An AI on your network can plug in at <span class="mono">:ai</span>; it answers through the same look as a paste. Nothing leaves the desk except by your paste or your ↵.</div></div></li>
+        <li><span>5</span><div><b>A key to make a template, or template types.</b><div class="s">Typing the tag is one step and travels in a zip. A template is a note you copy.</div></div></li>
+        <li><span>6</span><div><b>Date placeholders in a template's text.</b><div class="s">That would be a ninth atom. The date goes in the title, and lines get their own times when you write them.</div></div></li>
+        <li><span>7</span><div><b>Speech recognition of its own.</b><div class="s">The computer's own dictation is better, and it needs nothing installed. DeskNotes only makes sure it lands where the cursor is.</div></div></li>
+        <li><span>8</span><div><b>An AI that files without a look.</b><div class="s">The look before ↵ is the safety. A line in the log is a record you trust, so nothing writes there that you haven't seen.</div></div></li>
+        <li><span>9</span><div><b>Not yet checked by hand.</b><div class="s">Real iCloud sync between two desks, a phone adding lines to a log in the iCloud folder, Obsidian opening <span class="mono">#^id</span> links, and asking a real AI on the network; it was tested against a stand-in server.</div></div></li>
+      </ul>
+    </div>
+    <p class="foot">The repo descriptions come from reading main on Dec 7. The speeds were measured in headless Chrome on generated desks of 100,000 and 1,000,000 notes.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var views = ['steps','model','runs','desknotes'];
+  var tabs = document.querySelectorAll('.tab');
+  function show(v){
+    if(views.indexOf(v) < 0) v = 'steps';
+    views.forEach(function(x){ document.getElementById('v-'+x).hidden = x !== v; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.view === v ? 'true' : 'false'); });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.view); try{ history.replaceState(null,'','#'+t.dataset.view); }catch(e){ location.hash = t.dataset.view; } }); });
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  var bar = document.getElementById('steptabs'), cur = 0;
+  panels.forEach(function(p, i){
+    var b = document.createElement('button');
+    b.className = 'stab'; b.setAttribute('role','tab'); b.id = 'st'+i;
+    b.innerHTML = (i > 0 && i < panels.length - 1 ? '<span class="n">'+i+'</span>' : '') + p.dataset.name;
+    b.addEventListener('click', function(){ go(i); });
+    bar.appendChild(b);
+  });
+  var back = document.getElementById('back'), next = document.getElementById('next'), where = document.getElementById('where');
+  function go(i){
+    cur = Math.max(0, Math.min(panels.length - 1, i));
+    panels.forEach(function(p, j){ p.hidden = j !== cur; });
+    [].forEach.call(bar.children, function(b, j){ b.setAttribute('aria-selected', j === cur ? 'true' : 'false'); });
+    var on = bar.children[cur]; if(on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'});
+    back.disabled = cur === 0;
+    next.textContent = cur === panels.length - 1 ? 'Start again' : 'Next';
+    where.textContent = (cur + 1) + ' of ' + panels.length;
+    try{ localStorage.setItem('cr.step', String(cur)); }catch(e){}
+  }
+  back.addEventListener('click', function(){ go(cur - 1); window.scrollTo({top: bar.getBoundingClientRect().top + scrollY - 80}); });
+  next.addEventListener('click', function(){ go(cur === panels.length - 1 ? 0 : cur + 1); window.scrollTo({top: bar.getBoundingClientRect().top + scrollY - 80}); });
+  var saved = 0; try{ saved = parseInt(localStorage.getItem('cr.step') || '0', 10) || 0; }catch(e){}
+  go(saved);
+
+  document.querySelectorAll('[data-reveal]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var a = document.getElementById(b.dataset.reveal), open = a.hidden;
+      a.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Hide' : b.dataset.label;
+    });
+    b.dataset.label = b.textContent;
+  });
+})();
+</script>
+</body>
+</html>

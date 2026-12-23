@@ -1,0 +1,398 @@
+{
+ "chromium": {
+  "ok": {
+   "startsAtNowSteps15": true,
+   "blockUnderCursorSelected": true,
+   "pastTheBlockNone": true,
+   "hBack": true,
+   "arrowsToo": true,
+   "enterOpensIt": true,
+   "palAndBackKeepsCursor": true,
+   "glides": true,
+   "cursorStaysInView": true,
+   "reducedMotionJumps": true,
+   "wbJumpBlocks": true,
+   "tomorrowToo": true,
+   "stressFast": true
+  },
+  "info": {
+   "steps": {
+    "a1": {
+     "scrub": 660,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "11:00",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a2": {
+     "scrub": 675,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "11:15",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a3": {
+     "scrub": 720,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    },
+    "a4": {
+     "scrub": 780,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "13:00",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a5": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    },
+    "a6": {
+     "scrub": 780,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "13:00",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a7": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    },
+    "a8": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": false,
+     "foc": null,
+     "spread": "b:720",
+     "zone": "dial"
+    },
+    "z1": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": null,
+     "lab": null,
+     "line": false,
+     "foc": null,
+     "spread": null,
+     "zone": "pal"
+    },
+    "z2": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    }
+   },
+   "glide": {
+    "g0": 550,
+    "g1": 720.6,
+    "scrub": 975,
+    "frames": 26,
+    "mids": 9
+   },
+   "reduce": {
+    "r0": 550,
+    "r1": 600.6,
+    "r2": 600.6
+   },
+   "wb": {
+    "w1": {
+     "scrub": 570,
+     "mk": "b:570",
+     "v0": 408,
+     "mkf": "b:570",
+     "lab": null,
+     "line": true,
+     "foc": "b:570",
+     "spread": null,
+     "zone": "dial"
+    },
+    "w2": {
+     "scrub": 840,
+     "mk": "b:840",
+     "v0": 585.6,
+     "mkf": "b:840",
+     "lab": null,
+     "line": true,
+     "foc": "b:840",
+     "spread": null,
+     "zone": "dial"
+    },
+    "w3": {
+     "scrub": 570,
+     "mk": "b:570",
+     "v0": 483,
+     "mkf": "b:570",
+     "lab": null,
+     "line": true,
+     "foc": "b:570",
+     "spread": null,
+     "zone": "dial"
+    }
+   },
+   "tomorrow": {
+    "scrub": 495,
+    "mk": null,
+    "v0": 408,
+    "mkf": null,
+    "lab": "8:15",
+    "line": true,
+    "foc": null,
+    "spread": null,
+    "zone": "dial"
+   },
+   "stress": {
+    "step": 0,
+    "frame": 3,
+    "cards": 1344,
+    "moved": 45
+   }
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "ok": {
+   "startsAtNowSteps15": true,
+   "blockUnderCursorSelected": true,
+   "pastTheBlockNone": true,
+   "hBack": true,
+   "arrowsToo": true,
+   "enterOpensIt": true,
+   "palAndBackKeepsCursor": true,
+   "glides": true,
+   "cursorStaysInView": true,
+   "reducedMotionJumps": true,
+   "wbJumpBlocks": true,
+   "tomorrowToo": true,
+   "stressFast": true
+  },
+  "info": {
+   "steps": {
+    "a1": {
+     "scrub": 660,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "11:00",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a2": {
+     "scrub": 675,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "11:15",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a3": {
+     "scrub": 720,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    },
+    "a4": {
+     "scrub": 780,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "13:00",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a5": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    },
+    "a6": {
+     "scrub": 780,
+     "mk": null,
+     "v0": 550,
+     "mkf": null,
+     "lab": "13:00",
+     "line": true,
+     "foc": null,
+     "spread": null,
+     "zone": "dial"
+    },
+    "a7": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    },
+    "a8": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": false,
+     "foc": null,
+     "spread": "b:720",
+     "zone": "dial"
+    },
+    "z1": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": null,
+     "lab": null,
+     "line": false,
+     "foc": null,
+     "spread": null,
+     "zone": "pal"
+    },
+    "z2": {
+     "scrub": 765,
+     "mk": "b:720",
+     "v0": 550,
+     "mkf": "b:720",
+     "lab": null,
+     "line": true,
+     "foc": "b:720",
+     "spread": null,
+     "zone": "dial"
+    }
+   },
+   "glide": {
+    "g0": 550,
+    "g1": 720.6,
+    "scrub": 975,
+    "frames": 25,
+    "mids": 8
+   },
+   "reduce": {
+    "r0": 550,
+    "r1": 600.6,
+    "r2": 600.6
+   },
+   "wb": {
+    "w1": {
+     "scrub": 570,
+     "mk": "b:570",
+     "v0": 408,
+     "mkf": "b:570",
+     "lab": null,
+     "line": true,
+     "foc": "b:570",
+     "spread": null,
+     "zone": "dial"
+    },
+    "w2": {
+     "scrub": 840,
+     "mk": "b:840",
+     "v0": 585.6,
+     "mkf": "b:840",
+     "lab": null,
+     "line": true,
+     "foc": "b:840",
+     "spread": null,
+     "zone": "dial"
+    },
+    "w3": {
+     "scrub": 570,
+     "mk": "b:570",
+     "v0": 483,
+     "mkf": "b:570",
+     "lab": null,
+     "line": true,
+     "foc": "b:570",
+     "spread": null,
+     "zone": "dial"
+    }
+   },
+   "tomorrow": {
+    "scrub": 495,
+    "mk": null,
+    "v0": 408,
+    "mkf": null,
+    "lab": "8:15",
+    "line": true,
+    "foc": null,
+    "spread": null,
+    "zone": "dial"
+   },
+   "stress": {
+    "step": 0,
+    "frame": 4,
+    "cards": 1344,
+    "moved": 45
+   }
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

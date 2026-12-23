@@ -1,0 +1,7 @@
+# Bolt-ons, in load order. Take a line out and run python3 src/build.py: DeskNotes builds without it, and every note stays as it was.
+sheet
+handoff
+ai          # needs handoff; does nothing without it
+templates
+stream      # Space 9: a view built from the notes; keeps nothing
+reader      # narrow read-only view of the current desk

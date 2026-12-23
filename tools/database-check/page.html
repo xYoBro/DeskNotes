@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeskNotes database check</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--mute:#76726a;--ok:#2f6b3a;--bad:#a3392b;--line:#e4e0d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1917;--fg:#ece9e2;--mute:#9a958b;--ok:#7fbf8a;--bad:#e0826f;--line:#33312d}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;padding:32px 16px}
+main{max-width:640px;margin:0 auto}h1{font-size:17px;font-weight:600;margin:0 0 4px}p{margin:0 0 20px;color:var(--mute)}
+ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+li b{width:1.2em;flex:none;font-weight:600}li span{flex:1}li em{color:var(--mute);font-style:normal;white-space:nowrap}
+.ok b{color:var(--ok)}.bad b{color:var(--bad)}.wait b{color:var(--mute)}
+#verdict{margin-top:20px;font-weight:600}#verdict.bad{color:var(--bad)}#verdict.ok{color:var(--ok)}
+</style>
+<main>
+<h1>DeskNotes database check</h1>
+<p>Checks whether this Chrome can run the database a future DeskNotes may use. It writes 20,000 made-up notes into its own test store, then deletes them. Nothing of yours is read or changed.</p>
+<ol id="list"></ol>
+<div id="verdict">Checking…</div>
+</main>
+<script id="w" type="text/plain">__WORKER__</script>
+<script>
+const WASM = "__WASM__";
+const list = document.getElementById('list'), verdict = document.getElementById('verdict');
+const row = text => { const li = document.createElement('li'); li.className = 'wait'; li.innerHTML = '<b>·</b><span></span><em></em>'; li.querySelector('span').textContent = text; list.appendChild(li);
+  return { done(ok, note){ li.className = ok ? 'ok' : 'bad'; li.querySelector('b').textContent = ok ? '✓' : '✗'; li.querySelector('em').textContent = note || ''; return ok; } }; };
+let worker, seq = 0; const waits = {};
+const start = () => { worker = new Worker(URL.createObjectURL(new Blob([document.getElementById('w').textContent], {type: 'text/javascript'}))); worker.onmessage = e => { waits[e.data.id](e.data); delete waits[e.data.id]; }; worker.onerror = e => { for(const k in waits){ waits[k]({ok: false, err: e.message || 'the worker stopped'}); delete waits[k]; } }; };
+const call = (op, o = {}) => new Promise(r => { const id = ++seq; waits[id] = r; worker.postMessage(Object.assign({id, op}, o)); setTimeout(() => { if(waits[id]){ delete waits[id]; r({ok: false, err: 'no answer after 2 minutes'}); } }, 120000); });
+const fail = why => { verdict.className = 'bad'; verdict.textContent = 'Not yet: ' + why + ' DeskNotes keeps working as it does now.'; };
+(async () => {
+  const cv = (navigator.userAgent.match(/Chrome\/(\d+)[\d.]*/) || [])[1];
+  row('Chrome version').done(!!cv && +cv >= 137, cv ? 'Chrome ' + cv + (+cv >= 137 ? '' : ', needs 137 or newer') : 'not Chrome');
+  const wasm = typeof WebAssembly === 'object';
+  if(!row('WebAssembly runs here').done(wasm, wasm ? '' : 'turned off on this computer')) return fail('this Chrome has WebAssembly turned off.');
+  const jspi = typeof WebAssembly.Suspending === 'function';
+  if(!row('WebAssembly can wait for storage').done(jspi, jspi ? '' : 'needs a newer Chrome')) return fail('this Chrome is too old for the database.');
+  try{ const q = await navigator.storage.estimate(); row('Space Chrome allows this file').done(q.quota > 2e9, (q.quota / 1e9).toFixed(1) + ' GB'); }catch(e){ row('Space Chrome allows this file').done(false, 'unknown'); }
+  let r = row('A background worker starts'); try{ start(); r.done(true); }catch(e){ r.done(false, e.message); return fail('a background worker could not start.'); }
+  r = row('SQLite opens its store'); let a = await call('open', {wasm: WASM});
+  if(!r.done(a.ok, a.ok ? 'SQLite ' + a.version + ', ' + a.ms + ' ms' : a.err)) return fail('SQLite could not open its store (' + a.err + ').');
+  const N = 20000; r = row('Write ' + N.toLocaleString() + ' made-up notes'); a = a.n ? {ok: true, ms: 0} : await call('fill', {n: N});
+  if(!r.done(a.ok, a.ok ? (a.ms / 1000).toFixed(1) + ' s' : a.err)) return fail('writing failed (' + a.err + ').');
+  await call('close'); worker.terminate();
+  r = row('They are still there after a restart'); start(); a = await call('open', {wasm: WASM});
+  if(!r.done(a.ok && a.n === N, a.ok ? a.n.toLocaleString() + ' notes, opened in ' + a.ms + ' ms' : a.err)) return fail('the notes did not survive a restart.');
+  r = row('Find a word'); a = await call('find'); if(!r.done(a.ok && a.count === 50, a.ok ? a.ms + ' ms' : a.err)) return fail('search failed.');
+  r = row('The store checks out whole'); a = await call('check'); if(!r.done(a.ok && a.integrity === 'ok', a.ok ? a.integrity : a.err)) return fail('the store did not check out.');
+  await call('close'); worker.terminate();
+  r = row('Test notes deleted'); try{ await new Promise((res, rej) => { const d = indexedDB.deleteDatabase('desknotes-db-check'); d.onsuccess = res; d.onerror = () => rej(d.error); d.onblocked = res; }); r.done(true); }catch(e){ r.done(false, String(e)); }
+  verdict.className = 'ok'; verdict.textContent = 'Ready: this Chrome can run the DeskNotes database.';
+})();
+</script>
+</html>

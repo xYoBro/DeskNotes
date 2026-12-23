@@ -1,0 +1,72 @@
+{
+ "chromium": {
+  "ok": {
+   "compressedZipImports": true,
+   "andTheSenderIsLearned": true,
+   "theEarlierVersionCameToo": true,
+   "theSameZipAgainChangesNothing": true,
+   "mixedStoredAndCompressed": true,
+   "filesInsideAFolderImport": true,
+   "theSenderIsLearnedFromInsideTheFolder": true,
+   "theJunkIsIgnored": true,
+   "theGoodEntriesImport": true,
+   "theBadOnesAreNamed": true,
+   "aWrongCrcIsDamaged": true,
+   "aCutOffZipDoesNotThrow": true,
+   "notAZipSaysSo": true,
+   "aRealFinderZipImports": true,
+   "aRealZipCommandZipImports": true,
+   "oOwnZipStillImports": true,
+   "theQuickReaderNamesWhatItCannotRead": true
+  },
+  "info": {
+   "files": 6,
+   "decompressionStream": true,
+   "compressed": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-itf7 has everything you have",
+   "folder": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-itf7 has everything you have",
+   "bad": "Imported: 2 added · 0 updated · 0 skipped · could not read 0mwm3yctrs1stcmz4-roof-quote.md (damaged), odd.md (unknown compression) · u undoes · Desk-itf7 has everything you have · it holds 1 you do not (“Roof quote”): your next message asks for them",
+   "cut": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-itf7 has everything you have",
+   "ditto": true,
+   "dittoStatus": 0,
+   "finder": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-itf7 has everything you have"
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "ok": {
+   "compressedZipImports": true,
+   "andTheSenderIsLearned": true,
+   "theEarlierVersionCameToo": true,
+   "theSameZipAgainChangesNothing": true,
+   "mixedStoredAndCompressed": true,
+   "filesInsideAFolderImport": true,
+   "theSenderIsLearnedFromInsideTheFolder": true,
+   "theJunkIsIgnored": true,
+   "theGoodEntriesImport": true,
+   "theBadOnesAreNamed": true,
+   "aWrongCrcIsDamaged": true,
+   "aCutOffZipDoesNotThrow": true,
+   "notAZipSaysSo": true,
+   "aRealFinderZipImports": true,
+   "aRealZipCommandZipImports": true,
+   "oOwnZipStillImports": true,
+   "theQuickReaderNamesWhatItCannotRead": true
+  },
+  "info": {
+   "files": 6,
+   "decompressionStream": true,
+   "compressed": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-2ox2 has everything you have",
+   "folder": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-2ox2 has everything you have",
+   "bad": "Imported: 2 added · 0 updated · 0 skipped · could not read 0mwm3yczxs1qsc2w6-roof-quote.md (damaged), odd.md (unknown compression) · u undoes · Desk-2ox2 has everything you have · it holds 1 you do not (“Roof quote”): your next message asks for them",
+   "cut": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-2ox2 has everything you have",
+   "ditto": true,
+   "dittoStatus": 0,
+   "finder": "Imported: 3 added · 0 updated · 0 skipped · u undoes · Desk-2ox2 has everything you have"
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

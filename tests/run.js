@@ -1,0 +1,21 @@
+// usage: node run.js <test.js> chromium,webkit out.json   (needs `npm i playwright`; a test is an `async (page, ctx, browserName) => result` expression)
+// Paths come from the environment, not from the test files:
+//   DESKNOTES_DIR  the checkout the tests open (default: this checkout, found from this file's place)
+//   O_SHOTS     where screenshots go (default: the system temp folder)
+// The tests still name file:///workspace/lifeos/… and /workspace/review-scratch/…; this runner swaps those for the two settings above before it runs a test, so no test needs editing.
+const pw = require('playwright'), fs = require('fs'), path = require('path'), os = require('os'), {pathToFileURL} = require('url');
+const ROOT = path.resolve(process.env.DESKNOTES_DIR || process.env.LIFEOS_DIR || path.join(__dirname, '..')), SHOTS = path.resolve(process.env.O_SHOTS || os.tmpdir());
+const fwd = p => p.split(path.sep).join('/');   // C:\x\y is C:/x/y, which Node's fs reads on Windows too
+const URL_ROOT = pathToFileURL(ROOT).href, DRIVE = !fwd(ROOT).startsWith('/');   // file:///C:/x on Windows, file:///workspace/x elsewhere
+// file:// URLs get the URL form; every other mention is a file path and gets the plain form, so fs calls never see /C:/…
+// A test that builds a URL as 'file://' + path gets the third slash a drive letter needs.
+const localize = src => { let s = src.split('file:///workspace/lifeos/').join(URL_ROOT + '/').split('/workspace/lifeos/').join(fwd(ROOT) + '/').split('/workspace/review-scratch/').join(fwd(SHOTS) + '/');
+  if(DRIVE) s = s.split("'file://' + ").join("'file:///' + ").split('`file://${').join('`file:///${'); return s; };
+(async () => { const [file, brs = 'chromium', out] = process.argv.slice(2); const fn = eval(localize(fs.readFileSync(file, 'utf8'))); const res = {};
+  await Promise.all(brs.split(',').map(async b => { const br = await pw[b].launch(); const ctx = await br.newContext({viewport: {width: 1512, height: 982}}); const stale = [];
+    if(process.env.DESK_CIXCHECK){ await ctx.addInitScript(() => { window.CIXCHECK = true; }); ctx.on('page', p => p.on('console', m => { if(/cix stale/.test(m.text())) stale.push(m.text()); })); }   // DESK_CIXCHECK=1: every cached answer is checked against a fresh one
+    const ready = p => { for(const m of ['goto', 'reload', 'goBack', 'goForward']){ const f = p[m].bind(p); p[m] = async (...a) => { const r = await f(...a); await p.waitForFunction(() => !document.getElementById('desk-main') || window.__deskReady === true, null, {timeout: 20000}).catch(() => {}); return r; }; } };
+    ctx.on('page', ready); { const nc = br.newContext.bind(br); br.newContext = async (...a) => { const c = await nc(...a); c.on('page', ready); if(process.env.DESK_CIXCHECK){ await c.addInitScript(() => { window.CIXCHECK = true; }); c.on('page', p => p.on('console', m => { if(/cix stale/.test(m.text())) stale.push(m.text()); })); } return c; }; }   // your own desk starts once the bigger store has been read: every page waits for that after it loads
+    const page = await ctx.newPage();
+    try { res[b] = await fn(page, ctx, b); } catch(e) { res[b] = {error: String(e && e.stack || e)}; } if(stale.length) res[b] = {cixStale: [...new Set(stale)].slice(0, 20), was: res[b]}; await br.close(); }));
+  const j = JSON.stringify(res, null, 1); if(out) fs.writeFileSync(out, j); console.log(j); })();

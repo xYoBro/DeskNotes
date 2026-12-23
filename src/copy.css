@@ -1,0 +1,35 @@
+#copyDesk{margin:auto;padding:0;width:min(1140px,95vw);height:min(870px,94vh);border:1px solid #c9c3b7;border-radius:16px;background:#fffcf6;color:#292720;font:18px/1.45 system-ui;text-align:left;white-space:normal;user-select:text;overflow:auto}
+#copyDesk[open]{display:flex;flex-direction:column}
+#copyDesk::backdrop{background:#25251fa1}
+#copyDesk header,#copyDesk footer,#copyDesk .copyBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;flex-wrap:wrap}
+#copyDesk h2{font:34px Georgia;margin:0}
+#copyDesk h3{font:600 18px system-ui;margin:10px 0}
+#copyDesk .copySummary{background:#e1eee4;padding:12px 22px;font-size:18px;color:#214331}
+#copyDesk strong{font-weight:650;font-size:23px}
+#copyDesk button,#syncp [data-copy],#copyDesk input[type=search]{font:500 18px system-ui;min-height:44px;color:#1e4434;background:#fff;border:1px solid #c6c7bc;padding:10px 13px;border-radius:8px;cursor:pointer;white-space:normal}
+#copyDesk .main,#copyDesk [aria-pressed=true]{background:#19543e;color:white}
+#copyDesk button:disabled{opacity:.52;cursor:default}
+#copyDesk .copyGrid{display:grid;grid-template-columns:36% 64%;min-height:225px;flex:1;border-block:1px solid #ddd7cd}
+#copyDesk aside,#copyDesk section{padding:14px 20px;overflow:auto;overflow-wrap:anywhere;min-width:0}
+#copyDesk section{background:#fffefb;border-left:1px solid #dfdacd}
+#copyDesk input[type=search]{width:100%;margin-bottom:8px;cursor:text}
+#copyDesk .copyRow,#copyDesk label{display:flex;gap:8px;align-items:center;padding:8px 2px;overflow-wrap:anywhere}
+#copyDesk .copyRow{border-bottom:1px solid #ddd7cd;padding:2px 6px}
+#copyDesk .jump,#copyDesk .copyRow button{width:100%;text-align:left;background:transparent;border:none;padding:9px 2px;overflow-wrap:anywhere}
+#copyDesk .current,#copyDesk button:hover:not(.main),#copyDesk label:hover{background:#e0eee5;color:#173923}
+#copyDesk input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#19543e;appearance:auto}
+#copyDesk :focus-visible{outline:3px solid #a4491f;outline-offset:-2px}
+#copyDesk .copyStatus,#copyDesk small,#copyDesk .muted{font-size:17px;color:#403e37}
+#copyDesk .copyStatus:not(:empty){padding:0 22px 14px}
+#copyDesk pre{white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.5 Georgia;margin:8px 0;padding:12px 0;border-bottom:1px solid #ddd7cd;scroll-margin-top:78px}
+#copyDesk .copyBar{position:sticky;top:-14px;background:#fffefb;padding:10px 0;gap:5px}
+#copyDesk .copyBar input{flex:1;min-width:120px;margin:0}
+#copyDesk mark{background:#fceab6;color:#201d17;scroll-margin-top:95px}
+#copyDesk .hit{background:#fea45e}
+@media(max-width:720px){#copyDesk .copyGrid{display:block;overflow:auto}#copyDesk aside{max-height:240px}#copyDesk footer{gap:6px}}
+
+#syncp .sf{font-size:16px;flex-wrap:wrap;color:#443e34}
+#syncp{max-height:80vh;overflow:auto}
+#copyDesk .copyBar{font-weight:600}
+#copyDesk label{min-width:0}
+#copyDesk .copyGrid button{max-width:100%;white-space:normal}

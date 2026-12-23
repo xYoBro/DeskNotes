@@ -1,0 +1,6 @@
+#ask .tkt{display:flex;align-items:center;gap:8px}#ask .tkt b{margin-right:auto;margin-left:4px}#ask button[disabled]{opacity:.45;cursor:default}
+#ask #takei{width:100%;box-sizing:border-box;min-height:64px;max-height:180px;resize:vertical;border:1px solid rgba(70,54,34,.35);border-radius:6px;padding:6px 8px;font:500 max(14px,var(--f11))/1.4 var(--mono,ui-monospace,monospace);background:#fffdf8;color:var(--ink)}
+#ask #takep:empty{display:none}#ask .tkh{font-weight:650;margin:2px 0 4px}
+#ask .tkr{display:flex;gap:12px;justify-content:space-between;padding:2px 0;border-top:1px solid rgba(60,44,24,.08)}#ask .tkr code{font:500 max(13px,var(--f11))/1.35 var(--mono,ui-monospace,monospace);overflow-wrap:anywhere}#ask .tkr span{color:#5a5145;white-space:nowrap}
+#ask .tkr.out{opacity:.55}#ask .tkr.out code{text-decoration:line-through}
+#ask .tkerr{color:var(--rust-ink);font-weight:600;margin-top:4px}

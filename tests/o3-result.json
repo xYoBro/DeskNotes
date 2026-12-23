@@ -1,0 +1,276 @@
+{
+ "chromium": {
+  "esc": {
+   "time cursor": [
+    "tc-end",
+    "tc-start",
+    "today+sel",
+    "rest"
+   ],
+   "open card": [
+    "ed-i",
+    "ed-n",
+    "today+sel",
+    "rest"
+   ],
+   "drawer": [
+    "drawer+sel+tag",
+    "drawer",
+    "rest"
+   ],
+   "slash from a place": [
+    "drawer+find",
+    "drawer",
+    "today+sel",
+    "rest"
+   ],
+   "command line": [
+    "cmd",
+    "rest"
+   ]
+  },
+  "vim": {},
+  "ok": {
+   "escTime": true,
+   "escCard": true,
+   "escDrawer": true,
+   "slashDrawer": true,
+   "noLeaderSlash": true,
+   "leadLit": true,
+   "escCmd": true,
+   "pending": true,
+   "mStrip": true,
+   "whichKey": true,
+   "repTok": true,
+   "leaderFromCard": true,
+   "vim dw": true,
+   "vim undo": true,
+   "vim redo": true,
+   "vim cw+.": true,
+   "vim 3x": true,
+   "vim d$": true,
+   "vim D": true,
+   "vim x$": true,
+   "vim yyp": true,
+   "vim 2dd": true,
+   "vim dd.": true,
+   "vim J": true,
+   "vim ~": true,
+   "vim r": true,
+   "vim f;": true,
+   "vim t,": true,
+   "vim t": true,
+   "vim ciw": true,
+   "vim daw": true,
+   "vim search": true,
+   "vim n": true,
+   "vim A": true,
+   "vim o": true,
+   "vim O": true,
+   "vim e": true,
+   "vim 3l count": true,
+   "vim b": true,
+   "vim cc": true,
+   "vim p char": true,
+   "vim s": true,
+   "vim ^": true,
+   "vim dj": true,
+   "vim I": true,
+   "vim X": true,
+   "vim title": true,
+   "vim ggdd": true,
+   "vim j count": true,
+   "helpOverCard": true,
+   "cardClosed": true,
+   "nowTicks": true,
+   "helpKeymap": true,
+   "noStale": true,
+   "barKeys": true,
+   "noLookText": true
+  },
+  "e4": [
+   "drawer+find",
+   "drawer",
+   "today+sel",
+   "rest"
+  ],
+  "lead": {
+   "on": true,
+   "n": 10
+  },
+  "pendTok": "d…",
+  "afterPend": "today+sel",
+  "pendM": [
+   "3m…",
+   true,
+   "m0Priority1Today2Tomorrow3Wed 184Thu 195Fri 206Later7Someday"
+  ],
+  "repTok": ". = m2",
+  "leaderFromCard": "pile",
+  "helpOverCard": [
+   true,
+   true
+  ],
+  "now": [
+   420,
+   423.3333333333333
+  ],
+  "help": {
+   "missing": [],
+   "stale": [],
+   "bar": [
+    "0",
+    "1",
+    "c",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "/",
+    "r"
+   ]
+  },
+  "errs": [],
+  "pass": true,
+  "failed": []
+ },
+ "webkit": {
+  "esc": {
+   "time cursor": [
+    "tc-end",
+    "tc-start",
+    "today+sel",
+    "rest"
+   ],
+   "open card": [
+    "ed-i",
+    "ed-n",
+    "today+sel",
+    "rest"
+   ],
+   "drawer": [
+    "drawer+sel+tag",
+    "drawer",
+    "rest"
+   ],
+   "slash from a place": [
+    "drawer+find",
+    "drawer",
+    "today+sel",
+    "rest"
+   ],
+   "command line": [
+    "cmd",
+    "rest"
+   ]
+  },
+  "vim": {},
+  "ok": {
+   "escTime": true,
+   "escCard": true,
+   "escDrawer": true,
+   "slashDrawer": true,
+   "noLeaderSlash": true,
+   "leadLit": true,
+   "escCmd": true,
+   "pending": true,
+   "mStrip": true,
+   "whichKey": true,
+   "repTok": true,
+   "leaderFromCard": true,
+   "vim dw": true,
+   "vim undo": true,
+   "vim redo": true,
+   "vim cw+.": true,
+   "vim 3x": true,
+   "vim d$": true,
+   "vim D": true,
+   "vim x$": true,
+   "vim yyp": true,
+   "vim 2dd": true,
+   "vim dd.": true,
+   "vim J": true,
+   "vim ~": true,
+   "vim r": true,
+   "vim f;": true,
+   "vim t,": true,
+   "vim t": true,
+   "vim ciw": true,
+   "vim daw": true,
+   "vim search": true,
+   "vim n": true,
+   "vim A": true,
+   "vim o": true,
+   "vim O": true,
+   "vim e": true,
+   "vim 3l count": true,
+   "vim b": true,
+   "vim cc": true,
+   "vim p char": true,
+   "vim s": true,
+   "vim ^": true,
+   "vim dj": true,
+   "vim I": true,
+   "vim X": true,
+   "vim title": true,
+   "vim ggdd": true,
+   "vim j count": true,
+   "helpOverCard": true,
+   "cardClosed": true,
+   "nowTicks": true,
+   "helpKeymap": true,
+   "noStale": true,
+   "barKeys": true,
+   "noLookText": true
+  },
+  "e4": [
+   "drawer+find",
+   "drawer",
+   "today+sel",
+   "rest"
+  ],
+  "lead": {
+   "on": true,
+   "n": 10
+  },
+  "pendTok": "d…",
+  "afterPend": "today+sel",
+  "pendM": [
+   "3m…",
+   true,
+   "m0Priority1Today2Tomorrow3Wed 184Thu 195Fri 206Later7Someday"
+  ],
+  "repTok": ". = m2",
+  "leaderFromCard": "pile",
+  "helpOverCard": [
+   true,
+   true
+  ],
+  "now": [
+   420,
+   423.3333333333333
+  ],
+  "help": {
+   "missing": [],
+   "stale": [],
+   "bar": [
+    "0",
+    "1",
+    "c",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "/",
+    "r"
+   ]
+  },
+  "errs": [],
+  "pass": true,
+  "failed": []
+ }
+}

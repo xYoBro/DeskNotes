@@ -1,0 +1,12 @@
+[
+ {
+  "id": "newfrom",
+  "g": "Commands",
+  "k": ":template",
+  "d": "a new note from a template: your #template notes, the last used first (j k or 1–9, then ↵), and the note you are on, last. On a template, yy p does the same at once. The copy takes the text (fields, headings, lines, a checklist unticked), not times or history; its title is the template's name and today's date, ready to type over",
+  "c": "template",
+  "h": "a new note from a template",
+  "ed": 1,
+  "after": "takein"
+ }
+]

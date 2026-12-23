@@ -1,0 +1,14 @@
+{
+ "chromium": {
+  "states": 78,
+  "bad": 0,
+  "detail": [],
+  "overlay": []
+ },
+ "webkit": {
+  "states": 78,
+  "bad": 0,
+  "detail": [],
+  "overlay": []
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "chromium": {
+  "ok": {
+   "moves": true,
+   "insertHint": true,
+   "wkShowsM": true,
+   "help": true
+  },
+  "WANT": {
+   "0": "desk",
+   "1": "today",
+   "2": "d1",
+   "3": "d2",
+   "4": "d3",
+   "5": "d4",
+   "6": "later",
+   "7": "someday"
+  },
+  "bad": [],
+  "runs": 320,
+  "ins": {
+   "vins": true,
+   "eh": "block",
+   "ehT": "Esc →"
+  },
+  "nor": "none",
+  "wk": "Space0–7placescweeknnew cardttimeTgive timesudueedonewwaiting onllinksrreviewm 0–7movedtoss⌘Kcapture?help",
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "ok": {
+   "moves": true,
+   "insertHint": true,
+   "wkShowsM": true,
+   "help": true
+  },
+  "WANT": {
+   "0": "desk",
+   "1": "today",
+   "2": "d1",
+   "3": "d2",
+   "4": "d3",
+   "5": "d4",
+   "6": "later",
+   "7": "someday"
+  },
+  "bad": [],
+  "runs": 320,
+  "ins": {
+   "vins": true,
+   "eh": "block",
+   "ehT": "Esc →"
+  },
+  "nor": "none",
+  "wk": "Space0–7placescweeknnew cardttimeTgive timesudueedonewwaiting onllinksrreviewm 0–7movedtoss⌘Kcapture?help",
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

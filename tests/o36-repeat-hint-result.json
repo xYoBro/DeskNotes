@@ -1,0 +1,80 @@
+{
+ "chromium": {
+  "ok": {
+   "noHintBeforeAnyAction": true,
+   "m7ShowsTheHint": true,
+   "dotRepeatsIt": true,
+   "stillThereAt2s": true,
+   "goneAfter4s": true,
+   "dotStillWorksUnseen": true,
+   "dotBringsItBack": true,
+   "andItStaysFor4sAgain": true,
+   "thenLeavesAgain": true,
+   "hiddenInAnOpenCard": true,
+   "hiddenInNormalToo": true,
+   "backWhenTheCardCloses": true,
+   "dotStillRepeatsAfterTheCard": true,
+   "hiddenWhileHinting": true,
+   "backAfterHints": true,
+   "hiddenInTheTimeCursor": true,
+   "backAfterTheTimeCursor": true,
+   "hiddenUnderAQuestion": true,
+   "backAfterTheQuestion": true,
+   "weekForgetsIt": true,
+   "dotInTheWeekChangesNothing": true,
+   "theWeeksOwnActionShowsIt": true,
+   "leavingTheWeekForgetsIt": true,
+   "reviewForgetsIt": true,
+   "dotInReviewChangesNothing": true,
+   "reviewsOwnActionShowsIt": true,
+   "leavingReviewForgetsIt": true,
+   "ddShowsIt": true,
+   "placeChangeStillForgets": true
+  },
+  "info": {
+   "editorOpen": true
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "ok": {
+   "noHintBeforeAnyAction": true,
+   "m7ShowsTheHint": true,
+   "dotRepeatsIt": true,
+   "stillThereAt2s": true,
+   "goneAfter4s": true,
+   "dotStillWorksUnseen": true,
+   "dotBringsItBack": true,
+   "andItStaysFor4sAgain": true,
+   "thenLeavesAgain": true,
+   "hiddenInAnOpenCard": true,
+   "hiddenInNormalToo": true,
+   "backWhenTheCardCloses": true,
+   "dotStillRepeatsAfterTheCard": true,
+   "hiddenWhileHinting": true,
+   "backAfterHints": true,
+   "hiddenInTheTimeCursor": true,
+   "backAfterTheTimeCursor": true,
+   "hiddenUnderAQuestion": true,
+   "backAfterTheQuestion": true,
+   "weekForgetsIt": true,
+   "dotInTheWeekChangesNothing": true,
+   "theWeeksOwnActionShowsIt": true,
+   "leavingTheWeekForgetsIt": true,
+   "reviewForgetsIt": true,
+   "dotInReviewChangesNothing": true,
+   "reviewsOwnActionShowsIt": true,
+   "leavingReviewForgetsIt": true,
+   "ddShowsIt": true,
+   "placeChangeStillForgets": true
+  },
+  "info": {
+   "editorOpen": true
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

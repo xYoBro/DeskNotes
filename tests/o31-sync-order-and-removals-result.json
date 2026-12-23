@@ -1,0 +1,148 @@
+{
+ "chromium": {
+  "ok": {
+   "eachMessageCarriesTheNote": true,
+   "homeTakesV3": true,
+   "theOlderMessageChangesNothing": true,
+   "theLineDoesNotSayUpdated": true,
+   "repeatsChangeNothing": true,
+   "bothDesksAgreeOnV3": true,
+   "nothingMoreIsSentAboutIt": true,
+   "newestFirstThenTheRest": true,
+   "anOldExportAfterANewerMessage": true,
+   "noNoteEverGoesBack": true,
+   "threeDesksSettle": true,
+   "everyNoteAtItsLatestRevision": true,
+   "noNoteWentBackWhileSettling": true,
+   "homeHasTheEvents": true,
+   "workDroppedThem": true,
+   "workKeptARecord": true,
+   "workDoesNotTakeItBack": true,
+   "theMessageCarriesTheRecords": true,
+   "homeLosesTheOneWithNoNotes": true,
+   "homeKeepsTheOneWithHisNotesMarkedRemoved": true,
+   "theLineNamesIt": true,
+   "noResurrection": true,
+   "workHoldsHomesNotesOnTheRemovedEvent": true,
+   "andThenBothAreQuiet": true,
+   "aThirdDeskNeverGetsIt": true,
+   "undoBringsItBackWithNoRecord": true,
+   "aReAddedEventComesThrough": true,
+   "theMessageIsJustTheNewCard": true,
+   "theLineNamesWhatIsComing": true,
+   "theNamesAreRealNotes": true,
+   "andThenRHasThemAll": true,
+   "aLateMessageKeepsTheNewerRecord": true,
+   "anOlderMessageStillImports": true
+  },
+  "info": {
+   "afterX": "Imported: 0 added · 0 updated · 1 skipped · u undoes · Work has everything you have",
+   "random": {
+    "steps": 140,
+    "delivered": 76,
+    "dropped": 13,
+    "dup": 30,
+    "inboxLeft": [
+     5,
+     15,
+     11
+    ]
+   },
+   "settledAfter": 1,
+   "workNote": "Imported: 0 added · 0 updated · 3 skipped · u undoes · Home2 has everything you have · it holds 1 you do not (“Team lunch”): your next message asks for them",
+   "home": "Dentist,Sync call*",
+   "homeNote": "Imported: 0 added · 0 updated · 0 skipped · removed from the calendar: Team lunch, Sync call · u undoes · Work2 has everything you have",
+   "work": {
+    "n": "dial-in is on the invite",
+    "removed": true
+   },
+   "undo": {
+    "cards": "Review,Standup",
+    "gone": 0
+   },
+   "readd": "Imported: 1 added · 0 updated · 0 skipped · u undoes · Work2 has everything you have",
+   "line": "Imported: 1 added · 0 updated · 0 skipped · u undoes · Papa has everything you have · it holds 4 you do not (“Taxes 2026”, “Passport renewal”, “Roof quote” and 1 more): your next message asks for them",
+   "ord": {
+    "ord": "2026-11-17 09:00#00000002",
+    "n": 2
+   },
+   "old": "Imported: 1 added · 0 updated · 0 skipped · u undoes · Old lacks 3 of your cards (“Late note”, “Later note”, “Old card”) · Space s sends them"
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "ok": {
+   "eachMessageCarriesTheNote": true,
+   "homeTakesV3": true,
+   "theOlderMessageChangesNothing": true,
+   "theLineDoesNotSayUpdated": true,
+   "repeatsChangeNothing": true,
+   "bothDesksAgreeOnV3": true,
+   "nothingMoreIsSentAboutIt": true,
+   "newestFirstThenTheRest": true,
+   "anOldExportAfterANewerMessage": true,
+   "noNoteEverGoesBack": true,
+   "threeDesksSettle": true,
+   "everyNoteAtItsLatestRevision": true,
+   "noNoteWentBackWhileSettling": true,
+   "homeHasTheEvents": true,
+   "workDroppedThem": true,
+   "workKeptARecord": true,
+   "workDoesNotTakeItBack": true,
+   "theMessageCarriesTheRecords": true,
+   "homeLosesTheOneWithNoNotes": true,
+   "homeKeepsTheOneWithHisNotesMarkedRemoved": true,
+   "theLineNamesIt": true,
+   "noResurrection": true,
+   "workHoldsHomesNotesOnTheRemovedEvent": true,
+   "andThenBothAreQuiet": true,
+   "aThirdDeskNeverGetsIt": true,
+   "undoBringsItBackWithNoRecord": true,
+   "aReAddedEventComesThrough": true,
+   "theMessageIsJustTheNewCard": true,
+   "theLineNamesWhatIsComing": true,
+   "theNamesAreRealNotes": true,
+   "andThenRHasThemAll": true,
+   "aLateMessageKeepsTheNewerRecord": true,
+   "anOlderMessageStillImports": true
+  },
+  "info": {
+   "afterX": "Imported: 0 added · 0 updated · 1 skipped · u undoes · Work has everything you have",
+   "random": {
+    "steps": 140,
+    "delivered": 76,
+    "dropped": 13,
+    "dup": 30,
+    "inboxLeft": [
+     5,
+     15,
+     11
+    ]
+   },
+   "settledAfter": 1,
+   "workNote": "Imported: 0 added · 0 updated · 3 skipped · u undoes · Home2 has everything you have · it holds 1 you do not (“Team lunch”): your next message asks for them",
+   "home": "Dentist,Sync call*",
+   "homeNote": "Imported: 0 added · 0 updated · 0 skipped · removed from the calendar: Team lunch, Sync call · u undoes · Work2 has everything you have",
+   "work": {
+    "n": "dial-in is on the invite",
+    "removed": true
+   },
+   "undo": {
+    "cards": "Review,Standup",
+    "gone": 0
+   },
+   "readd": "Imported: 1 added · 0 updated · 0 skipped · u undoes · Work2 has everything you have",
+   "line": "Imported: 1 added · 0 updated · 0 skipped · u undoes · Papa has everything you have · it holds 4 you do not (“Taxes 2026”, “Passport renewal”, “Roof quote” and 1 more): your next message asks for them",
+   "ord": {
+    "ord": "2026-11-17 09:00#00000002",
+    "n": 2
+   },
+   "old": "Imported: 1 added · 0 updated · 0 skipped · u undoes · Old lacks 3 of your cards (“Late note”, “Later note”, “Old card”) · Space s sends them"
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

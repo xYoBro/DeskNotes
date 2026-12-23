@@ -1,0 +1,122 @@
+{
+ "webkit": {
+  "bad": [],
+  "ok": {
+   "keys": true,
+   "noBad": true,
+   "states": true,
+   "lightAtRest": true,
+   "solidWhileSpace": true,
+   "barNav": true
+  },
+  "info": {
+   "restAlpha": [
+    "0.12/0.32",
+    "0.07/0.2",
+    "0.1/0.3"
+   ]
+  },
+  "minContrast": 4.88,
+  "barNav": {
+   "b0": {
+    "f": 1,
+    "g": "today",
+    "mode": "today",
+    "pile": "today"
+   },
+   "b1": {
+    "f": 2,
+    "g": "d1",
+    "mode": "today",
+    "pile": "today"
+   },
+   "b2": {
+    "f": 2,
+    "g": "d1",
+    "mode": "today",
+    "pile": "today"
+   },
+   "b3": {
+    "f": null,
+    "g": null,
+    "mode": "pile",
+    "pile": "d1"
+   },
+   "b4": {
+    "f": 2,
+    "g": "d1",
+    "mode": "pile",
+    "pile": "d1"
+   },
+   "b5": {
+    "f": null,
+    "g": null,
+    "mode": "pile",
+    "pile": "d1"
+   }
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "chromium": {
+  "bad": [],
+  "ok": {
+   "keys": true,
+   "noBad": true,
+   "states": true,
+   "lightAtRest": true,
+   "solidWhileSpace": true,
+   "barNav": true
+  },
+  "info": {
+   "restAlpha": [
+    "0.12/0.32",
+    "0.07/0.2",
+    "0.1/0.3"
+   ]
+  },
+  "minContrast": 4.88,
+  "barNav": {
+   "b0": {
+    "f": 1,
+    "g": "today",
+    "mode": "today",
+    "pile": "today"
+   },
+   "b1": {
+    "f": 2,
+    "g": "d1",
+    "mode": "today",
+    "pile": "today"
+   },
+   "b2": {
+    "f": 2,
+    "g": "d1",
+    "mode": "today",
+    "pile": "today"
+   },
+   "b3": {
+    "f": null,
+    "g": null,
+    "mode": "pile",
+    "pile": "d1"
+   },
+   "b4": {
+    "f": 2,
+    "g": "d1",
+    "mode": "pile",
+    "pile": "d1"
+   },
+   "b5": {
+    "f": null,
+    "g": null,
+    "mode": "pile",
+    "pile": "d1"
+   }
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}

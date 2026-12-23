@@ -1,0 +1,28 @@
+/* Nov 29: the sheet, a state note's fields at a glance, at the top of the rail */
+#conn .sheet-v{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(60,44,24,.14)}
+#conn .shh{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:6px}
+#conn .shh h3{margin:0}
+#conn .shh h3 span{margin-left:6px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--rust-ink)}
+#conn .shn{display:block;border:0;background:none;padding:4px 0 2px;margin:4px 0 2px;cursor:pointer;color:var(--ink);font:400 max(18px,var(--f11))/1.15 var(--serif);text-align:left}
+#conn .shn:hover{text-decoration:underline}
+#conn .sheet-v h4{margin:8px 0 3px;font:500 max(11px,var(--f11))/1 var(--sans);color:var(--pencil)}
+#conn .shg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px}
+#conn .sht,#conn .shr{border:0;border-radius:6px;background:rgba(60,44,24,.05);cursor:pointer;color:var(--ink);text-align:left;font:inherit;border-left:3px solid transparent}
+#conn .sht{display:flex;flex-direction:column;padding:4px 6px 5px;min-width:0}
+#conn .sht i,#conn .shr i{font:500 max(11px,var(--f11))/1.2 var(--sans);font-style:normal;color:var(--pencil);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#conn .sht b{font:400 max(20px,var(--f11))/1.1 var(--serif);font-variant-numeric:tabular-nums}
+#conn .sht em,#conn .shr em{font:italic 500 max(11px,var(--f11))/1.2 var(--sans);color:var(--rust-ink)}
+#conn .shr{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:8px;width:100%;padding:4px 7px;margin:0 0 3px}
+#conn .shr i em{margin-left:6px}
+#conn .shr b{font:400 max(17px,var(--f11))/1.2 var(--serif);font-variant-numeric:tabular-nums;text-align:right;word-break:break-word}
+#conn .nil b{color:var(--pencil)}
+#conn .shr:not(.m) b{max-width:150px}
+#conn .shr.w{grid-template-columns:1fr}#conn .shr.w b{text-align:left;max-width:none;margin-top:1px}#conn .shr.w i{white-space:normal}   /* a long value (Dana at Ortiz Build) goes under its name, so neither is cut */
+#conn .shr .bar{grid-column:1/-1;display:block;height:3px;margin-top:3px;border-radius:2px;background:rgba(60,44,24,.12)}
+#conn .shr .bar span{display:block;height:100%;border-radius:2px;background:var(--ink);opacity:.55}
+#conn .chg{border-left-color:var(--rust-ink);background:rgba(143,63,32,.07)}
+#conn .chg .bar span{background:var(--rust-ink);opacity:.8}
+#conn .sht:hover,#conn .shr:hover,#conn .sht:focus-visible,#conn .shr:focus-visible{background:rgba(60,44,24,.12);outline:none}
+#conn .now{animation:shnow 1.6s ease-out}
+@keyframes shnow{0%{background:rgba(143,63,32,.32)}100%{background:rgba(143,63,32,.07)}}
+@media (prefers-reduced-motion: reduce){#conn .now{animation:none}}

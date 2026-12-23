@@ -1,0 +1,704 @@
+{
+ "chromium": {
+  "bn": {
+   "_type": "BrowserContext",
+   "_guid": "browser-context@3bbc0010dfa3a60f9c84234b26f8869d"
+  },
+  "now": 1050,
+  "K": 191,
+  "ok": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T3b": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true
+  },
+  "allOk": true,
+  "fin": {
+   "lost": 0,
+   "fails": 0,
+   "modelFails": 0,
+   "linkFails": 0
+  },
+  "errs": [],
+  "res": {
+   "T1": {
+    "keys": "␣1 m2 m0 m7 dd m2 m7 dd ␣w \"Sam\" ↵ m0 j ↵",
+    "K": 27,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Water the plants",
+     "cur": "Water the plants",
+     "desk": [
+      "Tax form",
+      "Call the bank about the fee",
+      "Call plumber about the leak"
+     ],
+     "primary": "Call plumber about the leak",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Water the plants",
+      "Car insurance",
+      "Draft trip costs",
+      "Renew library card",
+      "Trail map"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "okPassport": true,
+    "okPlumber": true,
+    "okMia": true,
+    "okSki": true,
+    "okDentist": true,
+    "okArticle": true,
+    "okRaffle": true,
+    "okSam": true,
+    "okBank": true,
+    "okCarBack": true,
+    "okSelWater": true
+   },
+   "T2": {
+    "keys": "2l ␣t 9 ↵ 60 ↵ 2h ␣t ↵ ↵ l ␣t 13 ↵ 30 ↵",
+    "K": 24,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Trail map",
+     "cur": "Trail map",
+     "desk": [
+      "Tax form",
+      "Call the bank about the fee",
+      "Call plumber about the leak"
+     ],
+     "primary": "Call plumber about the leak",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "a": [
+     540,
+     600
+    ],
+    "b": [
+     495,
+     510
+    ],
+    "c": [
+     780,
+     810
+    ],
+    "okTrip": true,
+    "okWater": true,
+    "okLib": true,
+    "okNoCursor": true
+   },
+   "T3": {
+    "keys": "␣0 ␣e l ↵ \"fee_refunded_$35\" Esc ␣e",
+    "K": 26,
+    "s": {
+     "mode": "rest",
+     "pile": null,
+     "zone": "pal",
+     "sel": null,
+     "cur": "Tax form",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "okPlumber": true,
+    "okBank": true,
+    "okNote": true,
+    "okClosed": true
+   },
+   "T3b": {
+    "keys": "⌘K \"Buy_filters\" ↵",
+    "K": 15,
+    "s": {
+     "mode": "rest",
+     "pile": null,
+     "zone": "pal",
+     "sel": null,
+     "cur": "Tax form",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "okToday": true,
+    "okClosed": true,
+    "okDesk": true,
+    "okStayed": true
+   },
+   "T4": {
+    "keys": "/ \"garden\" ↵ 3j ↵",
+    "K": 11,
+    "s": {
+     "mode": "drawer",
+     "pile": null,
+     "zone": "pal",
+     "sel": "Raised bd quote",
+     "cur": null,
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": {
+      "t": "Raised bd quote",
+      "m": "i",
+      "title": "Raised bd quote",
+      "notes": "#garden\n"
+     },
+     "tc": null,
+     "ask": null
+    },
+    "okOpen": true,
+    "okInsert": true
+   },
+   "T5": {
+    "keys": "Esc gg w a e Esc G i \"Ask_Lee_by_Fri\" Esc",
+    "K": 28,
+    "s": {
+     "mode": "drawer",
+     "pile": null,
+     "zone": "pal",
+     "sel": "Raised bed quote",
+     "cur": null,
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": {
+      "t": "Raised bed quote",
+      "m": "n",
+      "title": "Raised bed quote",
+      "notes": "#garden\nAsk Lee by Fri"
+     },
+     "tc": null,
+     "ask": null
+    },
+    "okTitle": true,
+    "okLine": true,
+    "okNormal": true
+   },
+   "T6": {
+    "keys": "o [[ \"budg\" ↵ Esc Esc ␣1",
+    "K": 12,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Quote from Sam for the deck",
+     "cur": "Quote from Sam for the deck",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "notes": "#garden\nAsk Lee by Fri\n[[Garden budget]]",
+    "okLink": true,
+    "okLine": true,
+    "okToday": true
+   },
+   "T7": {
+    "keys": "␣1 j gg ␣e . w m2 k 2l m6 ␣r h l l h",
+    "K": 22,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Quote from Sam for the deck",
+     "cur": "Quote from Sam for the deck",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "W": {
+     "Water the plants": "done",
+     "Draft trip costs": "done",
+     "Renew library card": "d1",
+     "Trail map": "later",
+     "Boiler service": "d1",
+     "Learn three knots": "someday",
+     "Return the drill": "later",
+     "Bird feeder": "d1"
+    },
+    "okDone": true,
+    "okLib": true,
+    "okTrail": true,
+    "rv": [
+     {
+      "t": "Boiler service",
+      "out": "plan",
+      "g": "d1",
+      "g0": "later"
+     },
+     {
+      "t": "Learn three knots",
+      "out": "keep",
+      "g": "someday",
+      "g0": "someday"
+     },
+     {
+      "t": "Return the drill",
+      "out": "keep",
+      "g": "later",
+      "g0": "later"
+     },
+     {
+      "t": "Bird feeder",
+      "out": "plan",
+      "g": "d1",
+      "g0": "someday"
+     }
+    ],
+    "okReview": true,
+    "okBack": true
+   },
+   "T8": {
+    "keys": "␣6 j j m7 j dd j j j G ␣7 5j C-d m6 dd G",
+    "K": 26,
+    "s": {
+     "mode": "pile",
+     "pile": "someday",
+     "zone": "pal",
+     "sel": "Learn three knots",
+     "cur": "Learn three knots",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "look0": {
+     "later": true,
+     "someday": true
+    },
+    "look": {
+     "later": false,
+     "someday": false
+    },
+    "okLook": true
+   }
+  }
+ },
+ "webkit": {
+  "bn": {
+   "_type": "BrowserContext",
+   "_guid": "browser-context@2786ff72f3c46ff46db2d4b3bafcabad"
+  },
+  "now": 1050,
+  "K": 191,
+  "ok": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T3b": true,
+   "T4": true,
+   "T5": true,
+   "T6": true,
+   "T7": true,
+   "T8": true
+  },
+  "allOk": true,
+  "fin": {
+   "lost": 0,
+   "fails": 0,
+   "modelFails": 0,
+   "linkFails": 0
+  },
+  "errs": [],
+  "res": {
+   "T1": {
+    "keys": "␣1 m2 m0 m7 dd m2 m7 dd ␣w \"Sam\" ↵ m0 j ↵",
+    "K": 27,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Water the plants",
+     "cur": "Water the plants",
+     "desk": [
+      "Tax form",
+      "Call the bank about the fee",
+      "Call plumber about the leak"
+     ],
+     "primary": "Call plumber about the leak",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Water the plants",
+      "Car insurance",
+      "Draft trip costs",
+      "Renew library card",
+      "Trail map"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "okPassport": true,
+    "okPlumber": true,
+    "okMia": true,
+    "okSki": true,
+    "okDentist": true,
+    "okArticle": true,
+    "okRaffle": true,
+    "okSam": true,
+    "okBank": true,
+    "okCarBack": true,
+    "okSelWater": true
+   },
+   "T2": {
+    "keys": "2l ␣t 9 ↵ 60 ↵ 2h ␣t ↵ ↵ l ␣t 13 ↵ 30 ↵",
+    "K": 24,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Trail map",
+     "cur": "Trail map",
+     "desk": [
+      "Tax form",
+      "Call the bank about the fee",
+      "Call plumber about the leak"
+     ],
+     "primary": "Call plumber about the leak",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "a": [
+     540,
+     600
+    ],
+    "b": [
+     495,
+     510
+    ],
+    "c": [
+     780,
+     810
+    ],
+    "okTrip": true,
+    "okWater": true,
+    "okLib": true,
+    "okNoCursor": true
+   },
+   "T3": {
+    "keys": "␣0 ␣e l ↵ \"fee_refunded_$35\" Esc ␣e",
+    "K": 26,
+    "s": {
+     "mode": "rest",
+     "pile": null,
+     "zone": "pal",
+     "sel": null,
+     "cur": "Tax form",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "okPlumber": true,
+    "okBank": true,
+    "okNote": true,
+    "okClosed": true
+   },
+   "T3b": {
+    "keys": "⌘K \"Buy_filters\" ↵",
+    "K": 15,
+    "s": {
+     "mode": "rest",
+     "pile": null,
+     "zone": "pal",
+     "sel": null,
+     "cur": "Tax form",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "okToday": true,
+    "okClosed": true,
+    "okDesk": true,
+    "okStayed": true
+   },
+   "T4": {
+    "keys": "/ \"garden\" ↵ 3j ↵",
+    "K": 11,
+    "s": {
+     "mode": "drawer",
+     "pile": null,
+     "zone": "pal",
+     "sel": "Raised bd quote",
+     "cur": null,
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": {
+      "t": "Raised bd quote",
+      "m": "i",
+      "title": "Raised bd quote",
+      "notes": "#garden\n"
+     },
+     "tc": null,
+     "ask": null
+    },
+    "okOpen": true,
+    "okInsert": true
+   },
+   "T5": {
+    "keys": "Esc gg w a e Esc G i \"Ask_Lee_by_Fri\" Esc",
+    "K": 28,
+    "s": {
+     "mode": "drawer",
+     "pile": null,
+     "zone": "pal",
+     "sel": "Raised bed quote",
+     "cur": null,
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": {
+      "t": "Raised bed quote",
+      "m": "n",
+      "title": "Raised bed quote",
+      "notes": "#garden\nAsk Lee by Fri"
+     },
+     "tc": null,
+     "ask": null
+    },
+    "okTitle": true,
+    "okLine": true,
+    "okNormal": true
+   },
+   "T6": {
+    "keys": "o [[ \"budg\" ↵ Esc Esc ␣1",
+    "K": 12,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Quote from Sam for the deck",
+     "cur": "Quote from Sam for the deck",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Trail map",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "notes": "#garden\nAsk Lee by Fri\n[[Garden budget]]",
+    "okLink": true,
+    "okLine": true,
+    "okToday": true
+   },
+   "T7": {
+    "keys": "␣1 j gg ␣e . w m2 k 2l m6 ␣r h l l h",
+    "K": 22,
+    "s": {
+     "mode": "today",
+     "pile": "today",
+     "zone": "pal",
+     "sel": "Quote from Sam for the deck",
+     "cur": "Quote from Sam for the deck",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "W": {
+     "Water the plants": "done",
+     "Draft trip costs": "done",
+     "Renew library card": "d1",
+     "Trail map": "later",
+     "Boiler service": "d1",
+     "Learn three knots": "someday",
+     "Return the drill": "later",
+     "Bird feeder": "d1"
+    },
+    "okDone": true,
+    "okLib": true,
+    "okTrail": true,
+    "rv": [
+     {
+      "t": "Boiler service",
+      "out": "plan",
+      "g": "d1",
+      "g0": "later"
+     },
+     {
+      "t": "Learn three knots",
+      "out": "keep",
+      "g": "someday",
+      "g0": "someday"
+     },
+     {
+      "t": "Return the drill",
+      "out": "keep",
+      "g": "later",
+      "g0": "later"
+     },
+     {
+      "t": "Bird feeder",
+      "out": "plan",
+      "g": "d1",
+      "g0": "someday"
+     }
+    ],
+    "okReview": true,
+    "okBack": true
+   },
+   "T8": {
+    "keys": "␣6 j j m7 j dd j j j G ␣7 5j C-d m6 dd G",
+    "K": 26,
+    "s": {
+     "mode": "pile",
+     "pile": "someday",
+     "zone": "pal",
+     "sel": "Learn three knots",
+     "cur": "Learn three knots",
+     "desk": [
+      "Tax form"
+     ],
+     "primary": "Tax form",
+     "loose": [
+      "Quote from Sam for the deck",
+      "Car insurance",
+      "Buy filters"
+     ],
+     "ed": null,
+     "tc": null,
+     "ask": null
+    },
+    "look0": {
+     "later": true,
+     "someday": true
+    },
+    "look": {
+     "later": false,
+     "someday": false
+    },
+    "okLook": true
+   }
+  }
+ }
+}

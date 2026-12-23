@@ -1,0 +1,22 @@
+[
+ {
+  "id": "brief",
+  "g": "Commands",
+  "k": ":ai",
+  "d": "hand the band to an AI, or anyone: copies it as plain text (its state notes, its next and last lines, what changed, its recent log) with how to answer in DeskNotes lines. The next time in a session, only what is new; again at once, the whole band. With an AI set (:ai http://… model), asks it instead",
+  "c": "ai",
+  "h": "hands the band to an AI",
+  "ed": 1,
+  "after": "sendall"
+ },
+ {
+  "id": "takein",
+  "g": "Commands",
+  "k": ":paste",
+  "d": "take an AI's answer back: paste it (⌘V), type or dictate; each line shows where it lands in the band's log, Shift-Enter adds a line and Enter files them all (u takes them back). Only what is inside a ```text block, when there is one; lines the log has are left out",
+  "c": "paste",
+  "h": "takes an answer into the log",
+  "ed": 1,
+  "after": "brief"
+ }
+]

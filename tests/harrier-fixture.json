@@ -1,0 +1,802 @@
+[
+ [
+  "Festival delivery decision",
+  "How should the touring theatre send its scenery to Harrier today? Name the exact services, total charge and best fallback.\nnext: confirm routing with the festival office"
+ ],
+ [
+  "Harrier Freight",
+  "[[Dispatch]]\n[[Rail desk]]\n[[Festival office]]\n[[Cost control]]\n[[Depot]]\n[[Contracts]]\n[[Theatre]]\n[[Transfer team]]\n[[Records]]"
+ ],
+ [
+  "Dispatch",
+  "[[Weekend shift]]\n[[Station codes proof]]\n[[Route sketch proof]]\n[[Weekend shift field notes]]\n[[Vehicle log proof]]\n[[Feeder sheet]]\n[[Dock board proof]]\n[[Dock board]]\n[[Route sketch handover]]\n[[Vehicle log]]\n[[Lift service]]\n[[Weekend shift handover]]\n[[Vehicle log handover]]\n[[Dock board handover]]\n[[Station codes]]\n[[Festival delivery decision]]\n[[Station codes handover]]\n[[Station codes field notes]]\n[[Route sketch]]\n[[Route sketch field notes]]\n[[Dock board field notes]]\n[[Vehicle log field notes]]\n[[Weekend shift proof]]"
+ ],
+ [
+  "Rail desk",
+  "[[Platform sign handover]]\n[[Track crew]]\n[[Service roster proof]]\n[[Carriage plan handover]]\n[[Track crew field notes]]\n[[Signal lamps field notes]]\n[[Track crew handover]]\n[[Service roster]]\n[[Service roster field notes]]\n[[Platform sign field notes]]\n[[Feeder sheet]]\n[[Signal lamps]]\n[[Carriage plan proof]]\n[[Carriage plan]]\n[[Signal lamps handover]]\n[[Onward board]]\n[[Signal lamps proof]]\n[[Track crew proof]]\n[[Service roster handover]]\n[[Platform sign proof]]\n[[Receipts]]\n[[Platform sign]]\n[[Carriage plan field notes]]"
+ ],
+ [
+  "Festival office",
+  "[[Box office handover]]\n[[Schools proof]]\n[[Tour times]]\n[[Tour times handover]]\n[[Tour times proof]]\n[[Schools handover]]\n[[Seat allocation proof]]\n[[Box office proof]]\n[[Box office]]\n[[Press itinerary]]\n[[Programmes field notes]]\n[[Delivery terms]]\n[[Seat allocation field notes]]\n[[Programmes handover]]\n[[Seat allocation]]\n[[Schools field notes]]\n[[Schools]]\n[[Tour times field notes]]\n[[Seat allocation handover]]\n[[Programmes proof]]\n[[Box office field notes]]\n[[Station codes]]\n[[Programmes]]"
+ ],
+ [
+  "Cost control",
+  "[[Grant forms field notes]]\n[[Refund desk field notes]]\n[[Invoices proof]]\n[[Mileage handover]]\n[[Refund desk]]\n[[Carrier tariffs]]\n[[Refund desk proof]]\n[[Invoices handover]]\n[[Mileage]]\n[[Mileage proof]]\n[[Invoices field notes]]\n[[Grant forms]]\n[[Invoices]]\n[[Refund desk handover]]\n[[Deposits field notes]]\n[[Deposits]]\n[[Grant forms proof]]\n[[Platform sign]]\n[[Grant forms handover]]\n[[Deposits handover]]\n[[Mileage field notes]]\n[[Deposits proof]]\n[[Handling charges]]"
+ ],
+ [
+  "Depot",
+  "[[Access list proof]]\n[[Access list field notes]]\n[[Access list handover]]\n[[Box office]]\n[[Bay signs field notes]]\n[[Scale check]]\n[[Bay signs handover]]\n[[Fuel card]]\n[[Access list]]\n[[Packing table]]\n[[Packing table proof]]\n[[Scale check field notes]]\n[[Packing table field notes]]\n[[Depot release]]\n[[Fuel card field notes]]\n[[Scale check proof]]\n[[Bay signs]]\n[[Bay signs proof]]\n[[Packing table handover]]\n[[Fuel card handover]]\n[[Fuel card proof]]"
+ ],
+ [
+  "Contracts",
+  "[[Cover letters field notes]]\n[[Claim register proof]]\n[[Cover letters proof]]\n[[Cover letters handover]]\n[[Handling charges]]\n[[Deposits]]\n[[Audit list proof]]\n[[Licence case field notes]]\n[[Audit list handover]]\n[[Claim register]]\n[[Licence case]]\n[[Carrier badges]]\n[[Carrier badges field notes]]\n[[Claim register handover]]\n[[Carrier badges handover]]\n[[Audit list]]\n[[Cover letters]]\n[[Claim register field notes]]\n[[Carrier badges proof]]\n[[Audit list field notes]]\n[[Licence case proof]]\n[[Licence case handover]]"
+ ],
+ [
+  "Theatre",
+  "[[Sound desk proof]]\n[[Lighting handover]]\n[[Stage doors field notes]]\n[[Lighting]]\n[[Prop labels]]\n[[Costumes field notes]]\n[[Stage doors proof]]\n[[Cast calls field notes]]\n[[Access list]]\n[[Sound desk handover]]\n[[Cast calls proof]]\n[[Costumes handover]]\n[[Cast calls]]\n[[Lighting proof]]\n[[Sound desk]]\n[[Costumes proof]]\n[[Stage doors]]\n[[Cast calls handover]]\n[[Lighting field notes]]\n[[Costumes]]\n[[Stage doors handover]]\n[[Sound desk field notes]]"
+ ],
+ [
+  "Transfer team",
+  "[[Lift service handover]]\n[[Loader roster proof]]\n[[Loader roster handover]]\n[[Ramp lights handover]]\n[[Cart wheels]]\n[[Station ramps field notes]]\n[[Loader roster]]\n[[Cart wheels proof]]\n[[Ramp lights proof]]\n[[Station ramps]]\n[[Station ramps proof]]\n[[Ramp lights]]\n[[Lift service field notes]]\n[[Lift service proof]]\n[[Express trial]]\n[[Lift service]]\n[[Cover letters]]\n[[Cart wheels field notes]]\n[[Cart wheels handover]]\n[[Station ramps handover]]\n[[Ramp lights field notes]]\n[[Loader roster field notes]]\n[[Handover rule]]"
+ ],
+ [
+  "Records",
+  "[[Lighting]]\n[[Press copies field notes]]\n[[Press copies handover]]\n[[Poster stock proof]]\n[[Toll copies proof]]\n[[Print ledger]]\n[[Press copies proof]]\n[[Poster stock]]\n[[Print ledger field notes]]\n[[Press copies]]\n[[Print ledger handover]]\n[[Receipts field notes]]\n[[Poster stock field notes]]\n[[Toll copies field notes]]\n[[Toll copies handover]]\n[[Toll copies]]\n[[Receipts proof]]\n[[Print ledger proof]]\n[[Poster stock handover]]\n[[Receipts handover]]\n[[Receipts]]"
+ ],
+ [
+  "Box office field notes",
+  "6 Dec · Ada took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Box office]] and [[Mileage]].\n#field"
+ ],
+ [
+  "Carrier badges handover",
+  "Mina handed the spare copy to Omar. Look at the studio drawer for F13.\nCompare [[Carrier badges field notes]] with [[Carrier badges]].\n#handover"
+ ],
+ [
+  "Fuel card proof",
+  "First print · Omar requested a blue margin for packet E15. Internal copy only.\nEntry for [[Fuel card]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Signal lamps",
+  "Sam left packet B17 at the studio drawer. Please get the signed receipt.\nSee [[Programmes]] for the handover.\n#archive"
+ ],
+ [
+  "Box office handover",
+  "Liv handed the spare copy to Ada. Look at the green cabinet for C14.\nCompare [[Box office field notes]] with [[Box office]].\n#handover"
+ ],
+ [
+  "Bay signs",
+  "Ed left packet E13 at the front office. Please photograph the original label.\nSee [[Cover letters]] for the handover.\n#archive"
+ ],
+ [
+  "Mileage",
+  "Mina left packet D15 at the issue counter. Please replace the faded label.\nSee [[Packing table]] for the handover.\n#archive"
+ ],
+ [
+  "Dock board field notes",
+  "7 Dec · Mina took notes during the open day. Still need to photograph the original label.\nFor [[Dock board]] and [[Service roster]].\n#field"
+ ],
+ [
+  "Carrier badges field notes",
+  "5 Dec · Omar took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Carrier badges]] and [[Lighting]].\n#field"
+ ],
+ [
+  "Route sketch proof",
+  "First print · Jo requested a blue margin for packet A13. Internal copy only.\nEntry for [[Route sketch]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Cast calls",
+  "Omar left packet G17 at the studio drawer. Please check the serials before printing.\nSee [[Cart wheels]] for the handover.\n#archive"
+ ],
+ [
+  "Cover letters handover",
+  "Pat handed the spare copy to Mara. Look at the studio drawer for F14.\nCompare [[Cover letters field notes]] with [[Cover letters]].\n#handover"
+ ],
+ [
+  "Grant forms handover",
+  "Liv handed the spare copy to Ben. Look at the green cabinet for D16.\nCompare [[Grant forms field notes]] with [[Grant forms]].\n#handover"
+ ],
+ [
+  "Refund desk handover",
+  "Omar handed the spare copy to Mina. Look at the green cabinet for D17.\nCompare [[Refund desk field notes]] with [[Refund desk]].\n#handover"
+ ],
+ [
+  "Invoices",
+  "Iris left packet D13 at the issue counter. Please check the spelling against the old register.\nSee [[Access list]] for the handover.\n#archive"
+ ],
+ [
+  "Carrier badges proof",
+  "First print · Omar requested a blue margin for packet F13. Internal copy only.\nEntry for [[Carrier badges]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Stage doors",
+  "Sam left packet G16 at the loft desk. Please photograph the original label.\nSee [[Ramp lights]] for the handover.\n#archive"
+ ],
+ [
+  "Print ledger handover",
+  "Ed handed the spare copy to Kai. Look at the front office for I17.\nCompare [[Print ledger field notes]] with [[Print ledger]].\n#handover"
+ ],
+ [
+  "Fuel card",
+  "Jo left packet E15 at the studio drawer. Please separate the original from the photocopy.\nSee [[Audit list]] for the handover.\n#archive"
+ ],
+ [
+  "Press copies field notes",
+  "5 Dec · Ada took notes during the open day. Still need to get the signed receipt.\nFor [[Press copies]] and [[Station codes]].\n#field"
+ ],
+ [
+  "Tour times",
+  "Ada left packet C16 at the loft desk. Please check the spelling against the old register.\nSee [[Refund desk]] for the handover.\n#archive"
+ ],
+ [
+  "Costumes",
+  "Ed left packet G13 at the loft desk. Please ask the conservator about the pencil annotations.\nSee [[Lift service]] for the handover.\n#archive"
+ ],
+ [
+  "Loader roster",
+  "Iris left packet H16 at the loft desk. Please confirm the box count.\nSee [[Print ledger]] for the handover.\n#archive"
+ ],
+ [
+  "Station ramps field notes",
+  "7 Dec · Sam took notes during the open day. Still need to check the spelling against the old register.\nFor [[Station ramps]] and [[Toll copies]].\n#field"
+ ],
+ [
+  "Fuel card handover",
+  "Jo handed the spare copy to Omar. Look at the studio drawer for E15.\nCompare [[Fuel card field notes]] with [[Fuel card]].\n#handover"
+ ],
+ [
+  "Licence case proof",
+  "First print · Jo requested a blue margin for packet F17. Internal copy only.\nEntry for [[Licence case]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Handling charges",
+  "Current handling fee per consignment at Mill £5, Port £16. Includes unloading. No other charges."
+ ],
+ [
+  "Platform sign proof",
+  "First print · Jo requested a blue margin for packet B14. Internal copy only.\nEntry for [[Platform sign]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Dock board",
+  "Mara left packet A15 at the studio drawer. Please photograph the original label.\nSee [[Service roster]] for the handover.\n#archive"
+ ],
+ [
+  "Handover rule",
+  "Signed 19 Dec. Minimum transfer at Mill 25 min, at Port 30 min. Exact minimum is valid. Replaces [[Express trial]]. No cross-hub transfers."
+ ],
+ [
+  "Carriage plan proof",
+  "First print · Liv requested a blue margin for packet B13. Internal copy only.\nEntry for [[Carriage plan]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Grant forms proof",
+  "First print · Ben requested a blue margin for packet D16. Internal copy only.\nEntry for [[Grant forms]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Cart wheels handover",
+  "Pat handed the spare copy to Kai. Look at the ticket booth for H13.\nCompare [[Cart wheels field notes]] with [[Cart wheels]].\n#handover"
+ ],
+ [
+  "Cart wheels field notes",
+  "5 Dec · Kai took notes during the open day. Still need to ask the conservator about the pencil annotations.\nFor [[Cart wheels]] and [[Receipts]].\n#field"
+ ],
+ [
+  "Express trial",
+  "October flyer. Mill transfers in 10 minutes. Trial schedule only."
+ ],
+ [
+  "Cover letters proof",
+  "First print · Mara requested a blue margin for packet F14. Internal copy only.\nEntry for [[Cover letters]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Loader roster field notes",
+  "8 Dec · Liv took notes during the open day. Still need to confirm the box count.\nFor [[Loader roster]] and [[Print ledger]].\n#field"
+ ],
+ [
+  "Route sketch field notes",
+  "5 Dec · Jo took notes during the open day. Still need to check the serials before printing.\nFor [[Route sketch]] and [[Platform sign]].\n#field"
+ ],
+ [
+  "Lighting handover",
+  "Pat handed the spare copy to Ed. Look at the green cabinet for G14.\nCompare [[Lighting field notes]] with [[Lighting]].\n#handover"
+ ],
+ [
+  "Signal lamps field notes",
+  "9 Dec · Ed took notes during the open day. Still need to get the signed receipt.\nFor [[Signal lamps]] and [[Programmes]].\n#field"
+ ],
+ [
+  "Audit list proof",
+  "First print · Liv requested a blue margin for packet F16. Internal copy only.\nEntry for [[Audit list]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Access list",
+  "Kai left packet E14 at the green cabinet. Please get the signed receipt.\nSee [[Claim register]] for the handover.\n#archive"
+ ],
+ [
+  "Refund desk field notes",
+  "9 Dec · Mina took notes during the open day. Still need to get the signed receipt.\nFor [[Refund desk]] and [[Bay signs]].\n#field"
+ ],
+ [
+  "Loader roster proof",
+  "First print · Liv requested a blue margin for packet H16. Internal copy only.\nEntry for [[Loader roster]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Schools",
+  "Lou left packet C17 at the ticket booth. Please ask the conservator about the pencil annotations.\nSee [[Invoices]] for the handover.\n#archive"
+ ],
+ [
+  "Invoices proof",
+  "First print · Ed requested a blue margin for packet D13. Internal copy only.\nEntry for [[Invoices]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Signal lamps handover",
+  "Sam handed the spare copy to Ed. Look at the studio drawer for B17.\nCompare [[Signal lamps field notes]] with [[Signal lamps]].\n#handover"
+ ],
+ [
+  "Station ramps handover",
+  "Lou handed the spare copy to Sam. Look at the front office for H15.\nCompare [[Station ramps field notes]] with [[Station ramps]].\n#handover"
+ ],
+ [
+  "Carriage plan field notes",
+  "5 Dec · Liv took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Carriage plan]] and [[Box office]].\n#field"
+ ],
+ [
+  "Weekend shift proof",
+  "First print · Mara requested a blue margin for packet A17. Internal copy only.\nEntry for [[Weekend shift]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Box office",
+  "Liv left packet C14 at the green cabinet. Please separate the original from the photocopy.\nSee [[Mileage]] for the handover.\n#archive"
+ ],
+ [
+  "Delivery terms",
+  "Signed 18 Dec. Choose one feeder and one onward service via the same hub. Lowest total fee wins, then earliest delivery. Arrive by 16:00 inclusive. Tell Nia by noon."
+ ],
+ [
+  "Poster stock",
+  "Mina left packet I15 at the loft desk. Please photograph the original label.\nSee [[Vehicle log]] for the handover.\n#archive"
+ ],
+ [
+  "Stage doors proof",
+  "First print · Lou requested a blue margin for packet G16. Internal copy only.\nEntry for [[Stage doors]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Vehicle log proof",
+  "First print · Kai requested a blue margin for packet A16. Internal copy only.\nEntry for [[Vehicle log]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Claim register proof",
+  "First print · Mara requested a blue margin for packet F15. Internal copy only.\nEntry for [[Claim register]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Lift service field notes",
+  "6 Dec · Pat took notes during the open day. Still need to check the serials before printing.\nFor [[Lift service]] and [[Poster stock]].\n#field"
+ ],
+ [
+  "Vehicle log field notes",
+  "8 Dec · Kai took notes during the open day. Still need to check the serials before printing.\nFor [[Vehicle log]] and [[Signal lamps]].\n#field"
+ ],
+ [
+  "Cart wheels proof",
+  "First print · Kai requested a blue margin for packet H13. Internal copy only.\nEntry for [[Cart wheels]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Depot release",
+  "19 Dec. The sealed scenery cannot leave before 12:15. All listed fees are per shipment. Times use the same local clock."
+ ],
+ [
+  "Press copies",
+  "Omar left packet I13 at the ticket booth. Please get the signed receipt.\nSee [[Station codes]] for the handover.\n#archive"
+ ],
+ [
+  "Sound desk field notes",
+  "7 Dec · Jo took notes during the open day. Still need to confirm the box count.\nFor [[Sound desk]] and [[Loader roster]].\n#field"
+ ],
+ [
+  "Toll copies",
+  "Mara left packet I16 at the loft desk. Please check the serials before printing.\nSee [[Weekend shift]] for the handover.\n#archive"
+ ],
+ [
+  "Service roster handover",
+  "Ed handed the spare copy to Ada. Look at the green cabinet for B16.\nCompare [[Service roster field notes]] with [[Service roster]].\n#handover"
+ ],
+ [
+  "Refund desk",
+  "Omar left packet D17 at the green cabinet. Please get the signed receipt.\nSee [[Bay signs]] for the handover.\n#archive"
+ ],
+ [
+  "Mileage handover",
+  "Mina handed the spare copy to Ada. Look at the issue counter for D15.\nCompare [[Mileage field notes]] with [[Mileage]].\n#handover"
+ ],
+ [
+  "Lift service",
+  "Ed left packet H14 at the ticket booth. Please check the serials before printing.\nSee [[Poster stock]] for the handover.\n#archive"
+ ],
+ [
+  "Press copies proof",
+  "First print · Ada requested a blue margin for packet I13. Internal copy only.\nEntry for [[Press copies]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Poster stock handover",
+  "Mina handed the spare copy to Kai. Look at the loft desk for I15.\nCompare [[Poster stock field notes]] with [[Poster stock]].\n#handover"
+ ],
+ [
+  "Scale check proof",
+  "First print · Pat requested a blue margin for packet E17. Internal copy only.\nEntry for [[Scale check]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Licence case",
+  "Ada left packet F17 at the ticket booth. Please replace the faded label.\nSee [[Costumes]] for the handover.\n#archive"
+ ],
+ [
+  "Signal lamps proof",
+  "First print · Ed requested a blue margin for packet B17. Internal copy only.\nEntry for [[Signal lamps]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Track crew",
+  "Mara left packet B15 at the loft desk. Please separate the original from the photocopy.\nSee [[Tour times]] for the handover.\n#archive"
+ ],
+ [
+  "Programmes handover",
+  "Omar handed the spare copy to Ada. Look at the ticket booth for C13.\nCompare [[Programmes field notes]] with [[Programmes]].\n#handover"
+ ],
+ [
+  "Audit list",
+  "Ada left packet F16 at the loft desk. Please replace the faded label.\nSee [[Cast calls]] for the handover.\n#archive"
+ ],
+ [
+  "Mileage proof",
+  "First print · Ada requested a blue margin for packet D15. Internal copy only.\nEntry for [[Mileage]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Packing table field notes",
+  "8 Dec · Mina took notes during the open day. Still need to photograph the original label.\nFor [[Packing table]] and [[Licence case]].\n#field"
+ ],
+ [
+  "Fuel card field notes",
+  "7 Dec · Omar took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Fuel card]] and [[Audit list]].\n#field"
+ ],
+ [
+  "Feeder sheet",
+  "Depart → hub arrival. A 12:10 → Mill 12:50. B 12:20 → Mill 13:10. C 12:25 → Port 13:00. D 12:45 → Port 13:35."
+ ],
+ [
+  "Sound desk handover",
+  "Liv handed the spare copy to Jo. Look at the issue counter for G15.\nCompare [[Sound desk field notes]] with [[Sound desk]].\n#handover"
+ ],
+ [
+  "Seat allocation handover",
+  "Ada handed the spare copy to Kai. Look at the ticket booth for C15.\nCompare [[Seat allocation field notes]] with [[Seat allocation]].\n#handover"
+ ],
+ [
+  "Service roster proof",
+  "First print · Ada requested a blue margin for packet B16. Internal copy only.\nEntry for [[Service roster]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Tour times handover",
+  "Ada handed the spare copy to Mina. Look at the loft desk for C16.\nCompare [[Tour times field notes]] with [[Tour times]].\n#handover"
+ ],
+ [
+  "Licence case field notes",
+  "9 Dec · Jo took notes during the open day. Still need to replace the faded label.\nFor [[Licence case]] and [[Costumes]].\n#field"
+ ],
+ [
+  "Audit list handover",
+  "Ada handed the spare copy to Liv. Look at the loft desk for F16.\nCompare [[Audit list field notes]] with [[Audit list]].\n#handover"
+ ],
+ [
+  "Print ledger proof",
+  "First print · Kai requested a blue margin for packet I17. Internal copy only.\nEntry for [[Print ledger]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Press copies handover",
+  "Omar handed the spare copy to Ada. Look at the ticket booth for I13.\nCompare [[Press copies field notes]] with [[Press copies]].\n#handover"
+ ],
+ [
+  "Cover letters field notes",
+  "6 Dec · Mara took notes during the open day. Still need to get the signed receipt.\nFor [[Cover letters]] and [[Sound desk]].\n#field"
+ ],
+ [
+  "Platform sign handover",
+  "Ben handed the spare copy to Jo. Look at the green cabinet for B14.\nCompare [[Platform sign field notes]] with [[Platform sign]].\n#handover"
+ ],
+ [
+  "Lift service handover",
+  "Ed handed the spare copy to Pat. Look at the ticket booth for H14.\nCompare [[Lift service field notes]] with [[Lift service]].\n#handover"
+ ],
+ [
+  "Invoices handover",
+  "Iris handed the spare copy to Ed. Look at the issue counter for D13.\nCompare [[Invoices field notes]] with [[Invoices]].\n#handover"
+ ],
+ [
+  "Toll copies handover",
+  "Mara handed the spare copy to Mina. Look at the loft desk for I16.\nCompare [[Toll copies field notes]] with [[Toll copies]].\n#handover"
+ ],
+ [
+  "Scale check",
+  "Lou left packet E17 at the ticket booth. Please ask the conservator about the pencil annotations.\nSee [[Carrier badges]] for the handover.\n#archive"
+ ],
+ [
+  "Packing table handover",
+  "Iris handed the spare copy to Mina. Look at the ticket booth for E16.\nCompare [[Packing table field notes]] with [[Packing table]].\n#handover"
+ ],
+ [
+  "Carrier tariffs",
+  "Feeder A £20, B £62, C £48, D £32. Onward M1 £24, M2 £50, P1 £44, P2 £60. Add the single hub handling fee."
+ ],
+ [
+  "Platform sign",
+  "Ben left packet B14 at the green cabinet. Please photograph the original label.\nSee [[Seat allocation]] for the handover.\n#archive"
+ ],
+ [
+  "Claim register handover",
+  "Sam handed the spare copy to Mara. Look at the ticket booth for F15.\nCompare [[Claim register field notes]] with [[Claim register]].\n#handover"
+ ],
+ [
+  "Claim register",
+  "Sam left packet F15 at the ticket booth. Please separate the original from the photocopy.\nSee [[Stage doors]] for the handover.\n#archive"
+ ],
+ [
+  "Vehicle log",
+  "Iris left packet A16 at the loft desk. Please check the serials before printing.\nSee [[Signal lamps]] for the handover.\n#archive"
+ ],
+ [
+  "Receipts proof",
+  "First print · Pat requested a blue margin for packet I14. Internal copy only.\nEntry for [[Receipts]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Route sketch handover",
+  "Mara handed the spare copy to Jo. Look at the front office for A13.\nCompare [[Route sketch field notes]] with [[Route sketch]].\n#handover"
+ ],
+ [
+  "Ramp lights",
+  "Ada left packet H17 at the issue counter. Please check the serials before printing.\nSee [[Press copies]] for the handover.\n#archive"
+ ],
+ [
+  "Grant forms field notes",
+  "8 Dec · Ben took notes during the open day. Still need to photograph the original label.\nFor [[Grant forms]] and [[Scale check]].\n#field"
+ ],
+ [
+  "Weekend shift",
+  "Sam left packet A17 at the green cabinet. Please photograph the original label.\nSee [[Carriage plan]] for the handover.\n#archive"
+ ],
+ [
+  "Route sketch",
+  "Mara left packet A13 at the front office. Please check the serials before printing.\nSee [[Platform sign]] for the handover.\n#archive"
+ ],
+ [
+  "Lift service proof",
+  "First print · Pat requested a blue margin for packet H14. Internal copy only.\nEntry for [[Lift service]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Mileage field notes",
+  "7 Dec · Ada took notes during the open day. Still need to replace the faded label.\nFor [[Mileage]] and [[Packing table]].\n#field"
+ ],
+ [
+  "Schools field notes",
+  "9 Dec · Kai took notes during the open day. Still need to ask the conservator about the pencil annotations.\nFor [[Schools]] and [[Invoices]].\n#field"
+ ],
+ [
+  "Dock board proof",
+  "First print · Mina requested a blue margin for packet A15. Internal copy only.\nEntry for [[Dock board]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Packing table proof",
+  "First print · Mina requested a blue margin for packet E16. Internal copy only.\nEntry for [[Packing table]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Schools handover",
+  "Lou handed the spare copy to Kai. Look at the ticket booth for C17.\nCompare [[Schools field notes]] with [[Schools]].\n#handover"
+ ],
+ [
+  "Press itinerary",
+  "Promotional draft. Use A with M1. Departures subject to depot approval."
+ ],
+ [
+  "Onward board",
+  "Depart → theatre. M1 Mill 13:25 → 15:05. M2 Mill 13:45 → 15:50. P1 Port 13:30 → 15:40. P2 Port 14:05 → 15:55."
+ ],
+ [
+  "Track crew field notes",
+  "7 Dec · Mina took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Track crew]] and [[Tour times]].\n#field"
+ ],
+ [
+  "Station ramps",
+  "Lou left packet H15 at the front office. Please check the spelling against the old register.\nSee [[Toll copies]] for the handover.\n#archive"
+ ],
+ [
+  "Access list field notes",
+  "6 Dec · Lou took notes during the open day. Still need to get the signed receipt.\nFor [[Access list]] and [[Claim register]].\n#field"
+ ],
+ [
+  "Weekend shift field notes",
+  "9 Dec · Mara took notes during the open day. Still need to photograph the original label.\nFor [[Weekend shift]] and [[Carriage plan]].\n#field"
+ ],
+ [
+  "Programmes proof",
+  "First print · Ada requested a blue margin for packet C13. Internal copy only.\nEntry for [[Programmes]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Claim register field notes",
+  "7 Dec · Mara took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Claim register]] and [[Stage doors]].\n#field"
+ ],
+ [
+  "Dock board handover",
+  "Mara handed the spare copy to Mina. Look at the studio drawer for A15.\nCompare [[Dock board field notes]] with [[Dock board]].\n#handover"
+ ],
+ [
+  "Deposits handover",
+  "Omar handed the spare copy to Liv. Look at the front office for D14.\nCompare [[Deposits field notes]] with [[Deposits]].\n#handover"
+ ],
+ [
+  "Track crew proof",
+  "First print · Mina requested a blue margin for packet B15. Internal copy only.\nEntry for [[Track crew]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Loader roster handover",
+  "Iris handed the spare copy to Liv. Look at the loft desk for H16.\nCompare [[Loader roster field notes]] with [[Loader roster]].\n#handover"
+ ],
+ [
+  "Grant forms",
+  "Liv left packet D16 at the green cabinet. Please photograph the original label.\nSee [[Scale check]] for the handover.\n#archive"
+ ],
+ [
+  "Costumes proof",
+  "First print · Omar requested a blue margin for packet G13. Internal copy only.\nEntry for [[Costumes]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Station codes",
+  "Ben left packet A14 at the loft desk. Please check the serials before printing.\nSee [[Track crew]] for the handover.\n#archive"
+ ],
+ [
+  "Box office proof",
+  "First print · Ada requested a blue margin for packet C14. Internal copy only.\nEntry for [[Box office]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Cast calls handover",
+  "Omar handed the spare copy to Iris. Look at the studio drawer for G17.\nCompare [[Cast calls field notes]] with [[Cast calls]].\n#handover"
+ ],
+ [
+  "Service roster",
+  "Ed left packet B16 at the green cabinet. Please separate the original from the photocopy.\nSee [[Schools]] for the handover.\n#archive"
+ ],
+ [
+  "Access list handover",
+  "Kai handed the spare copy to Lou. Look at the green cabinet for E14.\nCompare [[Access list field notes]] with [[Access list]].\n#handover"
+ ],
+ [
+  "Seat allocation",
+  "Ada left packet C15 at the ticket booth. Please replace the faded label.\nSee [[Grant forms]] for the handover.\n#archive"
+ ],
+ [
+  "Platform sign field notes",
+  "6 Dec · Jo took notes during the open day. Still need to photograph the original label.\nFor [[Platform sign]] and [[Seat allocation]].\n#field"
+ ],
+ [
+  "Schools proof",
+  "First print · Kai requested a blue margin for packet C17. Internal copy only.\nEntry for [[Schools]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Packing table",
+  "Iris left packet E16 at the ticket booth. Please photograph the original label.\nSee [[Licence case]] for the handover.\n#archive"
+ ],
+ [
+  "Audit list field notes",
+  "8 Dec · Liv took notes during the open day. Still need to replace the faded label.\nFor [[Audit list]] and [[Cast calls]].\n#field"
+ ],
+ [
+  "Cast calls proof",
+  "First print · Iris requested a blue margin for packet G17. Internal copy only.\nEntry for [[Cast calls]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Tour times proof",
+  "First print · Mina requested a blue margin for packet C16. Internal copy only.\nEntry for [[Tour times]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Access list proof",
+  "First print · Lou requested a blue margin for packet E14. Internal copy only.\nEntry for [[Access list]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Weekend shift handover",
+  "Sam handed the spare copy to Mara. Look at the green cabinet for A17.\nCompare [[Weekend shift field notes]] with [[Weekend shift]].\n#handover"
+ ],
+ [
+  "Costumes handover",
+  "Ed handed the spare copy to Omar. Look at the loft desk for G13.\nCompare [[Costumes field notes]] with [[Costumes]].\n#handover"
+ ],
+ [
+  "Sound desk",
+  "Liv left packet G15 at the issue counter. Please confirm the box count.\nSee [[Loader roster]] for the handover.\n#archive"
+ ],
+ [
+  "Carriage plan handover",
+  "Kai handed the spare copy to Liv. Look at the issue counter for B13.\nCompare [[Carriage plan field notes]] with [[Carriage plan]].\n#handover"
+ ],
+ [
+  "Print ledger field notes",
+  "9 Dec · Kai took notes during the open day. Still need to check the spelling against the old register.\nFor [[Print ledger]] and [[Route sketch]].\n#field"
+ ],
+ [
+  "Toll copies field notes",
+  "8 Dec · Mina took notes during the open day. Still need to check the serials before printing.\nFor [[Toll copies]] and [[Weekend shift]].\n#field"
+ ],
+ [
+  "Bay signs proof",
+  "First print · Lou requested a blue margin for packet E13. Internal copy only.\nEntry for [[Bay signs]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Licence case handover",
+  "Ada handed the spare copy to Jo. Look at the ticket booth for F17.\nCompare [[Licence case field notes]] with [[Licence case]].\n#handover"
+ ],
+ [
+  "Ramp lights handover",
+  "Ada handed the spare copy to Mina. Look at the issue counter for H17.\nCompare [[Ramp lights field notes]] with [[Ramp lights]].\n#handover"
+ ],
+ [
+  "Deposits",
+  "Omar left packet D14 at the front office. Please get the signed receipt.\nSee [[Fuel card]] for the handover.\n#archive"
+ ],
+ [
+  "Track crew handover",
+  "Mara handed the spare copy to Mina. Look at the loft desk for B15.\nCompare [[Track crew field notes]] with [[Track crew]].\n#handover"
+ ],
+ [
+  "Print ledger",
+  "Ed left packet I17 at the front office. Please check the spelling against the old register.\nSee [[Route sketch]] for the handover.\n#archive"
+ ],
+ [
+  "Scale check field notes",
+  "9 Dec · Pat took notes during the open day. Still need to ask the conservator about the pencil annotations.\nFor [[Scale check]] and [[Carrier badges]].\n#field"
+ ],
+ [
+  "Deposits field notes",
+  "6 Dec · Liv took notes during the open day. Still need to get the signed receipt.\nFor [[Deposits]] and [[Fuel card]].\n#field"
+ ],
+ [
+  "Toll copies proof",
+  "First print · Mina requested a blue margin for packet I16. Internal copy only.\nEntry for [[Toll copies]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Carrier badges",
+  "Mina left packet F13 at the studio drawer. Please separate the original from the photocopy.\nSee [[Lighting]] for the handover.\n#archive"
+ ],
+ [
+  "Bay signs field notes",
+  "5 Dec · Lou took notes during the open day. Still need to photograph the original label.\nFor [[Bay signs]] and [[Cover letters]].\n#field"
+ ],
+ [
+  "Deposits proof",
+  "First print · Liv requested a blue margin for packet D14. Internal copy only.\nEntry for [[Deposits]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Stage doors field notes",
+  "8 Dec · Lou took notes during the open day. Still need to photograph the original label.\nFor [[Stage doors]] and [[Ramp lights]].\n#field"
+ ],
+ [
+  "Lighting",
+  "Pat left packet G14 at the green cabinet. Please separate the original from the photocopy.\nSee [[Station ramps]] for the handover.\n#archive"
+ ],
+ [
+  "Bay signs handover",
+  "Ed handed the spare copy to Lou. Look at the front office for E13.\nCompare [[Bay signs field notes]] with [[Bay signs]].\n#handover"
+ ],
+ [
+  "Sound desk proof",
+  "First print · Jo requested a blue margin for packet G15. Internal copy only.\nEntry for [[Sound desk]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Lighting proof",
+  "First print · Ed requested a blue margin for packet G14. Internal copy only.\nEntry for [[Lighting]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Receipts",
+  "Omar left packet I14 at the studio drawer. Please check the spelling against the old register.\nSee [[Dock board]] for the handover.\n#archive"
+ ],
+ [
+  "Cover letters",
+  "Pat left packet F14 at the studio drawer. Please get the signed receipt.\nSee [[Sound desk]] for the handover.\n#archive"
+ ],
+ [
+  "Refund desk proof",
+  "First print · Mina requested a blue margin for packet D17. Internal copy only.\nEntry for [[Refund desk]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Lighting field notes",
+  "6 Dec · Ed took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Lighting]] and [[Station ramps]].\n#field"
+ ],
+ [
+  "Poster stock proof",
+  "First print · Kai requested a blue margin for packet I15. Internal copy only.\nEntry for [[Poster stock]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Seat allocation proof",
+  "First print · Kai requested a blue margin for packet C15. Internal copy only.\nEntry for [[Seat allocation]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Ramp lights field notes",
+  "9 Dec · Mina took notes during the open day. Still need to check the serials before printing.\nFor [[Ramp lights]] and [[Press copies]].\n#field"
+ ],
+ [
+  "Station codes handover",
+  "Ben handed the spare copy to Mara. Look at the loft desk for A14.\nCompare [[Station codes field notes]] with [[Station codes]].\n#handover"
+ ],
+ [
+  "Station ramps proof",
+  "First print · Sam requested a blue margin for packet H15. Internal copy only.\nEntry for [[Station ramps]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Seat allocation field notes",
+  "7 Dec · Kai took notes during the open day. Still need to replace the faded label.\nFor [[Seat allocation]] and [[Grant forms]].\n#field"
+ ],
+ [
+  "Stage doors handover",
+  "Sam handed the spare copy to Lou. Look at the loft desk for G16.\nCompare [[Stage doors field notes]] with [[Stage doors]].\n#handover"
+ ],
+ [
+  "Station codes proof",
+  "First print · Mara requested a blue margin for packet A14. Internal copy only.\nEntry for [[Station codes]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Station codes field notes",
+  "6 Dec · Mara took notes during the open day. Still need to check the serials before printing.\nFor [[Station codes]] and [[Track crew]].\n#field"
+ ],
+ [
+  "Vehicle log handover",
+  "Iris handed the spare copy to Kai. Look at the loft desk for A16.\nCompare [[Vehicle log field notes]] with [[Vehicle log]].\n#handover"
+ ],
+ [
+  "Prop labels",
+  "Jo holds the prop cage key. Teal cord belongs to drum K83. Turquoise cord belongs to drum K38, which must stay behind."
+ ],
+ [
+  "Service roster field notes",
+  "8 Dec · Ada took notes during the open day. Still need to separate the original from the photocopy.\nFor [[Service roster]] and [[Schools]].\n#field"
+ ],
+ [
+  "Cart wheels",
+  "Pat left packet H13 at the ticket booth. Please ask the conservator about the pencil annotations.\nSee [[Receipts]] for the handover.\n#archive"
+ ],
+ [
+  "Ramp lights proof",
+  "First print · Mina requested a blue margin for packet H17. Internal copy only.\nEntry for [[Ramp lights]]. Logged in [[Print ledger]].\n#proof"
+ ],
+ [
+  "Receipts field notes",
+  "6 Dec · Pat took notes during the open day. Still need to check the spelling against the old register.\nFor [[Receipts]] and [[Dock board]].\n#field"
+ ],
+ [
+  "Costumes field notes",
+  "5 Dec · Omar took notes during the open day. Still need to ask the conservator about the pencil annotations.\nFor [[Costumes]] and [[Lift service]].\n#field"
+ ],
+ [
+  "Receipts handover",
+  "Omar handed the spare copy to Pat. Look at the studio drawer for I14.\nCompare [[Receipts field notes]] with [[Receipts]].\n#handover"
+ ],
+ [
+  "Cast calls field notes",
+  "9 Dec · Iris took notes during the open day. Still need to check the serials before printing.\nFor [[Cast calls]] and [[Cart wheels]].\n#field"
+ ],
+ [
+  "Tour times field notes",
+  "8 Dec · Mina took notes during the open day. Still need to check the spelling against the old register.\nFor [[Tour times]] and [[Refund desk]].\n#field"
+ ],
+ [
+  "Poster stock field notes",
+  "7 Dec · Kai took notes during the open day. Still need to photograph the original label.\nFor [[Poster stock]] and [[Vehicle log]].\n#field"
+ ],
+ [
+  "Invoices field notes",
+  "5 Dec · Ed took notes during the open day. Still need to check the spelling against the old register.\nFor [[Invoices]] and [[Access list]].\n#field"
+ ],
+ [
+  "Programmes field notes",
+  "5 Dec · Ada took notes during the open day. Still need to get the signed receipt.\nFor [[Programmes]] and [[Deposits]].\n#field"
+ ],
+ [
+  "Programmes",
+  "Omar left packet C13 at the ticket booth. Please get the signed receipt.\nSee [[Deposits]] for the handover.\n#archive"
+ ],
+ [
+  "Carriage plan",
+  "Kai left packet B13 at the issue counter. Please separate the original from the photocopy.\nSee [[Box office]] for the handover.\n#archive"
+ ]
+]

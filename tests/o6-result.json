@@ -1,0 +1,206 @@
+{
+ "chromium": {
+  "states": 36,
+  "bad": [],
+  "ok": {
+   "noGlyph": true,
+   "jkInsert": true,
+   "jkInNormalMoves": true,
+   "loneJ": true,
+   "jkWordTail": true,
+   "jkVimSearch": true,
+   "jkCmd": true,
+   "jkDrawerFind": true,
+   "jkAsk": true,
+   "jkTimeEntry": true
+  },
+  "jk": {
+   "insert": {
+    "ed": "n",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz",
+    "title": "Renew passport photo"
+   },
+   "lone": {
+    "ed": "i",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "word": {
+    "ed": "n",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk\nDi",
+    "title": "Renew passport photo"
+   },
+   "vsearch": {
+    "ed": "n",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "cmd": {
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "rest",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "find": {
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "drawer",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "ask": {
+    "a0": "wait",
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "time": {
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   }
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ },
+ "webkit": {
+  "states": 36,
+  "bad": [],
+  "ok": {
+   "noGlyph": true,
+   "jkInsert": true,
+   "jkInNormalMoves": true,
+   "loneJ": true,
+   "jkWordTail": true,
+   "jkVimSearch": true,
+   "jkCmd": true,
+   "jkDrawerFind": true,
+   "jkAsk": true,
+   "jkTimeEntry": true
+  },
+  "jk": {
+   "insert": {
+    "ed": "n",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz",
+    "title": "Renew passport photo"
+   },
+   "lone": {
+    "ed": "i",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "word": {
+    "ed": "n",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk\nDi",
+    "title": "Renew passport photo"
+   },
+   "vsearch": {
+    "ed": "n",
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "cmd": {
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "rest",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "find": {
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "drawer",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "ask": {
+    "a0": "wait",
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   },
+   "time": {
+    "ed": null,
+    "cmd": false,
+    "ask": null,
+    "find": false,
+    "mode": "today",
+    "vs": "none",
+    "notes": "xyz\njk",
+    "title": "Renew passport photo"
+   }
+  },
+  "errs": [],
+  "failed": [],
+  "pass": true
+ }
+}
