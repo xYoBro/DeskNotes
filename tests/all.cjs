@@ -9,7 +9,7 @@
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
 const HERE = __dirname, ROOT = path.resolve(HERE, '..'), NOT = new Set(['run.js', 'all.cjs', 'chrome.cjs']), LIMIT = +process.env.DESKNOTES_TEST_LIMIT || 170e3;
 // seconds a slow test takes: only used to share them out evenly
-const SLOW = {'o2-12day-run.js': 100, 'o24-keymap-integrity.js': 90, 'o39-e2e.js': 65, 'o4-sizes.js': 65, 'o10-traps.js': 60, 'o23-workflow-qa.js': 45, 'o35-space-t-phrase.js': 45, 'o58-file-links.js': 40, 'o14-day-dial.js': 40, 'o63-next-and-trail.js': 40, 'o123-typing-speed-and-leftovers.js': 40, 'o125-new-card-fast-at-scale.js': 38, 'o127-whole-backups.js': 30, 'o74-handoff.js': 30, 'o76-ai-bridge.js': 60};
+const SLOW = {'o2-12day-run.js': 100, 'o24-keymap-integrity.js': 90, 'o39-e2e.js': 65, 'o4-sizes.js': 65, 'o10-traps.js': 60, 'o23-workflow-qa.js': 45, 'o35-space-t-phrase.js': 45, 'o58-file-links.js': 40, 'o14-day-dial.js': 40, 'o13-week.js': 60, 'o9-m0-everywhere.js': 60, 'o63-next-and-trail.js': 40, 'o123-typing-speed-and-leftovers.js': 40, 'o125-new-card-fast-at-scale.js': 38, 'o127-whole-backups.js': 30, 'o74-handoff.js': 30, 'o76-ai-bridge.js': 60};
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : args.splice(i, 2)[1]; };
 const jobs = Math.max(1, +opt('--jobs', 4)), out = path.resolve(opt('--out', path.join(os.tmpdir(), 'desknotes-tests'))), [shard, of] = opt('--shard', '1/1').split('/').map(Number);
 if(!(shard >= 1 && shard <= of)){ console.error('--shard wants something like 2/6'); process.exit(2); }
