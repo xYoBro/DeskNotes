@@ -2,3 +2,6 @@ __pycache__/
 .DS_Store
 .playwright-cli/
 tests/shots/
+node_modules/
+test-output/
+evidence/

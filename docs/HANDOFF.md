@@ -28,13 +28,15 @@ Answers that read every card (titles, links in, band logs, state) are kept and u
 
 ## The hosted copy
 
-`tools/pages/build.py` makes the site from `DeskNotes.html` and adds a manifest, icons and a service worker. The worker always asks for the newest page and opens the last good one when there is no network. It never touches notes. `.github/workflows/pages.yml` publishes after each push to `main`. The repository's Pages source has to be GitHub Actions: with the branch setting, GitHub publishes the README over the app. `tests/pages.cjs` holds all of this.
+`tools/pages/build.py` makes the site from `DeskNotes.html` and adds a manifest, icons and a service worker. The worker always asks for the newest page and opens the last good one when there is no network. It never touches notes. `.github/workflows/pages.yml` publishes after each push to `main` whose tests pass. The repository's Pages source has to be GitHub Actions: with the branch setting, GitHub publishes the README over the app. `tests/pages.cjs` holds all of this.
 
 ## Tests
 
-`tests/run.js` runs one numbered test (`oN-….js`) in Playwright, and the `.cjs` files run on their own. Tests name a fixed path that the runner swaps for your checkout. `tests/RELEASE-CHECKS.md` is the list to go through before a large change.
+`node tests/all.cjs` runs every browser test and exits 0 only when each one ran and passed. It needs `npm i playwright` and Chrome; `DESKNOTES_CHROME` names another Chromium by its path. A name runs one test: `node tests/all.cjs o27`. A numbered test (`oN-….js`) is run by `tests/run.js`, which swaps the fixed path in it for your checkout and fails anything that errors, is not true, or gives no verdict. The `.cjs` files run on their own. Every test in the folder runs without being listed. One that fails gets a second try alone, and is named as unsteady when it passes then.
 
-Run in Chromium 158 on Linux on 23 Dec 2026, these numbered tests fail and need a look: `o10`, `o12`, `o13`, `o39`, `o58`, `o76`, `o78`, `o79`, `o93` and `o112`. Some of them depend on a visible browser window or on Chrome's permission to reach your own computer.
+GitHub runs all of them in Chrome, six parts side by side, on every pull request and every push to `main`. `.github/workflows/pages.yml` publishes only a commit whose tests all passed. When one fails, the last good version stays live. After publishing it reads the live page back to see that it is that commit.
+
+Tests press a Mac's editing keys. `tests/chrome.cjs` presses the same thing's other keys on Linux and Windows. `tests/RELEASE-CHECKS.md` lists what a person still has to look at before a large change.
 
 ## Known and left
 

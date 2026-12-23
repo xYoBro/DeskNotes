@@ -1,4 +1,4 @@
-const { chromium } = require("playwright"),
+const { chromium } = require("./chrome.cjs"),
   path = require("path"),
   assert = require("node:assert/strict");
 (async () => {

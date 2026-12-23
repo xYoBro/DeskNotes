@@ -1,5 +1,6 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs');
+const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict'),fs=require('fs');
 (async()=>{
+ require('child_process').execFileSync('python3',[require('path').join(__dirname,'copy-practice.py')]);   // makes evidence/Sender.html and Receiver.html
  const b=await chromium.launch({channel:'chrome'});
  try{
  const p=await b.newPage({offline:true,viewport:{width:1240,height:820}}), errors=[];

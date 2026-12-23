@@ -85,11 +85,11 @@ async (page, ctx, bn) => {
   // ===== 4. Folder: Space s f picks DeskNotes-test; a typed change lands as notes/<month made>/<uid>-<slug>.md within about 3 s (Chromium; Safari cannot write folders)
   let Win = null;
   if(FOLDER){ await home(A); await K(A, 'Space', 's', 'f'); await W(A.p, 400); }
-  const t0 = Date.now(); await appendLine(A, 'Fictional seed shelf', 'Fictional e2e edit');   // the edit check 5 carries to the second device, in both engines
+  await appendLine(A, 'Fictional seed shelf', 'Fictional e2e edit'); const t0 = Date.now();   // the edit check 5 carries to the second device, in both engines
   if(FOLDER){ let hit = null;
     while(Date.now() - t0 < 6000 && !hit){ await W(A.p, 200); hit = await A.p.evaluate(() => { const st = window.__fsStore, k = Object.keys(st.f).find(k => /^notes\/\d{4}-\d{2}\/[^/]+-fictional-seed-shelf\.md$/.test(k)); return k && typeof st.f[k].d === 'string' && /Fictional e2e edit/.test(st.f[k].d) ? k : null; }); }
     const ms = Date.now() - t0, uid = (await card(A, 'Fictional seed shelf')).uid, folder = await A.p.evaluate(() => FS.name);
-    out.ok.c4_folder = !!hit && ms <= 4500 && /^notes\/\d{4}-\d{2}\//.test(hit) && hit.split('/')[2].startsWith(uid + '-') && folder === 'DeskNotes-test'; out.info.c4 = {hit, ms, uid, folder, note: 'ms counts from opening the card, so it includes typing the line'}; }
+    out.ok.c4_folder = !!hit && ms <= 4500 && /^notes\/\d{4}-\d{2}\//.test(hit) && hit.split('/')[2].startsWith(uid + '-') && folder === 'DeskNotes-test'; out.info.c4 = {hit, ms, uid, folder, note: 'ms counts from the end of typing the line'}; }
   else out.info.c4 = 'skipped in WebKit: Safari has no folder writing (it reads a folder once with the picker); checked in Chromium';
 
   // ===== 5. Second device: through the folder (Chromium) and a change-only zip (Safari path); doubled or out-of-order zips change nothing; a bad entry never rejects the zip

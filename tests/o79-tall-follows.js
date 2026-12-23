@@ -8,7 +8,7 @@ async (page, ctx, bn) => {
   await page.clock.install({time: new Date('2026-11-16T08:10:00')});
   const NAV = 'file:///workspace/lifeos/DeskNotes.html?seed=navsim&now=2026-11-16T08:10';
   const W = ms => page.waitForTimeout(ms || 90), P = k => page.keyboard.press(k), ev = (f, a) => page.evaluate(f, a);
-  const sp = async k => { if(k === '/') await P('/'); else { await P('Space'); await W(40); await P(k); } await W(260); };
+  const sp = async k => { if(k === '/'){ await P('Space'); await P('Space'); } else {   /* Browse: Space Space since Dec 6 (a bare / searches the place you are on) */ await P('Space'); await W(40); await P(k); } await W(260); };
   const bar = () => ev(async () => { await Promise.all(document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#bar')).map(a => a.finished.catch(() => {}))); const R = e => e.getBoundingClientRect(), tiles = [...document.querySelectorAll('#bar .pile')];
     return {here: O.S.mode === 'week' ? null : O.here(), mode: O.S.mode, tall: tiles.filter(t => t.classList.contains('tall')).map(t => t.dataset.g), pressed: tiles.filter(t => t.getAttribute('aria-pressed') === 'true').map(t => t.dataset.g),
       h: Object.fromEntries(tiles.map(t => [t.dataset.g, Math.round(R(t).height / (O.S.s || 1))])), sub: document.querySelector('#bar .pile.tall .dksn')?.textContent ?? null,

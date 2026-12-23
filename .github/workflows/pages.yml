@@ -1,17 +1,41 @@
-# Publishes DeskNotes to GitHub Pages after every push to main. It waits quietly while the repository is private.
+# Tests every push and pull request in Chrome, and publishes DeskNotes to GitHub Pages from main only when every test passed on that same commit.
+# When one fails nothing is published, and the last good version stays live.
 name: Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: pages
-  cancel-in-progress: false
+concurrency:           # main publishes one commit at a time, in order; a newer push to a pull request replaces the older run
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || format('pages-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2       # the version before this one, for the upgrade test
+      - name: DeskNotes.html is what src/ builds
+        if: matrix.part == 1
+        run: python3 src/build.py --check && cp DeskNotes.html /tmp/committed.html && python3 src/build.py && cmp DeskNotes.html /tmp/committed.html
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1      # Chrome is on the machine already
+      - run: node tests/all.cjs --shard ${{ matrix.part }}/6 --jobs 3 --out test-output
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-${{ matrix.part }}
+          path: test-output
   build:
-    if: ${{ !github.event.repository.private }}
+    needs: test                # every part, or this never starts
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -31,3 +55,10 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: The live page is this commit
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          want="content=\"${GITHUB_SHA:0:7}"
+          for i in $(seq 1 20); do if curl -fsSL "$URL?check=$GITHUB_RUN_ID-$i" | grep -qF "name=\"desknotes-commit\" $want"; then echo "live"; exit 0; fi; sleep 15; done
+          echo "::error::The live page does not carry $GITHUB_SHA yet"; exit 1

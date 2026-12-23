@@ -1,5 +1,5 @@
 // Chrome and an empty scratch profile only. Both app files are copies.
-const { chromium } = require("playwright"),
+const { chromium } = require("./chrome.cjs"),
   assert = require("node:assert/strict");
 const fs = require("node:fs"),
   path = require("node:path"),
@@ -49,8 +49,21 @@ const capture = async (t) => {
   await key("Enter");
 };
 const body = () => p.locator("#ed-notes").inputValue();
-const previous = process.argv[2],
-  candidate = process.argv[3];
+// previous and new: two files, or by default the version before this commit and the one being tested
+let [previous, candidate = path.resolve("DeskNotes.html")] = process.argv.slice(2);
+if (!previous) {
+  const git = (rev) =>
+    require("node:child_process").execFileSync("git", ["-C", path.join(__dirname, ".."), "show", rev + ":DeskNotes.html"], { maxBuffer: 1e9 });
+  previous = path.join(dir, "previous.html");
+  let old;
+  try {
+    old = git("HEAD^");
+  } catch {
+    old = git("HEAD");
+  }
+  fs.writeFileSync(previous, old);
+}
+fs.mkdirSync("evidence/results", { recursive: true });
 (async () => {
   try {
     await start(previous);

@@ -1,6 +1,7 @@
 async (page, bn) => {
   const FILE = 'DeskNotes.html?now=2026-11-15T07:30';
-  const audit = (label) => page.evaluate((label) => {
+  const audit = async (label) => { await page.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 1500))])); return page.evaluate((label) => {   // sizes are read once a card has finished turning over
+   
     const vis = e => { for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return false; } const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
     const scaleOf = e => { if (e instanceof SVGElement) { const m = e.getScreenCTM(); return m ? Math.hypot(m.a, m.b) : 1; } let a = e; while (a && (a.offsetWidth < 100 || getComputedStyle(a).display === 'inline')) a = a.parentElement; if (!a) return 1; return a.getBoundingClientRect().width / a.offsetWidth; };
     const name = e => (e.id ? '#' + e.id : e.tagName.toLowerCase()) + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : '') ;
@@ -11,7 +12,7 @@ async (page, bn) => {
     document.querySelectorAll('button, a[href], [role=button], [role=option], [role=slider], input, select, summary, .cc, .card.side, [data-tag], [data-k]').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(); if (r.width < 23.95 || r.height < 23.95) tiny.push({p: path(e), t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 20), w: +r.width.toFixed(1), h: +r.height.toFixed(1)}); });
     const uniq = a => { const m = new Map(); a.forEach(x => { const k = x.p.replace(/\.(sel|on|over|front)\b/g, ''); if (!m.has(k)) m.set(k, {...x, n: 0}); m.get(k).n++; }); return [...m.values()]; };
     return {label, s: +(document.querySelector('#stage').getBoundingClientRect().width / 1440).toFixed(3), small: uniq(small), tiny: uniq(tiny)};
-  }, label);
+  }, label); };
   const out = [], P = k => page.keyboard.press(k), T = t => page.keyboard.type(t), W = ms => page.waitForTimeout(ms || 150), L = (s) => P(' ').then(() => T(s));
   const home = async () => { for(let i = 0; i < 8; i++) await P('Escape'); await W(80); };
   for (const [w,h] of [[1024,768],[1512,982],[2560,1440]]) {
@@ -64,5 +65,5 @@ async (page, bn) => {
       await page.keyboard.press(' '); await page.waitForTimeout(500); overlay.push(...await overlayAudit(`${w} ${name} space waits`)); await page.keyboard.press('Escape'); await page.waitForTimeout(150);
       for(let i = 0; i < 4; i++){ await page.keyboard.press('Escape'); await page.waitForTimeout(80); } } }
   const bad = out.filter(x => x.small.length || x.tiny.length);
-  return {states: out.length, bad: bad.length + overlay.length, detail: bad, overlay};
+  return {states: out.length, bad: bad.length + overlay.length, detail: bad, overlay, ok: {everyStateMeasured: out.length === 78, textAndTargetsAreBigEnough: !bad.length, nothingCovered: !overlay.length}, pass: out.length === 78 && !bad.length && !overlay.length};
 }

@@ -1,6 +1,6 @@
 // The hosted copy (tools/pages): the site is DeskNotes.html plus its install lines, opens with no network after one visit, shows a new version on the next open,
 // and takes a backup made by a copy opened from a file. Fictional notes only.   node tests/pages.cjs
-const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), {pathToFileURL} = require('url');
+const {chromium} = require('./chrome.cjs'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), {pathToFileURL} = require('url');
 const root = path.resolve(__dirname, '..'), work = fs.mkdtempSync(path.join(os.tmpdir(), 'desknotes-pages-')), site = path.join(work, 'DeskNotes');
 cp.execFileSync('python3', [path.join(root, 'tools/pages/build.py'), site]);
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json'};

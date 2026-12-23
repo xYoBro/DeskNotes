@@ -1,4 +1,4 @@
-const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs');
+const {chromium}=require('./chrome.cjs'),assert=require('node:assert/strict'),fs=require('fs');
 (async()=>{
  const b=await chromium.launch({channel:'chrome'});
  try{
@@ -31,7 +31,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await key('Tab');assert(await p.evaluate(()=>document.activeElement.matches('.reading')));
   await key('Shift+Tab');assert.equal(await active(),names.at(-1));
  }
- await key('1');await key('ArrowDown');await key('ArrowUp');assert.equal(await active(),'Priority');
+ await key('1');await key('Home');await key('ArrowDown');await key('ArrowUp');assert.equal(await active(),'Priority');   // a tab you come back to keeps its topic, so Home first
  await key('Tab');await key('Tab');assert(await p.evaluate(()=>document.activeElement.matches('button:has(img)')));
  await key('Enter');await p.waitForSelector('dialog[open] img:not([data-picture])');
  await key('Escape');await p.waitForSelector('dialog[open] img:not([data-picture])',{state:'detached'});
@@ -46,7 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.keyboard.press('Home');await page.keyboard.press('j');
   assert.equal(await page.evaluate(()=>document.activeElement.dataset.i),'1');
   await page.keyboard.press('Escape');
-  await page.evaluate(()=>location.hash='s11-reference');
+  await page.evaluate(()=>document.querySelector('a[href="#s11-reference"]').click());   // a link in the book, as a reader opens it
   await page.waitForSelector('#s11.reference .scr img');
   assert.deepEqual(await page.locator('.scr img').evaluateAll(async xs=>{await Promise.all(xs.map(x=>x.decode()));return Object.fromEntries(xs.map(x=>[x.dataset.picture,x.src]))}),pics);
   const zoom=page.locator('.scr button:has(img)').first();await zoom.focus();await page.keyboard.press('Enter');
